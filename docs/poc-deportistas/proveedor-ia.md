@@ -6,7 +6,7 @@ La IA se usa para una sola cosa: armar el plan.
 
 ## Estado
 
-**Sin decidir.** Primero se comparan varios modelos: «por ahora no lo haremos, primero tenemos que hacer un benchmark con diferentes modelos.», 10-12-2026.
+**Sin decidir.** Primero se comparan varios modelos: «por ahora no lo haremos, primero tenemos que hacer un benchmark con diferentes modelos.», 10-12-2026. El benchmark todavía no se planifica: «no aun no .», ese mismo día.
 
 ## Costo por plan
 

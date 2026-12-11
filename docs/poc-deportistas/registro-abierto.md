@@ -48,7 +48,7 @@ Conviene enviarla cuando estén la encuesta y el plan: a una app sin contenido p
 | Política de privacidad con los datos de salud y el proveedor de IA | Cualquier persona podrá dejar datos reales | Web y API redacta, tú apruebas |
 | Un tope diario de cuentas nuevas, con aviso | El límite actual es por conexión. Con muchas conexiones se pueden crear miles de cuentas y enviar correos a terceros | Web y API |
 | Una API que no se duerma. **Aprobado** el 10-12: «si.» | En el plan gratis se duerme a los 15 minutos, los límites vuelven a cero y la primera visita tarda cerca de 50 segundos. El plan pagado cuesta US$ 7 al mes, según la guía de publicación | Tú lo contratas en Render |
-| Que el registro abierto cree solo cuentas de deportista | Hoy, abrir el registro lo abre también para cuentas de coach | Web y API |
+| Que se creen solo cuentas de deportista. **Aprobado** el 10-12: «si. ya no crearemos cuentas de coach por ahora.» | Hoy se pueden crear cuentas de coach en el registro web, con las invitaciones y con el código del piloto | Web y API |
 | No revelar si un correo ya tiene cuenta | Hoy el registro responde «Ya existe una cuenta con este email.» | Web y API |
 | Borrar las cuentas que nunca confirman su correo | Se acumulan datos de personas que no entraron | Web y API |
 | Respaldo diario de la base | Hoy es semanal | Revisor |

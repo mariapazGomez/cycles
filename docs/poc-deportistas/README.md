@@ -72,8 +72,11 @@ La idea de que cada deportista funcione como un repositorio, y la de un ciclo co
 | Test usa la misma base de datos que producción | «no, es la misma que la original.», 10-12-2026 |
 | La app se publica en la App Store | «la publicaremos en la appstore.», 10-12-2026 |
 | Se paga el plan de la API para que no se duerma, US$ 7 al mes | «si.», 10-12-2026 |
+| Se retoma el diseño de la encuesta | «si.», 10-12-2026, a «¿Retomamos el diseño de la encuesta?» |
+| La comparación de modelos de IA todavía no se planifica | «no aun no .», 10-12-2026 |
+| Por ahora no se crean cuentas de coach | «si. ya no crearemos cuentas de coach por ahora.  reenfocaremos el foco ahora.», 10-12-2026 |
 
-Las cuatro últimas se dieron en el chat del Agente de diseño; las demás del 10-12, en el de Organización. Validar el documento no decide lo que sigue en [Pendiente](#pendiente-de-la-usuaria), ni autoriza cambiar el registro, la base de datos o producción.
+Las siete últimas se dieron en el chat del Agente de diseño; las demás del 10-12, en el de Organización. Validar el documento no decide lo que sigue en [Pendiente](#pendiente-de-la-usuaria), ni autoriza cambiar el registro, la base de datos o producción.
 
 ## Plan para levantar la prueba
 
@@ -113,20 +116,20 @@ Se puede programar mientras tanto. Se propone no publicar nada nuevo de la prueb
 | 10 | Preguntas de la encuesta | Web y API | CYC-336 | Este documento en `main` |
 | 11 | Política de privacidad para datos de salud | Web y API redacta, tú apruebas | Nueva | Nada |
 | 12 | Perfil: datos y API (migración 1) | Web y API | CYC-337 | CYC-336 y tu «apruebo» del diagrama |
-| 13 | Retomar el diseño de la encuesta | UI/UX | CYC-334, en pausa | Que tú lo retomes |
+| 13 | Retomar el diseño de la encuesta | UI/UX | CYC-334, por retomar | Nada |
 | 14 | Encuesta en la app | App móvil | CYC-338 y 339 | Diseño aprobado y CYC-337 |
 | 15 | Sonido y vibración | App móvil | CYC-340 | CYC-338 |
 | 16 | Probarla en un iPhone | Revisor | CYC-341 | Pasos 14 y 15 |
 
 **Se valida:** en test, una cuenta nueva completa la encuesta, la cierra a la mitad, la retoma y ve su perfil.
 
-Los pasos 10 a 12 pueden empezar en cuanto este documento esté en `main`. **Lo que frena esta etapa es el diseño en pausa:** sin él no hay pantallas.
+Los pasos 10 a 12 pueden empezar en cuanto este documento esté en `main`. Las pantallas esperan a que apruebes el diseño en el chat de UI/UX.
 
 ### Etapa 3: recibe su plan y se publica la app
 
 | Orden | Parte | Responsable | Tarjeta | Antes necesita |
 |---|---|---|---|---|
-| 17 | Benchmark de modelos | Agente de diseño | CYC-344, sin planificar | Que lo planifiques y cargues las claves |
+| 17 | Benchmark de modelos | Agente de diseño | CYC-344, todavía no | Que lo planifiques y cargues las claves |
 | 18 | Elegir proveedor y presupuesto | Usuaria | CYC-329 | CYC-344 |
 | 19 | Ejercicios: implementos y los que faltan | Web y API | Nueva | Nada |
 | 20 | Coach de IA y generación del plan (migración 2) | Web y API | Nueva | CYC-329, ejercicios, la política y tu «apruebo» |
@@ -139,7 +142,7 @@ Los pasos 10 a 12 pueden empezar en cuanto este documento esté en `main`. **Lo 
 
 **Se valida:** una persona descarga la app desde la App Store, se registra, responde la encuesta y llega a su primera sesión.
 
-El benchmark no depende de código. **Conviene planificarlo ahora**, en paralelo con las etapas anteriores.
+**El benchmark queda para más adelante.** Mientras no se haga, se pueden preparar los ejercicios y el diseño del plan, pero no hay planes con IA y esta etapa no se completa.
 
 ### Etapa 4: antes y después de entrenar
 
@@ -173,15 +176,13 @@ Programar y correr las pruebas automáticas se sigue haciendo con una base local
 
 | # | Decisión | Recomendación | Tarjeta |
 |---|---|---|---|
-| 1 | Si, además de pasar por test, lo nuevo llega apagado a producción | Solo la encuesta y el plan, hasta publicar la política | CYC-333 |
-| 2 | Si el registro abierto es solo para deportistas | Sí | Nueva |
-| 3 | Retomar el diseño de la encuesta | Retomarlo ya, porque frena la etapa 2 | CYC-334 |
-| 4 | Cuándo se hace el benchmark | Ahora, en paralelo | CYC-344 |
-| 5 | Proveedor de IA y presupuesto | Se decide con el benchmark | CYC-329 |
-| 6 | Política de privacidad y modelo de datos de la encuesta | Ver cada tarjeta | CYC-335 |
-| 7 | Flujos 2 a 4 y sus «Por decidir» | Ver [Flujos](flujos.md) | CYC-328 |
-| 8 | Cuándo se da la prueba por buena | Se decide con la prueba levantada | CYC-330 |
-| 9 | La regla de `AGENTS.md` §10 sobre Resumen y la diferencia de estilo (radios, pastillas y peso de títulos) | Actualizar §10 para que coincida con lo que ya aprobaste en Inicio | CYC-328 |
+| 1 | Qué cambia con el nuevo foco para los coaches que ya tienen cuenta, las invitaciones a coaches, la página de inicio y la opción «Con mi coach» | Los coaches actuales y sus atletas siguen igual. Pausar las invitaciones a coaches | Nueva |
+| 2 | Si, además de pasar por test, lo nuevo llega apagado a producción | Solo la encuesta y el plan, hasta publicar la política | CYC-333 |
+| 3 | Cuándo se hace el benchmark, y con él el proveedor de IA y el presupuesto | | CYC-344 y CYC-329 |
+| 4 | Política de privacidad y modelo de datos de la encuesta | Ver cada tarjeta | CYC-335 |
+| 5 | Flujos 2 a 4 y sus «Por decidir» | Ver [Flujos](flujos.md) | CYC-328 |
+| 6 | Cuándo se da la prueba por buena | Se decide con la prueba levantada | CYC-330 |
+| 7 | La regla de `AGENTS.md` §10 sobre Resumen y la diferencia de estilo (radios, pastillas y peso de títulos) | Actualizar §10 para que coincida con lo que ya aprobaste en Inicio | CYC-328 |
 
 ## Cómo se podría validar (para decidir después)
 

@@ -25,7 +25,7 @@ El registro es abierto y se hace en la app: «si dejemoslo abierto para que pued
 
 ## 2. Encuesta del deportista
 
-**Estado: propuesto.** El diseño está en pausa por tu decisión (CYC-334).
+**Estado: propuesto.** El diseño estaba en pausa y se retoma: «si.», 10-12-2026 (CYC-334). Todavía no está aprobado.
 
 Empieza justo después de crear la cuenta. Termina cuando confirma su perfil, que el coach de IA usa como contexto.
 
@@ -48,6 +48,7 @@ Pendiente (CYC-328 y CYC-335):
 - Qué pasa con quien no practica un deporte.
 - Qué respuestas sobre lesiones llevan a recomendar ver a un profesional.
 - Si quienes entrenan con un coach humano también la hacen.
+- Si se mantiene la opción «Con mi coach», ahora que no se crean cuentas de coach.
 
 ## 3. Plan con el coach de IA
 
