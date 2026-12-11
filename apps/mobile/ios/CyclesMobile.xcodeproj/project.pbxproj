@@ -435,6 +435,7 @@
 					"-lc++",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = app.getcycles.mobile;
+				SWIFT_OBJC_BRIDGING_HEADER = "CyclesMobile/CyclesMobile-Bridging-Header.h";
 				PRODUCT_NAME = CyclesMobile;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -467,6 +468,7 @@
 					"-lc++",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = app.getcycles.mobile;
+				SWIFT_OBJC_BRIDGING_HEADER = "CyclesMobile/CyclesMobile-Bridging-Header.h";
 				PRODUCT_NAME = CyclesMobile;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_VERSION = 5.0;
