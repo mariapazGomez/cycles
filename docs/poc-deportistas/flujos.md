@@ -21,7 +21,7 @@ Pendiente:
 - Si el nombre se pide al crear la cuenta o en la encuesta.
 - Confirmar con un código de 6 números en lugar del enlace por correo. La API hoy usa enlace.
 
-Hoy la app no crea cuentas: envía a la web. El [plan](README.md#plan-para-levantar-la-prueba) propone usar ese registro al principio.
+El registro es abierto y se hace en la app: «si dejemoslo abierto para que puedan registrarse en la app.», 10-12-2026. Hoy la app todavía no crea cuentas. Ver [Registro abierto](registro-abierto.md).
 
 ## 2. Encuesta del deportista
 
@@ -40,6 +40,7 @@ Qué cambió desde la maqueta:
 | «Partido o competencia importante» | «¿Tienes algún evento deportivo próximo?», con nombre y fecha de inicio. Puede ser un día, un torneo o una temporada | Pedido en UI/UX, 4-12 |
 | No dice qué pasa si se cierra la app | La encuesta se retoma donde quedó | Aprobado, 10-12 |
 | No dice cómo llega el deporte al calendario | Los días de su deporte pasan al calendario cuando los confirma | Aprobado, 10-12 |
+| No tiene sonido ni vibración | Los tiene desde la primera versión | Aprobado, 10-12 |
 
 Pendiente (CYC-328 y CYC-335):
 
@@ -47,7 +48,6 @@ Pendiente (CYC-328 y CYC-335):
 - Qué pasa con quien no practica un deporte.
 - Qué respuestas sobre lesiones llevan a recomendar ver a un profesional.
 - Si quienes entrenan con un coach humano también la hacen.
-- Si suma sonido y vibración ahora o después.
 
 ## 3. Plan con el coach de IA
 
