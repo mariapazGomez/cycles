@@ -1,6 +1,6 @@
 # Prueba de concepto: deportistas
 
-CYC-330. Estrategia al 10 de diciembre de 2026.
+CYC-330. Estrategia al 10 de diciembre de 2026, validada ese día.
 
 Es la fuente común para UI/UX, Web y API y App móvil. Solo está aprobado lo que aparece en la sección [Aprobado](#aprobado). Todo lo demás es **propuesta** y sigue pendiente.
 
@@ -68,26 +68,29 @@ La idea de que cada deportista funcione como un repositorio, y la de un ciclo co
 | La encuesta sale con sonido y vibración desde la primera versión | «hazlo ahora.», 10-12-2026 |
 | El registro es abierto y se hace en la app | «si dejemoslo abierto para que puedan registrarse en la app.», 10-12-2026 |
 | Habrá un entorno de test antes de producción | «me gustaria que generemos un entorno de test antes de asar a prod .», 10-12-2026 |
+| Este documento | «si.», 10-12-2026, a «¿Validas el documento?» |
+| Test usa la misma base de datos que producción | «no, es la misma que la original.», 10-12-2026 |
+| La app se publica en la App Store | «la publicaremos en la appstore.», 10-12-2026 |
+| Se paga el plan de la API para que no se duerma, US$ 7 al mes | «si.», 10-12-2026 |
 
-Las respuestas del 10-12 se dieron en el chat de Organización y están anotadas en CYC-330, CYC-333 y CYC-335. No aprueban este documento ni autorizan cambiar el registro, la base de datos o producción.
+Las cuatro últimas se dieron en el chat del Agente de diseño; las demás del 10-12, en el de Organización. Validar el documento no decide lo que sigue en [Pendiente](#pendiente-de-la-usuaria), ni autoriza cambiar el registro, la base de datos o producción.
 
 ## Plan para levantar la prueba
 
-**Propuesta:** la prueba está levantada cuando un deportista puede registrarse en la app, contar quién es y entrenar su plan. Son las etapas 0 a 3. La 4 puede llegar después.
+**Propuesta:** la prueba está levantada cuando un deportista puede descargar la app, registrarse, contar quién es y entrenar su plan. Son las etapas 0 a 3. La 4 puede llegar después.
 
-Lo primero es que valides este documento. CYC-336 espera a que esté en `main`.
+Lo primero es que el Revisor lleve este documento a `main`. CYC-333 y CYC-336 parten de él.
 
 ### Etapa 0: probar antes de publicar
 
 | Orden | Parte | Responsable | Tarjeta | Antes necesita |
 |---|---|---|---|---|
-| 1 | Decidir si test tiene su propia base | Usuaria | CYC-333 | Nada |
-| 2 | [Entorno de test](entorno-test.md): API, web y datos inventados | Web y API | CYC-333 | Paso 1 |
-| 3 | La app abre en iOS 27 | App móvil | CYC-332, con PR abierto | Nada |
-| 4 | La app «Cycles Test» | App móvil | Nueva | Pasos 2 y 3 |
-| 5 | Producción publica solo con tu orden | Revisor | Nueva | Paso 2 y tu orden |
+| 1 | [Entorno de test](entorno-test.md): API, web y cuentas de prueba, con la misma base | Web y API | CYC-333 | Este documento en `main` |
+| 2 | La app abre en iOS 27 | App móvil | CYC-332, con PR abierto | Nada |
+| 3 | La app «Cycles Test» | App móvil | Nueva | Pasos 1 y 2 |
+| 4 | Producción publica solo con tu orden | Revisor | Nueva | Paso 1 y tu orden |
 
-**Se valida:** un cambio se ve en test y no llega a producción.
+**Se valida:** un cambio en la app o en la API se ve en test y no llega a producción. Los cambios a la base sí llegan, porque es la misma.
 
 Se puede programar mientras tanto. Se propone no publicar nada nuevo de la prueba en producción hasta terminar esta etapa.
 
@@ -95,11 +98,11 @@ Se puede programar mientras tanto. Se propone no publicar nada nuevo de la prueb
 
 | Orden | Parte | Responsable | Tarjeta | Antes necesita |
 |---|---|---|---|---|
-| 6 | Diseño de crear cuenta | UI/UX | CYC-331, en curso | Nada |
-| 7 | Crear la cuenta desde la app: API | Web y API | Nueva | Paso 6 |
-| 8 | [Protecciones del registro](registro-abierto.md#protecciones) | Web y API | Nueva | Nada |
-| 9 | Pantallas de crear cuenta | App móvil | Nueva | Pasos 6 y 7 |
-| 10 | Inicio y barra nueva | App móvil | CYC-343 | Paso 3 |
+| 5 | Diseño de crear cuenta | UI/UX | CYC-331, en curso | Nada |
+| 6 | Crear la cuenta desde la app: API | Web y API | Nueva | Paso 5 |
+| 7 | [Protecciones del registro](registro-abierto.md#protecciones) | Web y API | Nueva | Nada |
+| 8 | Pantallas de crear cuenta | App móvil | Nueva | Pasos 5 y 6 |
+| 9 | Inicio y barra nueva | App móvil | CYC-343 | Paso 2 |
 
 **Se valida:** en test, una persona crea su cuenta en la app, la confirma y entra.
 
@@ -107,32 +110,34 @@ Se puede programar mientras tanto. Se propone no publicar nada nuevo de la prueb
 
 | Orden | Parte | Responsable | Tarjeta | Antes necesita |
 |---|---|---|---|---|
-| 11 | Preguntas de la encuesta | Web y API | CYC-336 | Este documento en `main` |
-| 12 | Política de privacidad para datos de salud | Web y API redacta, tú apruebas | Nueva | Nada |
-| 13 | Perfil: datos y API (migración 1) | Web y API | CYC-337 | CYC-336 y tu «apruebo» del diagrama |
-| 14 | Retomar el diseño de la encuesta | UI/UX | CYC-334, en pausa | Que tú lo retomes |
-| 15 | Encuesta en la app | App móvil | CYC-338 y 339 | Diseño aprobado y CYC-337 |
-| 16 | Sonido y vibración | App móvil | CYC-340 | CYC-338 |
-| 17 | Probarla en un iPhone | Revisor | CYC-341 | Pasos 15 y 16 |
+| 10 | Preguntas de la encuesta | Web y API | CYC-336 | Este documento en `main` |
+| 11 | Política de privacidad para datos de salud | Web y API redacta, tú apruebas | Nueva | Nada |
+| 12 | Perfil: datos y API (migración 1) | Web y API | CYC-337 | CYC-336 y tu «apruebo» del diagrama |
+| 13 | Retomar el diseño de la encuesta | UI/UX | CYC-334, en pausa | Que tú lo retomes |
+| 14 | Encuesta en la app | App móvil | CYC-338 y 339 | Diseño aprobado y CYC-337 |
+| 15 | Sonido y vibración | App móvil | CYC-340 | CYC-338 |
+| 16 | Probarla en un iPhone | Revisor | CYC-341 | Pasos 14 y 15 |
 
 **Se valida:** en test, una cuenta nueva completa la encuesta, la cierra a la mitad, la retoma y ve su perfil.
 
-Los pasos 11 a 13 pueden empezar en cuanto este documento esté en `main`. **Lo que frena esta etapa es el diseño en pausa:** sin él no hay pantallas.
+Los pasos 10 a 12 pueden empezar en cuanto este documento esté en `main`. **Lo que frena esta etapa es el diseño en pausa:** sin él no hay pantallas.
 
-### Etapa 3: recibe su plan y se abre el registro
+### Etapa 3: recibe su plan y se publica la app
 
 | Orden | Parte | Responsable | Tarjeta | Antes necesita |
 |---|---|---|---|---|
-| 18 | Benchmark de modelos | Agente de diseño | CYC-344, sin planificar | Que lo planifiques y cargues las claves |
-| 19 | Elegir proveedor y presupuesto | Usuaria | CYC-329 | CYC-344 |
-| 20 | Ejercicios: implementos y los que faltan | Web y API | Nueva | Nada |
-| 21 | Coach de IA y generación del plan (migración 2) | Web y API | Nueva | CYC-329, ejercicios, la política y tu «apruebo» |
-| 22 | Diseño del plan | UI/UX | Nueva | Flujo 3 aprobado (CYC-328) |
-| 23 | Pantallas del plan | App móvil | Nueva | Pasos 21 y 22 |
+| 17 | Benchmark de modelos | Agente de diseño | CYC-344, sin planificar | Que lo planifiques y cargues las claves |
+| 18 | Elegir proveedor y presupuesto | Usuaria | CYC-329 | CYC-344 |
+| 19 | Ejercicios: implementos y los que faltan | Web y API | Nueva | Nada |
+| 20 | Coach de IA y generación del plan (migración 2) | Web y API | Nueva | CYC-329, ejercicios, la política y tu «apruebo» |
+| 21 | Diseño del plan | UI/UX | Nueva | Flujo 3 aprobado (CYC-328) |
+| 22 | Pantallas del plan | App móvil | Nueva | Pasos 20 y 21 |
+| 23 | Contratar el plan pagado de la API | Usuaria | Nueva | Nada |
 | 24 | Respaldo diario de la base | Revisor | Nueva | Tu orden |
 | 25 | Abrir el registro en producción | Revisor | Nueva | Todo lo anterior probado en test, y tu orden |
+| 26 | [Preparar la ficha y enviar la app a Apple](registro-abierto.md#publicar-en-la-app-store) | App móvil prepara, tú envías | Nueva | Paso 25 |
 
-**Se valida:** una persona descarga la app, se registra, responde la encuesta y llega a su primera sesión.
+**Se valida:** una persona descarga la app desde la App Store, se registra, responde la encuesta y llega a su primera sesión.
 
 El benchmark no depende de código. **Conviene planificarlo ahora**, en paralelo con las etapas anteriores.
 
@@ -140,45 +145,43 @@ El benchmark no depende de código. **Conviene planificarlo ahora**, en paralelo
 
 | Orden | Parte | Responsable | Tarjeta | Antes necesita |
 |---|---|---|---|---|
-| 26 | Diseño de antes y después | UI/UX | Nueva | Flujo 4 aprobado (CYC-328) |
-| 27 | Datos, ajustes y carga semanal (migración 3) | Web y API | Nueva | Flujo 4 aprobado y tu «apruebo» |
-| 28 | En la app | App móvil | Nueva | Pasos 26 y 27 |
-| 29 | Recorrido completo en un iPhone | Revisor | Nueva | Paso 28 |
+| 27 | Diseño de antes y después | UI/UX | Nueva | Flujo 4 aprobado (CYC-328) |
+| 28 | Datos, ajustes y carga semanal (migración 3) | Web y API | Nueva | Flujo 4 aprobado y tu «apruebo» |
+| 29 | En la app | App móvil | Nueva | Pasos 27 y 28 |
+| 30 | Recorrido completo en un iPhone | Revisor | Nueva | Paso 29 |
 
 ## Riesgos de usar la base de producción
 
-La prueba comparte la base con las personas que ya usan Cycles.
+La prueba y el entorno de test comparten la base con las personas que ya usan Cycles.
 
 | Riesgo | Cómo se reduce |
 |---|---|
-| Una migración mal hecha rompe la web y la app de todos. Mezclar a `main` la aplica de inmediato | Solo agregar tablas y columnas, una migración a la vez, respaldo de menos de 24 horas, tu «apruebo» y tu «mezcla» |
+| Una migración mal hecha rompe la web y la app de todos. Mezclar a `main` la aplica de inmediato, también con el entorno de test | Solo agregar tablas y columnas, una migración a la vez, respaldo de menos de 24 horas, tu «apruebo» y tu «mezcla» |
 | Recuperar un respaldo borra todo lo registrado después de él | No contar con el respaldo para deshacer: los errores se corrigen con otro cambio |
 | El respaldo automático es semanal. Se puede perder hasta una semana de registros | Hacerlo diario mientras dure la prueba |
 | Una sesión de desarrollo se conecta a producción y borra o altera datos | Programar y probar siempre con una base local. Las pruebas automáticas ya se niegan a correr contra cualquier otra |
 | Los datos de salud de la prueba quedan junto a todo lo demás: un error de permisos los expone | Tabla aparte, pruebas de los casos prohibidos, y ni coach humano ni administración los ven |
 | El registro abierto permite abusos y envía correos reales | Las [protecciones](registro-abierto.md#protecciones) antes de abrirlo |
 | Algo a medio hacer aparece a las personas actuales | Probarlo en test y publicar solo con tu orden |
+| Un error en test altera datos reales | En test solo entran cuentas de prueba |
+| La API de test es una segunda puerta a los datos reales | Las mismas protecciones que en producción |
 | Las cuentas de prueba se mezclan con las reales y ensucian las cifras | Marcar como demostración las cuentas que creemos para probar |
 
-«La misma base» es la de la prueba publicada. Si test tiene su propia base, estos riesgos se reducen, porque cada cambio se ensaya antes en ella.
+Programar y correr las pruebas automáticas se sigue haciendo con una base local.
 
 ## Pendiente de la usuaria
 
 | # | Decisión | Recomendación | Tarjeta |
 |---|---|---|---|
-| 1 | Validar este documento | | CYC-330 |
-| 2 | Si el entorno de test tiene su propia base | Sí, con datos inventados. Producción sigue con la actual | CYC-333 |
-| 3 | Si, además de pasar por test, lo nuevo llega apagado a producción | Solo la encuesta y el plan, hasta publicar la política | CYC-333 |
-| 4 | Cómo se descarga la app antes de registrarse | Con un enlace público de TestFlight | Nueva |
-| 5 | Si el registro abierto es solo para deportistas | Sí | Nueva |
-| 6 | Pagar el plan de la API para que no se duerma, US$ 7 al mes | Sí, antes de abrir el registro | Nueva |
-| 7 | Retomar el diseño de la encuesta | Retomarlo ya, porque frena la etapa 2 | CYC-334 |
-| 8 | Cuándo se hace el benchmark | Ahora, en paralelo | CYC-344 |
-| 9 | Proveedor de IA y presupuesto | Se decide con el benchmark | CYC-329 |
-| 10 | Política de privacidad y modelo de datos de la encuesta | Ver cada tarjeta | CYC-335 |
-| 11 | Flujos 2 a 4 y sus «Por decidir» | Ver [Flujos](flujos.md) | CYC-328 |
-| 12 | Cuándo se da la prueba por buena | Se decide con la prueba levantada | CYC-330 |
-| 13 | La regla de `AGENTS.md` §10 sobre Resumen y la diferencia de estilo (radios, pastillas y peso de títulos) | Actualizar §10 para que coincida con lo que ya aprobaste en Inicio | CYC-328 |
+| 1 | Si, además de pasar por test, lo nuevo llega apagado a producción | Solo la encuesta y el plan, hasta publicar la política | CYC-333 |
+| 2 | Si el registro abierto es solo para deportistas | Sí | Nueva |
+| 3 | Retomar el diseño de la encuesta | Retomarlo ya, porque frena la etapa 2 | CYC-334 |
+| 4 | Cuándo se hace el benchmark | Ahora, en paralelo | CYC-344 |
+| 5 | Proveedor de IA y presupuesto | Se decide con el benchmark | CYC-329 |
+| 6 | Política de privacidad y modelo de datos de la encuesta | Ver cada tarjeta | CYC-335 |
+| 7 | Flujos 2 a 4 y sus «Por decidir» | Ver [Flujos](flujos.md) | CYC-328 |
+| 8 | Cuándo se da la prueba por buena | Se decide con la prueba levantada | CYC-330 |
+| 9 | La regla de `AGENTS.md` §10 sobre Resumen y la diferencia de estilo (radios, pastillas y peso de títulos) | Actualizar §10 para que coincida con lo que ya aprobaste en Inicio | CYC-328 |
 
 ## Cómo se podría validar (para decidir después)
 
@@ -211,6 +214,6 @@ Para Organización:
 - **CYC-338, 339 y 341** dicen «Hoy». Con la barra nueva, la encuesta termina en Inicio.
 - **CYC-336** pide reutilizar las zonas del mapa corporal. Son 7 grupos musculares y no incluyen tobillo ni rodilla. La encuesta necesita su propia lista, con articulaciones.
 - **CYC-343** ya tiene respuesta sobre los datos: no necesita tarjeta de API.
-- **CYC-333** incluye la app apuntando a test. Esa parte es de App móvil y necesita su tarjeta.
+- **CYC-333** ya puede empezar cuando este documento esté en `main`: test usa la misma base. La parte de la app es de App móvil y necesita su tarjeta.
 - **CYC-340** pasa a la primera versión de la encuesta, junto a CYC-338 y 339.
 - Las partes marcadas «Nueva» no tienen tarjeta. Se crean cuando se planifiquen.
