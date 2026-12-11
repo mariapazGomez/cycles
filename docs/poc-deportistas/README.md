@@ -75,8 +75,9 @@ La idea de que cada deportista funcione como un repositorio, y la de un ciclo co
 | Se retoma el diseño de la encuesta | «si.», 10-12-2026, a «¿Retomamos el diseño de la encuesta?» |
 | La comparación de modelos de IA todavía no se planifica | «no aun no .», 10-12-2026 |
 | Por ahora no se crean cuentas de coach | «si. ya no crearemos cuentas de coach por ahora.  reenfocaremos el foco ahora.», 10-12-2026 |
+| Los coaches que ya tienen cuenta siguen usando Cycles como hoy, con sus atletas. Se pausan las invitaciones a coaches nuevos | «dejemos en que si .», 10-12-2026 |
 
-Las siete últimas se dieron en el chat del Agente de diseño; las demás del 10-12, en el de Organización. Validar el documento no decide lo que sigue en [Pendiente](#pendiente-de-la-usuaria), ni autoriza cambiar el registro, la base de datos o producción.
+Las ocho últimas se dieron en el chat del Agente de diseño; las demás del 10-12, en el de Organización. Validar el documento no decide lo que sigue en [Pendiente](#pendiente-de-la-usuaria), ni autoriza cambiar el registro, la base de datos o producción.
 
 ## Plan para levantar la prueba
 
@@ -176,7 +177,7 @@ Programar y correr las pruebas automáticas se sigue haciendo con una base local
 
 | # | Decisión | Recomendación | Tarjeta |
 |---|---|---|---|
-| 1 | Qué cambia con el nuevo foco para los coaches que ya tienen cuenta, las invitaciones a coaches, la página de inicio y la opción «Con mi coach» | Los coaches actuales y sus atletas siguen igual. Pausar las invitaciones a coaches | Nueva |
+| 1 | Qué cambia con el nuevo foco en la página de inicio y en la opción «Con mi coach» de la encuesta | Mantener «Con mi coach», porque los coaches actuales siguen | Nueva |
 | 2 | Si, además de pasar por test, lo nuevo llega apagado a producción | Solo la encuesta y el plan, hasta publicar la política | CYC-333 |
 | 3 | Cuándo se hace el benchmark, y con él el proveedor de IA y el presupuesto | | CYC-344 y CYC-329 |
 | 4 | Política de privacidad y modelo de datos de la encuesta | Ver cada tarjeta | CYC-335 |
