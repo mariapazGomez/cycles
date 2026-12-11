@@ -21,6 +21,8 @@ Pendiente:
 - Si el nombre se pide al crear la cuenta o en la encuesta.
 - Confirmar con un código de 6 números en lugar del enlace por correo. La API hoy usa enlace.
 
+Hoy la app no crea cuentas: envía a la web. El [plan](README.md#plan-para-levantar-la-prueba) propone usar ese registro al principio.
+
 ## 2. Encuesta del deportista
 
 **Estado: propuesto.** El diseño está en pausa por tu decisión (CYC-334).
@@ -36,6 +38,8 @@ Qué cambió desde la maqueta:
 | La encuesta se abre desde una tarjeta en Hoy | El orden es cuenta, términos, encuesta e Inicio | Aprobado, 4-12 |
 | Cuatro pantallas con varias preguntas | Una pregunta por vista, con animaciones e íconos | Dirección aprobada. Diseño sin aprobar |
 | «Partido o competencia importante» | «¿Tienes algún evento deportivo próximo?», con nombre y fecha de inicio. Puede ser un día, un torneo o una temporada | Pedido en UI/UX, 4-12 |
+| No dice qué pasa si se cierra la app | La encuesta se retoma donde quedó | Aprobado, 10-12 |
+| No dice cómo llega el deporte al calendario | Los días de su deporte pasan al calendario cuando los confirma | Aprobado, 10-12 |
 
 Pendiente (CYC-328 y CYC-335):
 
@@ -43,8 +47,7 @@ Pendiente (CYC-328 y CYC-335):
 - Qué pasa con quien no practica un deporte.
 - Qué respuestas sobre lesiones llevan a recomendar ver a un profesional.
 - Si quienes entrenan con un coach humano también la hacen.
-- Si se retoma donde quedó cuando se cierra la app.
-- Si los días de su deporte se agregan solos al calendario o se confirman antes.
+- Si suma sonido y vibración ahora o después.
 
 ## 3. Plan con el coach de IA
 
@@ -59,7 +62,7 @@ Empieza cuando confirma su perfil. Termina cuando ve su semana, con su deporte y
 - La semana de la maqueta, en «Calendario», pasa a vivir en Ciclos.
 - Si la IA falla, la persona ve el error y puede reintentar. No queda un plan a medias.
 
-Pendiente: que «Corregir mi perfil» reemplace al chat en esta etapa.
+Pendiente: que «Corregir mi perfil» reemplace al chat en esta etapa, y qué modelo de IA arma el plan, que se decide con un benchmark (CYC-344).
 
 ## 4. Antes y después de entrenar
 

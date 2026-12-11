@@ -40,7 +40,9 @@ Al terminar la encuesta ve «Tu perfil de deportista», con una fila por tema. E
 
 Debajo: «Tu coach lo usa para planificar cada semana. Lo cambias cuando quieras desde tu avatar.», y los botones **Crear mi plan** y **Corregir algo**.
 
-Después lo encuentra en el menú del avatar, junto a «Mi cuenta» (pendiente de aprobar). Cambiar el perfil no modifica el plan en curso: la app ofrece crear uno nuevo.
+Si cierra la app a la mitad, la encuesta se retoma donde quedó. Los días de su deporte pasan al calendario cuando los confirma.
+
+Después encuentra su perfil en el menú del avatar, junto a «Mi cuenta» (pendiente de aprobar). Cambiar el perfil no modifica el plan en curso: la app ofrece crear uno nuevo.
 
 ## El coach de IA es un usuario especial
 
@@ -277,7 +279,7 @@ Las tablas nuevas entran en el borrado de la cuenta y en la descarga de datos. L
 
 ## Migraciones
 
-Una a la vez. Las tres solo agregan: no quitan ni cambian nada, así que la app instalada sigue funcionando. Mezclar a `main` aplica la migración en producción.
+Una a la vez. Las tres solo agregan: no quitan ni cambian nada, así que la app instalada sigue funcionando. La prueba usa la base de datos actual, y mezclar a `main` aplica la migración en producción. Ver los [riesgos](README.md#riesgos-de-usar-la-base-de-producción).
 
 | Orden | Qué agrega | Tarjeta |
 |---|---|---|
