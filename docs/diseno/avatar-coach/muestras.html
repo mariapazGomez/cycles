@@ -90,6 +90,47 @@ button{font:inherit;color:inherit;cursor:pointer}
 .a-S5 .ring{animation:spin 24s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+/* Espera: toma apuntes */
+.av .ln{stroke-dasharray:100;stroke-dashoffset:0}
+.a-S6 .eyes{animation:S6e 6s ease infinite}
+.a-S6 .pen{animation:S6p 6s linear infinite}
+.a-S6 .l1{animation:S6l1 6s linear infinite}
+.a-S6 .l2{animation:S6l2 6s linear infinite}
+.a-S6 .l3{animation:S6l3 6s linear infinite}
+@keyframes S6e{0%{transform:none}6%,62%{transform:translate(-1px,3px)}70%,100%{transform:none}}
+@keyframes S6p{0%{transform:translate(-26px,-12px)}8%{transform:translate(-26px,-7px)}12%{transform:translate(-19px,-8.5px)}16%{transform:translate(-13px,-6px)}20%{transform:translate(-8px,-8px)}24%{transform:translate(-4px,-7px)}28%{transform:translate(-26px,0)}32%{transform:translate(-20px,-1.5px)}36%{transform:translate(-13px,1px)}40%{transform:translate(-6px,-1.5px)}44%{transform:translate(0,0)}48%{transform:translate(-26px,7px)}52%{transform:translate(-20px,5.5px)}56%{transform:translate(-14px,8px)}60%{transform:translate(-8px,7px)}68%,94%{transform:translate(-2px,-3px)}100%{transform:translate(-26px,-12px)}}
+@keyframes S6l1{0%,8%{stroke-dashoffset:100;opacity:1}24%,90%{stroke-dashoffset:0;opacity:1}98%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:100;opacity:0}}
+@keyframes S6l2{0%,28%{stroke-dashoffset:100;opacity:1}44%,90%{stroke-dashoffset:0;opacity:1}98%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:100;opacity:0}}
+@keyframes S6l3{0%,48%{stroke-dashoffset:100;opacity:1}60%,90%{stroke-dashoffset:0;opacity:1}98%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:100;opacity:0}}
+.a-S7 .body{transform-origin:50px 90px;animation:S7b 6s ease infinite}
+.a-S7 .eyes{animation:S7e 6s ease infinite}
+.a-S7 .pen{animation:S6p 6s linear infinite}
+.a-S7 .l1{animation:S6l1 6s linear infinite}
+.a-S7 .l2{animation:S6l2 6s linear infinite}
+.a-S7 .l3{animation:S6l3 6s linear infinite}
+@keyframes S7b{0%{transform:none}6%,62%{transform:rotate(7deg)}70%,100%{transform:none}}
+@keyframes S7e{0%{transform:none}6%,62%{transform:translate(3px,2px)}70%,100%{transform:none}}
+.a-S8 .eyes{animation:S8e 4s ease infinite}
+.a-S8 .pen{animation:S8p 4s linear infinite}
+.a-S8 .scr{animation:S8s 4s linear infinite}
+@keyframes S8e{0%,8%{transform:none}14%,56%{transform:translate(3px,2px)}64%,100%{transform:none}}
+@keyframes S8p{0%,10%{transform:translate(-18px,-6px)}14%{transform:translate(-18px,0)}20%{transform:translate(-15px,-4px)}26%{transform:translate(-12px,0)}32%{transform:translate(-9px,-4px)}38%{transform:translate(-6px,0)}44%{transform:translate(-3px,-4px)}50%{transform:translate(0,0)}60%,92%{transform:translate(2px,-4px)}100%{transform:translate(-18px,-6px)}}
+@keyframes S8s{0%,14%{stroke-dashoffset:100;opacity:1}50%,78%{stroke-dashoffset:0;opacity:1}90%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:100;opacity:0}}
+.a-S9 .body{transform-origin:50px 90px;animation:S9b 7s ease infinite}
+.a-S9 .eyes{animation:S9e 7s ease infinite}
+.a-S9 .pen{animation:S9p 7s linear infinite}
+.a-S9 .l3{animation:S9l 7s linear infinite}
+@keyframes S9b{0%,6%{transform:none}12%,30%{transform:rotate(-5deg)}38%,100%{transform:none}}
+@keyframes S9e{0%,36%{transform:none}40%,64%{transform:translate(-1px,3px)}72%,100%{transform:none}}
+@keyframes S9p{0%,8%{transform:none}11%{transform:translate(1px,-4px)}14%{transform:none}17%{transform:translate(1px,-4px)}20%,36%{transform:none}42%{transform:translate(-26px,7px)}48%{transform:translate(-20px,5.5px)}54%{transform:translate(-14px,8px)}62%{transform:translate(-8px,7px)}72%,100%{transform:none}}
+@keyframes S9l{0%,42%{stroke-dashoffset:100;opacity:1}62%,90%{stroke-dashoffset:0;opacity:1}98%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:100;opacity:0}}
+.a-P5 .eyes{animation:P5e 2.4s ease infinite}
+.a-P5 .pen{animation:P5p 2.4s ease infinite}
+.a-P5 .ck{animation:P5c 2.4s linear infinite}
+@keyframes P5e{0%{transform:none}6%,36%{transform:translate(-1px,3px)}46%,100%{transform:none}}
+@keyframes P5p{0%,6%{transform:translate(-9px,-2px)}10%{transform:translate(-9px,4px)}18%{transform:translate(-6px,7px)}30%{transform:translate(0,0)}40%,92%{transform:translate(2px,-3px)}100%{transform:translate(-9px,-2px)}}
+@keyframes P5c{0%,10%{stroke-dashoffset:100;opacity:1}30%,88%{stroke-dashoffset:0;opacity:1}96%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:100;opacity:0}}
+
 /* Al elegir */
 .a-P1 .body{animation:P1b 2.4s cubic-bezier(.2,1.5,.4,1) infinite}
 .a-P1 .ring{animation:P1r 2.4s cubic-bezier(.3,1.3,.5,1) infinite}
@@ -261,21 +302,36 @@ function av(m={},cls=''){
     <g class="eyes">${eye('l',40)}${eye('r',60)}</g>
     <g class="brows" opacity="${o(m.brows)}"><path d="M34 38.5l9-3"/><path d="M66 38.5l-9-3"/></g>
     <path class="m-h" d="M43 59q7 8 14 0" opacity="${o(mo==='h')}"/><path class="m-c" d="M43 62q7-4 14 0" opacity="${o(mo==='c')}"/><path class="m-f" d="M44 60.5h12" opacity="${o(mo==='f')}"/>
-  </g></g></svg>`;
+  </g></g>${m.pad?PAD[m.pad.t](m.pad):''}</svg>`;
 }
+const pen=(x,y)=>`<g class="pen"><path d="M${x+2} ${y-2}L${x+13} ${y-13}" stroke="#1f2228" stroke-width="6.5" stroke-linecap="round"/><path d="M${x+3.5} ${y-3.5}L${x+13} ${y-13}" stroke="#f8c537" stroke-width="3.2" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="1.5" fill="#1f2228"/></g>`;
+const LN='fill="none" stroke="#8fb8fb" stroke-width="2.4" stroke-linecap="round" pathLength="100"';
+const PAD={
+ front:({lines=3,check,px=63,py=86})=>`<g class="pad"><rect x="32" y="70" width="36" height="30" rx="3" fill="#fff" stroke="#1f2228" stroke-width="2.6"/><rect x="43" y="67" width="14" height="6" rx="1.5" fill="#1f2228"/>
+  <path class="ln l1" d="M37 79h22" ${LN}/><path class="ln l2" d="M37 86h26" ${LN}/>${lines>2?`<path class="ln l3" d="M37 93h18" ${LN}/>`:''}
+  ${check?'<path class="ln ck" d="M58 90l3 3 6-7" fill="none" stroke="#3080fc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>':''}${pen(px,py)}</g>`,
+ side:()=>`<g class="pad"><rect x="100" y="48" width="27" height="36" rx="3" fill="#fff" stroke="#1f2228" stroke-width="2.4"/><path d="M105 48v-3M111 48v-3M117 48v-3M123 48v-3" stroke="#1f2228" stroke-width="2.2" stroke-linecap="round"/>
+  <path class="ln l1" d="M105 60h16" ${LN}/><path class="ln l2" d="M105 67h17" ${LN}/><path class="ln l3" d="M105 74h12" ${LN}/>${pen(122,67)}</g>`,
+ air:()=>`<g class="pad"><path class="ln scr" d="M80 78q3-5 6 0t6 0t6 0" ${LN}/>${pen(98,78)}</g>`
+};
 const M=[
  {t:'Entrada',d:'Cuando el coach se presenta y en la primera pregunta.',say:'Hola. Te haré preguntas cortas para armar tu fuerza alrededor de tu deporte.',items:[
   {id:'E1',n:'Giro de llegada',now:1,d:'Aparece pequeño, crece con un rebote y el anillo gira hasta su lugar. Luego asoma la cara.',dur:'900 ms',rm:'Aparece completo y sonriente, sin moverse.'},
   {id:'E2',n:'Se dibuja',d:'Los dos arcos se trazan como en la animación de inicio de la app y después aparece la cara. Une la encuesta con la marca.',dur:'1,2 s',rm:'Anillo completo con la cara, sin trazo.'},
   {id:'E3',n:'Despierta',d:'Está quieto con los ojos cerrados, los abre y sonríe. Una entrada tranquila, sin desplazarse.',dur:'1,1 s',base:{eyes:'o'},rm:'Ojos abiertos y sonrisa desde el inicio.'},
   {id:'E4',n:'Sube y saluda',d:'Sube desde abajo con un rebote y se inclina hacia un lado, como un saludo con la cabeza.',dur:'1,4 s',rm:'Aparece completo, sin inclinarse.'}]},
- {t:'Espera',d:'Mientras la persona lee la pregunta o piensa. Solo una de estas a la vez.',say:'Tómate tu tiempo.',sayNote:'(solo si pasan más de 20 segundos)',items:[
+ {t:'Espera',d:'Mientras la persona lee la pregunta o piensa. Solo una de estas a la vez. S6 a S9 responden a tu pedido de que tome apuntes.',say:'Tómate tu tiempo.',sayNote:'(solo si pasan más de 20 segundos)',items:[
+  {id:'S6',n:'Toma apuntes',ask:1,d:'Sostiene una libreta delante, baja la mirada y escribe tres líneas. Luego te mira de nuevo. La libreta cabe dentro del avatar.',dur:'Ciclo de 6 s',base:{pad:{t:'front'}},rm:'Libreta con apuntes y lápiz quieto, mirando al frente.'},
+  {id:'S7',n:'Libreta al lado',ask:1,d:'Se inclina hacia una libreta que tiene al lado y escribe. Se lee más claro, pero necesita espacio extra junto al globo.',dur:'Ciclo de 6 s',base:{pad:{t:'side'}},rm:'Libreta al lado con apuntes, sin inclinarse.'},
+  {id:'S8',n:'Lápiz en el aire',ask:1,d:'Sin libreta: un lápiz escribe un trazo corto al lado y se borra. La versión más liviana.',dur:'Ciclo de 4 s',base:{pad:{t:'air'}},rm:'Lápiz quieto al lado, sin trazo.'},
+  {id:'S9',n:'Piensa y anota',ask:1,d:'Te mira con la cabeza inclinada, da dos golpecitos con el lápiz y escribe una línea. Para una espera más larga.',dur:'Ciclo de 7 s',base:{pad:{t:'front'}},rm:'Libreta con apuntes, mirando al frente.'},
   {id:'S1',n:'Parpadeo',now:1,d:'Parpadea cada pocos segundos. Lo mínimo para sentirse vivo.',dur:'Cada 3,8 s',rm:'Quieto con los ojos abiertos.'},
   {id:'S2',n:'Respira',d:'Crece y se achica muy poco, como si respirara. Da calma sin distraer.',dur:'Ciclo de 4 s',rm:'Quieto.'},
   {id:'S3',n:'Mira las opciones',d:'Baja la mirada hacia las respuestas, se queda un momento y vuelve. Acompaña sin apurar.',dur:'Cada 6 s',rm:'Quieto, mirando al frente.'},
   {id:'S4',n:'Inclina la cabeza',d:'Para una espera larga: inclina el anillo con curiosidad y parpadea.',dur:'Cada 5 s, tras 20 s',rm:'Quieto, sin inclinarse.'},
   {id:'S5',n:'Giro lento',d:'El anillo da una vuelta muy lenta mientras la cara queda fija. Ojo: puede confundirse con «cargando».',dur:'Vuelta de 24 s',rm:'Quieto.'}]},
  {t:'Al elegir una opción',d:'Reacción al tocar una respuesta, en las preguntas normales.',say:'Anotado.',items:[
+  {id:'P5',n:'Lo anota',ask:1,d:'Va con S6 o S9: al elegir, marca un visto azul en la libreta. Coincide con la frase «Anotado».',dur:'600 ms',base:{pad:{t:'front',lines:2,check:1}},rm:'Aparece el visto, sin trazo.'},
   {id:'P1',n:'Salto y giro',now:1,d:'Da un salto pequeño y el anillo da una vuelta completa.',dur:'550 ms',rm:'Sin reacción visible; el globo confirma.'},
   {id:'P2',n:'Asiente',d:'La cara baja y sube dos veces, como un «sí». Más sobrio que el salto.',dur:'500 ms',rm:'Sin reacción visible; el globo confirma.'},
   {id:'P3',n:'Ojos felices',d:'Los ojos se vuelven dos arcos sonrientes por un momento.',dur:'600 ms',rm:'Ojos felices fijos por un momento, sin transición.',still:{eyes:'h'}},
@@ -311,7 +367,7 @@ function draw(){
   cat.innerHTML=M.map(s=>`<section class="moment"><h2>${s.t}</h2><p class="muted">${s.d}</p>
   <div class="say">${av({},'still')}<p><span class="muted">Cómo habla aquí: </span>«${s.say}»${s.sayNote?` <span class="muted">${s.sayNote}</span>`:''}</p></div>
   <div class="grid">${s.items.map(i=>`<article class="card"><div class="stage">${av(still&&i.still?{...i.base,...i.still}:i.base,(still?'still ':'')+'a-'+i.id)}</div>
-  <div class="info"><span class="code">${i.id}${i.now?' <span class="now">en el prototipo actual</span>':''}</span><h3>${i.n}</h3><p>${i.d}</p>
+  <div class="info"><span class="code">${i.id}${i.now?' <span class="now">en el prototipo actual</span>':''}${i.ask?' <span class="now">según tu pedido</span>':''}</span><h3>${i.n}</h3><p>${i.d}</p>
   <div class="dl"><div><span>Duración: </span>${i.dur}</div><div><span>Reducir movimiento: </span>${i.rm}</div></div></div></article>`).join('')}</div></section>`).join('');
 }
 const btn=document.getElementById('rm');

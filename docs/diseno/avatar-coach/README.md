@@ -25,6 +25,7 @@ updated: 2026-12-14
 |---|---|---|
 | 14-12-2026 | Personalidad propuesta (esta ficha) | Pendiente de aprobación |
 | 14-12-2026 | Catálogo de 30 animaciones en 8 momentos | Pendiente de elección |
+| 14-12-2026 | La usuaria pidió: «en la espera me gustaria que la animacion fuera como si tomara apuntes». Se agregaron S6 a S9 y P5 | Dirección dada; falta elegir la variante |
 | — | Avatar 2D o 3D | Sin decidir (ver abajo) |
 | — | Nombre del coach | Abierto en CYC-328, fuera de esta tarjeta |
 
@@ -95,13 +96,13 @@ En molestia y lesión nunca pasa del nivel 1.
 
 ## Catálogo de animaciones
 
-Treinta opciones en ocho momentos. Cada una se ve en vivo en [`muestras.html`](muestras.html), con su pose quieta.
+Treinta y cinco opciones en ocho momentos. Cada una se ve en vivo en [`muestras.html`](muestras.html), con su pose quieta.
 
 | Momento | Opciones |
 |---|---|
 | Entrada | E1 Giro de llegada (actual), E2 Se dibuja, E3 Despierta, E4 Sube y saluda |
-| Espera | S1 Parpadeo (actual), S2 Respira, S3 Mira las opciones, S4 Inclina la cabeza, S5 Giro lento |
-| Al elegir una opción | P1 Salto y giro (actual), P2 Asiente, P3 Ojos felices, P4 Latido del anillo |
+| Espera | S6 Toma apuntes, S7 Libreta al lado, S8 Lápiz en el aire, S9 Piensa y anota (las cuatro según tu pedido), S1 Parpadeo (actual), S2 Respira, S3 Mira las opciones, S4 Inclina la cabeza, S5 Giro lento |
+| Al elegir una opción | P5 Lo anota (va con S6 o S9), P1 Salto y giro (actual), P2 Asiente, P3 Ojos felices, P4 Latido del anillo |
 | Al avanzar | A1 Media vuelta, A2 Pasa a la siguiente, A3 Guiño, A4 Anillo de progreso |
 | Molestia y lesión | C1 Cara de cuidado (actual), C2 Escucha, C3 Respira contigo, C4 Asiente despacio |
 | Perfil completo | F1 Vuelta y salto, F2 Anillo cerrado, F3 Chispas, F4 Salto doble |
@@ -110,7 +111,7 @@ Treinta opciones en ocho momentos. Cada una se ve en vivo en [`muestras.html`](m
 
 ## 2D o 3D
 
-**2D (lo actual).** Es el mismo dibujo del logo, pesa menos de 2 KB y se ve nítido en cualquier tamaño. Las 30 muestras están hechas así. En la app se puede animar con las librerías que ya usa React Native para SVG, o exportar a un formato de animación como Lottie o Rive.
+**2D (lo actual).** Es el mismo dibujo del logo, pesa menos de 2 KB y se ve nítido en cualquier tamaño. Las 35 muestras están hechas así. En la app se puede animar con las librerías que ya usa React Native para SVG, o exportar a un formato de animación como Lottie o Rive.
 
 **3D con Meshy.** Meshy genera modelos 3D a partir de texto o imágenes y ofrece esqueleto y animaciones prediseñadas. Es de pago, con un plan gratuito limitado, y no es de código abierto. Usarlo implicaría:
 
