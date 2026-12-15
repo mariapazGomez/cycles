@@ -1,6 +1,6 @@
 # Pruebas del avatar en 3D con Meshy (CYC-353)
 
-> Guía para una prueba que se hace a mano en la web de Meshy. La pidió la usuaria el 14-12-2026: «ademas me gustaria que hicieramos pruebas con meshy en 3d». **No ha empezado:** falta que decida quién crea la cuenta, con qué plan y si acepta la licencia del plan gratuito.
+> **Descartado por ahora.** El 14-12-2026 la usuaria escribió: «descartemos meshy por ahora .» Esta guía queda para retomarlo. Había pedido la prueba ese mismo día: «ademas me gustaria que hicieramos pruebas con meshy en 3d». No se creó ninguna cuenta ni se subió nada.
 
 ## Lo que hay que saber antes (revisado el 14-12-2026)
 

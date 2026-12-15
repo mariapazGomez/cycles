@@ -1,7 +1,7 @@
 ---
 type: design
 parent: "[[CYC-334]]"
-status: en-aprobacion
+status: seleccion-completa
 tags: [diseno, avatar, coach-online, encuesta]
 created: 2026-12-14
 updated: 2026-12-14
@@ -9,7 +9,7 @@ updated: 2026-12-14
 
 # Avatar del coach online (CYC-353)
 
-> Ficha de personalidad y catálogo de animaciones del avatar del coach online. **La personalidad está aprobada y la selección de animaciones está casi completa** (faltan la entrada y la espera). Las muestras en vivo están en [`muestras.html`](muestras.html).
+> Ficha de personalidad y catálogo de animaciones del avatar del coach online. **La personalidad está aprobada, la selección de animaciones está completa y el avatar se queda en 2D.** Las muestras en vivo están en [`muestras.html`](muestras.html).
 
 ## Contexto para retomar
 
@@ -27,22 +27,25 @@ updated: 2026-12-14
 | 14-12-2026 | Catálogo de 30 animaciones en 8 momentos | Pendiente de elección |
 | 14-12-2026 | La usuaria pidió: «en la espera me gustaria que la animacion fuera como si tomara apuntes». Se agregaron S6 a S9 y P5 | Dirección dada; falta elegir la variante |
 | 14-12-2026 | Selección de animaciones (frase abajo) | **Elegida**, salvo la entrada y la espera |
-| 14-12-2026 | Pruebas en 3D con Meshy: «ademas me gustaria que hicieramos pruebas con meshy en 3d» | Pedidas; falta definir quién crea la cuenta y con qué plan |
-| — | Avatar 2D o 3D | Sin decidir; depende de las pruebas con Meshy |
+| 14-12-2026 | Pruebas en 3D con Meshy: «ademas me gustaria que hicieramos pruebas con meshy en 3d» | Pedidas y luego descartadas |
+| 14-12-2026 | Espera, al elegir y resto (frase abajo) | **Elegida**: S7, P7 y lo ya elegido |
+| 14-12-2026 | Meshy: «descartemos meshy por ahora .» | **Descartado por ahora**: el avatar sigue en 2D |
 | — | Nombre del coach | Abierto en CYC-328, fuera de esta tarjeta |
 
 ## Selección de animaciones
 
 Frase textual de la usuaria, 14-12-2026, chat de «Avatar del coach»: «en el elejir la opcion me gustaria que fuera el p1 pero que hiciera un guiño . en el avanzar que haga la media vuelta. en la lesion el c1 esta bien . en el perfil completo el giro y chispas. en la salida, que vuelva a ser logo . en los errores pensativo. ademas me gustaria que hicieramos pruebas con meshy en 3d . me gusta la personalidad que tiene .»
 
+Segunda frase textual, 14-12-2026, mismo chat: «en la espera, usemos el de la libreta a su lado. al elegir una opcion , lo anota. el resto son todas las elegidas. descartemos meshy por ahora .» Al preguntarle por la entrada, respondió: «el resto usa todas las que ya estaban elegidas».
+
 | Momento | Animación | Nota |
 |---|---|---|
-| Entrada | Por elegir (E1 a E4) | |
-| Espera | Por elegir entre las de apuntes (S6 a S9) | Pidió que tome apuntes |
-| Al elegir | P6 Salto, giro y guiño | Combinación nueva: P1 con un guiño |
+| Entrada | E1 Giro de llegada | La que ya estaba en el prototipo. Interpretación de «el resto usa todas las que ya estaban elegidas» |
+| Espera | S7 Libreta al lado | Necesita espacio junto al globo |
+| Al elegir | P7 Lo anota en su libreta | Hecha para ir con S7. Reemplaza a P6 |
 | Al avanzar | A1 Media vuelta | |
 | Molestia y lesión | C1 Cara de cuidado | |
-| Perfil completo | F5 Vuelta con chispas | Interpretación de «el giro y chispas»: F1 con las chispas de F3. Pendiente de confirmar |
+| Perfil completo | F5 Vuelta con chispas | F1 con las chispas de F3 |
 | Salidas | X3 Vuelve a ser logo | |
 | Errores | R2 Pensativo | |
 
@@ -113,13 +116,13 @@ En molestia y lesión nunca pasa del nivel 1.
 
 ## Catálogo de animaciones
 
-Treinta y siete opciones en ocho momentos. Cada una se ve en vivo en [`muestras.html`](muestras.html), con su pose quieta.
+Treinta y ocho opciones en ocho momentos. Cada una se ve en vivo en [`muestras.html`](muestras.html), con su pose quieta.
 
 | Momento | Opciones |
 |---|---|
-| Entrada | E1 Giro de llegada (actual), E2 Se dibuja, E3 Despierta, E4 Sube y saluda |
-| Espera | S6 Toma apuntes, S7 Libreta al lado, S8 Lápiz en el aire, S9 Piensa y anota (las cuatro según tu pedido), S1 Parpadeo (actual), S2 Respira, S3 Mira las opciones, S4 Inclina la cabeza, S5 Giro lento |
-| Al elegir una opción | P6 Salto, giro y guiño (elegida), P5 Lo anota (va con S6 o S9), P1 Salto y giro (actual), P2 Asiente, P3 Ojos felices, P4 Latido del anillo |
+| Entrada | E1 Giro de llegada (actual, elegida), E2 Se dibuja, E3 Despierta, E4 Sube y saluda |
+| Espera | S6 Toma apuntes, S7 Libreta al lado (elegida), S8 Lápiz en el aire, S9 Piensa y anota (las cuatro según tu pedido), S1 Parpadeo (actual), S2 Respira, S3 Mira las opciones, S4 Inclina la cabeza, S5 Giro lento |
+| Al elegir una opción | P7 Lo anota en su libreta (elegida), P6 Salto, giro y guiño, P5 Lo anota (va con S6 o S9), P1 Salto y giro (actual), P2 Asiente, P3 Ojos felices, P4 Latido del anillo |
 | Al avanzar | A1 Media vuelta, A2 Pasa a la siguiente, A3 Guiño, A4 Anillo de progreso |
 | Molestia y lesión | C1 Cara de cuidado (actual), C2 Escucha, C3 Respira contigo, C4 Asiente despacio |
 | Perfil completo | F5 Vuelta con chispas (elegida), F1 Vuelta y salto, F2 Anillo cerrado, F3 Chispas, F4 Salto doble |
@@ -128,13 +131,8 @@ Treinta y siete opciones en ocho momentos. Cada una se ve en vivo en [`muestras.
 
 ## 2D o 3D
 
-**2D (lo actual).** Es el mismo dibujo del logo, pesa menos de 2 KB y se ve nítido en cualquier tamaño. Las 37 muestras están hechas así. En la app se puede animar con las librerías que ya usa React Native para SVG, o exportar a un formato de animación como Lottie o Rive.
+**2D (lo actual).** Es el mismo dibujo del logo, pesa menos de 2 KB y se ve nítido en cualquier tamaño. Las 38 muestras están hechas así. En la app se puede animar con las librerías que ya usa React Native para SVG, o exportar a un formato de animación como Lottie o Rive.
 
-**3D con Meshy.** La usuaria pidió probarlo el 14-12-2026. La guía de la prueba, con los datos del plan gratuito revisados ese día, está en [`meshy/README.md`](meshy/README.md). En resumen:
+**3D con Meshy.** Se pidió una prueba y luego se descartó por ahora (14-12-2026). Lo que se averiguó del plan gratuito, la licencia y las limitaciones queda en [`meshy/README.md`](meshy/README.md) por si se retoma.
 
-- El plan gratuito permite unos 10 modelos al mes, pero los deja públicos bajo CC BY 4.0. Por ser el logo de Cycles, eso hay que decidirlo antes de subirlo.
-- La API requiere el plan Pro, que es de pago. Sin ella, las pruebas se hacen a mano en la web.
-- El esqueleto automático solo sirve para humanoides y animales de cuatro patas. El avatar saldría quieto, y las animaciones se harían aparte.
-- Un archivo 3D pesa mucho más que el SVG y la app necesitaría un visor 3D.
-
-**Recomendación de esta sesión (pendiente de tu decisión):** usar el 2D en la prueba de concepto mientras se hacen las pruebas en 3D. No se ha usado Meshy ni se ha creado ninguna cuenta.
+**Decisión:** el avatar se queda en 2D.

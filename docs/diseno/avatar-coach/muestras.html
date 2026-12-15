@@ -158,6 +158,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes P6o{0%,8%{opacity:1}11%,30%{opacity:0}33%,100%{opacity:1}}
 @keyframes P6s{0%,8%{opacity:0}11%,30%{opacity:1}33%,100%{opacity:0}}
 
+.a-P7 .body{transform-origin:50px 90px;animation:P7b 2.4s ease infinite}
+.a-P7 .eyes{animation:P7e 2.4s ease infinite}
+.a-P7 .pen{animation:P7p 2.4s linear infinite}
+.a-P7 .n1{animation:P7n 2.4s linear infinite}
+.a-P7 .ck{animation:P7c 2.4s linear infinite}
+@keyframes P7b{0%,100%{transform:none}8%,46%{transform:rotate(6deg)}56%{transform:none}}
+@keyframes P7e{0%,100%{transform:none}8%,46%{transform:translate(3px,2px)}56%{transform:none}}
+@keyframes P7p{0%,4%{transform:translate(-17px,3px)}10%{transform:translate(-17px,7px)}22%{transform:translate(-11px,7px)}26%{transform:translate(-9px,7px)}32%{transform:translate(-6.5px,9.5px)}40%{transform:translate(-1px,3px)}50%,92%{transform:none}100%{transform:translate(-17px,3px)}}
+@keyframes P7n{0%,10%{stroke-dashoffset:100;opacity:1}22%,88%{stroke-dashoffset:0;opacity:1}96%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:100;opacity:0}}
+@keyframes P7c{0%,26%{stroke-dashoffset:100;opacity:1}40%,88%{stroke-dashoffset:0;opacity:1}96%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:100;opacity:0}}
+
 /* Al avanzar */
 .a-A1 .ring{animation:A1 2.6s cubic-bezier(.3,1.2,.5,1) infinite}
 @keyframes A1{0%,10%{transform:none}38%,100%{transform:rotate(180deg)}}
@@ -247,7 +258,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <body>
 <div class="wrap">
 <h1>Avatar del coach online</h1>
-<p class="muted">Personalidad y animaciones del avatar para la encuesta del deportista (CYC-353). La personalidad está aprobada y la selección de animaciones está casi completa. Las muestras se repiten solo para que puedas verlas; en la encuesta cada reacción ocurre una vez.</p>
+<p class="muted">Personalidad y animaciones del avatar para la encuesta del deportista (CYC-353). La personalidad está aprobada y la selección de animaciones está completa. Las muestras se repiten solo para que puedas verlas; en la encuesta cada reacción ocurre una vez.</p>
 
 <div class="bar">
   <button class="toggle" type="button" id="rm" aria-pressed="false">Ver con «Reducir movimiento»</button>
@@ -281,7 +292,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 
 <h2>Tu selección</h2>
-<p class="muted">Lo que elegiste el 14-12-2026. Faltan la entrada y la espera.</p>
+<p class="muted">Lo que elegiste el 14-12-2026, en el orden de la encuesta.</p>
 <div class="grid" id="sel"></div>
 
 <h2>Catálogo completo</h2>
@@ -292,15 +303,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div class="persona">
   <div class="box">
     <h3>2D, como hoy</h3>
-    <p>Es el mismo dibujo del logo, pesa menos de 2 KB y se ve nítido en cualquier tamaño. Todas estas muestras son 2D y se pueden llevar a la app.</p>
-  </div>
-  <div class="box">
-    <h3>3D con Meshy</h3>
-    <p>Pediste probarlo. El plan gratuito permite unos 10 modelos al mes, pero los deja públicos con licencia CC BY 4.0, y es el logo de Cycles. Su esqueleto automático solo sirve para humanoides y animales, así que el avatar saldría quieto. La guía está en meshy/README.md.</p>
-  </div>
-  <div class="box">
-    <h3>Recomendación</h3>
-    <p>Usar el 2D en la prueba de concepto mientras se hacen las pruebas en 3D. Es una propuesta de esta sesión y la decides tú.</p>
+    <p>El avatar se queda en 2D: es el mismo dibujo del logo, pesa menos de 2 KB y se ve nítido en cualquier tamaño. Meshy quedó descartado por ahora el 14-12-2026; lo que se averiguó está en meshy/README.md por si se retoma.</p>
   </div>
 </div>
 </div>
@@ -329,8 +332,8 @@ const PAD={
  front:({lines=3,check,px=63,py=86})=>`<g class="pad"><rect x="32" y="70" width="36" height="30" rx="3" fill="#fff" stroke="#1f2228" stroke-width="2.6"/><rect x="43" y="67" width="14" height="6" rx="1.5" fill="#1f2228"/>
   <path class="ln l1" d="M37 79h22" ${LN}/><path class="ln l2" d="M37 86h26" ${LN}/>${lines>2?`<path class="ln l3" d="M37 93h18" ${LN}/>`:''}
   ${check?'<path class="ln ck" d="M58 90l3 3 6-7" fill="none" stroke="#3080fc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>':''}${pen(px,py)}</g>`,
- side:()=>`<g class="pad"><rect x="100" y="48" width="27" height="36" rx="3" fill="#fff" stroke="#1f2228" stroke-width="2.4"/><path d="M105 48v-3M111 48v-3M117 48v-3M123 48v-3" stroke="#1f2228" stroke-width="2.2" stroke-linecap="round"/>
-  <path class="ln l1" d="M105 60h16" ${LN}/><path class="ln l2" d="M105 67h17" ${LN}/><path class="ln l3" d="M105 74h12" ${LN}/>${pen(122,67)}</g>`,
+ side:({lines=3,check})=>`<g class="pad"><rect x="100" y="48" width="27" height="36" rx="3" fill="#fff" stroke="#1f2228" stroke-width="2.4"/><path d="M105 48v-3M111 48v-3M117 48v-3M123 48v-3" stroke="#1f2228" stroke-width="2.2" stroke-linecap="round"/>
+  <path class="ln l1" d="M105 60h16" ${LN}/><path class="ln l2" d="M105 67h17" ${LN}/>${lines>2?`<path class="ln l3" d="M105 74h12" ${LN}/>`:''}${check?`<path class="ln n1" d="M105 74h6" ${LN}/><path class="ln ck" d="M113 74l2.5 2.5 5.5-6.5" fill="none" stroke="#3080fc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>`:''}${pen(122,67)}</g>`,
  air:()=>`<g class="pad"><path class="ln scr" d="M80 78q3-5 6 0t6 0t6 0" ${LN}/>${pen(98,78)}</g>`
 };
 const M=[
@@ -350,6 +353,7 @@ const M=[
   {id:'S4',n:'Inclina la cabeza',d:'Para una espera larga: inclina el anillo con curiosidad y parpadea.',dur:'Cada 5 s, tras 20 s',rm:'Quieto, sin inclinarse.'},
   {id:'S5',n:'Giro lento',d:'El anillo da una vuelta muy lenta mientras la cara queda fija. Ojo: puede confundirse con «cargando».',dur:'Vuelta de 24 s',rm:'Quieto.'}]},
  {t:'Al elegir una opción',d:'Reacción al tocar una respuesta, en las preguntas normales.',say:'Anotado.',items:[
+  {id:'P7',n:'Lo anota en su libreta',mine:1,d:'Va con S7: al elegir, se inclina hacia la libreta, escribe una línea corta y marca un visto azul. El globo dice «Anotado».',dur:'600 ms',base:{pad:{t:'side',lines:2,check:1}},rm:'La línea y el visto aparecen sin trazo, sin inclinarse.'},
   {id:'P6',n:'Salto, giro y guiño',mine:1,d:'Tu combinación: el salto y la vuelta de P1, y en lo alto del salto guiña un ojo.',dur:'550 ms',rm:'Sin reacción visible; el globo confirma.'},
   {id:'P5',n:'Lo anota',ask:1,d:'Va con S6 o S9: al elegir, marca un visto azul en la libreta. Coincide con la frase «Anotado».',dur:'600 ms',base:{pad:{t:'front',lines:2,check:1}},rm:'Aparece el visto, sin trazo.'},
   {id:'P1',n:'Salto y giro',now:1,d:'Da un salto pequeño y el anillo da una vuelta completa.',dur:'550 ms',rm:'Sin reacción visible; el globo confirma.'},
@@ -383,7 +387,7 @@ const M=[
   {id:'R4',n:'Reintenta',d:'Cierra los ojos y el anillo gira como indicador de carga mientras vuelve a intentar.',dur:'Mientras carga',base:{eyes:'s',mouth:'f'},rm:'Ojos cerrados, sin girar; el globo dice «Guardando».'}]}
 ];
 const cat=document.getElementById('catalog'),sel=document.getElementById('sel');
-const SEL=[['Entrada',null,'Por elegir: E1 a E4.'],['Espera',null,'Por elegir: una de las de apuntes, S6 a S9.'],['Al elegir','P6'],['Al avanzar','A1'],['Molestia y lesión','C1'],['Perfil completo','F5'],['Salidas','X3'],['Errores','R2']];
+const SEL=[['Entrada','E1'],['Espera','S7'],['Al elegir','P7'],['Al avanzar','A1'],['Molestia y lesión','C1'],['Perfil completo','F5'],['Salidas','X3'],['Errores','R2']];
 const ALL=Object.fromEntries(M.flatMap(s=>s.items).map(i=>[i.id,i]));
 const card=(i,moment)=>`<article class="card"><div class="stage">${av(still&&i.still?{...i.base,...i.still}:i.base,(still?'still ':'')+'a-'+i.id)}</div>
   <div class="info"><span class="code">${moment?moment+': ':''}${i.id}${i.now?' <span class="now">en el prototipo actual</span>':''}${i.ask?' <span class="now">según tu pedido</span>':''}${i.mine?' <span class="now">tu combinación</span>':''}${!moment&&SEL.some(x=>x[1]===i.id)?' <span class="now">elegida</span>':''}</span><h3>${i.n}</h3><p>${i.d}</p>
