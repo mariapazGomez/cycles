@@ -162,7 +162,7 @@ export class AuthService {
     // Siempre se calcula un bcrypt, exista o no la cuenta (ver DUMMY_PASSWORD_HASH).
     const compared = await bcrypt.compare(dto.password, user?.passwordHash ?? DUMMY_PASSWORD_HASH);
     const matches = compared && Boolean(user?.passwordHash);
-    if (!user || !matches) {
+    if (!user || !matches || (this.config.get("CYCLES_ENV") === "test" && !user.isDemo)) {
       this.alerts.failedLogin(ip, dto.email, "POST /auth/login");
       throw new UnauthorizedException("Credenciales inválidas");
     }
@@ -360,6 +360,10 @@ export class AuthService {
     }
 
     const tokenHash = hashToken(rawRefreshToken);
+    if (this.config.get("CYCLES_ENV") === "test") {
+      const owner = await this.prisma.user.findUnique({ where: { id: payload.sub }, select: { isDemo: true } });
+      if (!owner?.isDemo) throw new UnauthorizedException("Refresh token inválido");
+    }
     const stored = await this.prisma.refreshToken.findUnique({ where: { tokenHash } });
 
     if (stored?.revokedAt) {
@@ -388,6 +392,10 @@ export class AuthService {
   }
 
   async logout(rawRefreshToken: string): Promise<void> {
+    if (this.config.get("CYCLES_ENV") === "test") {
+      try { this.jwt.verify(rawRefreshToken, { secret: this.config.get<string>("JWT_REFRESH_SECRET") }); }
+      catch { return; }
+    }
     const tokenHash = hashToken(rawRefreshToken);
     await this.prisma.refreshToken.updateMany({
       where: { tokenHash, revokedAt: null },

@@ -54,6 +54,7 @@ export class InvitationsService implements OnApplicationBootstrap, OnModuleDestr
   // Respaldo de la llamada externa: mientras la API esté despierta, la cola se
   // revisa cada 10 minutos y al arrancar.
   onApplicationBootstrap(): void {
+    if (this.config.get("CYCLES_ENV") === "test") return;
     if (this.config.get<string>("NODE_ENV") !== "production") return;
     const tick = () => void this.runQueue().catch((err) => this.logger.error(`Falló la cola de invitaciones: ${errorName(err)}`));
     tick();

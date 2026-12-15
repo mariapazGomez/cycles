@@ -1,3 +1,4 @@
+import { TestEnvironmentGuard } from "./common/guards/test-environment.guard";
 import { Module } from "@nestjs/common";
 import { APP_GUARD } from "@nestjs/core";
 import { ConfigModule } from "@nestjs/config";
@@ -67,6 +68,6 @@ import { HealthController } from "./health/health.controller";
   controllers: [HealthController],
   // Límite de intentos en toda la API (docs/SEGURIDAD.md, S-01), con alertas
   // cuando una IP se bloquea seguido (docs/PLAN-Seguridad.md, 1E).
-  providers: [{ provide: APP_GUARD, useClass: AlertingThrottlerGuard }],
+  providers: [{ provide: APP_GUARD, useClass: TestEnvironmentGuard }, { provide: APP_GUARD, useClass: AlertingThrottlerGuard }],
 })
 export class AppModule {}

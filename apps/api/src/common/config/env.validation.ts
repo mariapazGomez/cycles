@@ -25,7 +25,15 @@ export function validateEnv(config: Record<string, unknown>): Record<string, unk
   const value = (key: string) => (typeof config[key] === "string" ? (config[key] as string).trim() : "");
   const isProduction = value("NODE_ENV") === "production";
 
-  const required = isProduction ? [...ALWAYS_REQUIRED, ...PRODUCTION_REQUIRED] : ALWAYS_REQUIRED;
+  const testEnvironment = config.CYCLES_ENV === "test";
+  if (config.CYCLES_ENV && !testEnvironment) errors.push("CYCLES_ENV debe ser test o quedar vacía.");
+  if (testEnvironment && !isProduction) errors.push("El entorno de test requiere NODE_ENV=production.");
+  if (testEnvironment) {
+    for (const key of ["RESEND_API_KEY", "SLACK_SECURITY_WEBHOOK_URL", "SLACK_ACTIVITY_WEBHOOK_URL", "SLACK_CONTACT_WEBHOOK_URL", "APP_STORE_CONNECT_PRIVATE_KEY", "APPLE_PRIVATE_KEY", "EMAIL_HISTORY_HMAC_KEY", "ACTIVITY_CRON_SECRET", "INVITATIONS_CRON_SECRET"]) {
+      if (value(key)) errors.push(`El entorno de test no admite ${key}.`);
+    }
+  }
+  const required = testEnvironment ? [...ALWAYS_REQUIRED, "CORS_ORIGINS"] : isProduction ? [...ALWAYS_REQUIRED, ...PRODUCTION_REQUIRED] : ALWAYS_REQUIRED;
   for (const key of required) {
     if (!value(key)) {
       errors.push(`Falta la variable ${key}.`);

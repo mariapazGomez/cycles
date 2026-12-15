@@ -29,6 +29,10 @@ export class MailService {
     private readonly config: ConfigService,
     private readonly alerts: SecurityAlertService,
   ) {
+    if (this.config.get("CYCLES_ENV") === "test") {
+      this.resend = null;
+      return;
+    }
     const apiKey = this.config.get<string>("RESEND_API_KEY");
     this.resend = apiKey ? new Resend(apiKey) : null;
     // En producción nunca se entra en modo desarrollo: los enlaces con token
@@ -77,6 +81,7 @@ export class MailService {
   }
 
   private async deliver(to: string, content: EmailContent, devLog: string, replyToOverride?: string): Promise<void> {
+    if (this.config.get("CYCLES_ENV") === "test") return;
     if (!this.resend) {
       this.logger.log(devLog);
       return;

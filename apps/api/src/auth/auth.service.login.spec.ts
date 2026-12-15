@@ -5,12 +5,12 @@ import { AuthService, DUMMY_PASSWORD_HASH } from "./auth.service";
 // Igualar los tiempos del login (CYC-95, S-10): el login siempre corre bcrypt, y
 // el hash ficticio nunca deja entrar a nadie.
 
-function setup(user: object | null) {
+function setup(user: object | null, environment?: string) {
   const prisma = { user: { findUnique: jest.fn().mockResolvedValue(user) } };
   const alerts = { failedLogin: jest.fn() };
   const jwt = { sign: jest.fn().mockReturnValue("jwt") };
   const prismaFull = { ...prisma, refreshToken: { create: jest.fn() } };
-  const service = new AuthService(prismaFull as never, jwt as never, { get: jest.fn() } as never, {} as never, alerts as never, {} as never, {} as never, { recordRegistration: jest.fn(), onEmailVerified: jest.fn() } as never, { recordRegistration: jest.fn() } as never, {} as never, {} as never);
+  const service = new AuthService(prismaFull as never, jwt as never, { get: jest.fn((key) => key === "CYCLES_ENV" ? environment : undefined) } as never, {} as never, alerts as never, {} as never, {} as never, { recordRegistration: jest.fn(), onEmailVerified: jest.fn() } as never, { recordRegistration: jest.fn() } as never, {} as never, {} as never);
   return { service, alerts };
 }
 
@@ -20,6 +20,12 @@ describe("AuthService.login: tiempos iguales", () => {
     compare = jest.spyOn(bcrypt, "compare");
   });
   afterEach(() => compare.mockRestore());
+
+  it("test rechaza una cuenta real incluso con credenciales válidas", async () => {
+    const { service } = setup({ isDemo: false, passwordHash: DUMMY_PASSWORD_HASH, emailVerifiedAt: new Date() }, "test");
+    compare.mockResolvedValue(true);
+    await expect(service.login({ email: "real@e2e.test", password: "x" }, "localhost")).rejects.toThrow(UnauthorizedException);
+  });
 
   it("el hash ficticio es un bcrypt de costo 12 válido", () => {
     expect(DUMMY_PASSWORD_HASH).toMatch(/^\$2[aby]\$12\$.{53}$/);
