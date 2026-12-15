@@ -1,7 +1,7 @@
 ---
 type: design
 parent: "[[CYC-334]]"
-status: seleccion-completa
+status: aprobado
 tags: [diseno, avatar, coach-online, encuesta]
 created: 2026-12-14
 updated: 2026-12-14
@@ -9,7 +9,7 @@ updated: 2026-12-14
 
 # Avatar del coach online (CYC-353)
 
-> Ficha de personalidad y catálogo de animaciones del avatar del coach online. **La personalidad está aprobada, la selección de animaciones está completa y el avatar se queda en 2D.** Las muestras en vivo están en [`muestras.html`](muestras.html).
+> Ficha de personalidad y catálogo de animaciones del avatar del coach online. **Aprobado el 14-12-2026:** personalidad, selección de animaciones y avatar en 2D. Las muestras en vivo están en [`muestras.html`](muestras.html).
 
 ## Contexto para retomar
 
@@ -30,6 +30,7 @@ updated: 2026-12-14
 | 14-12-2026 | Pruebas en 3D con Meshy: «ademas me gustaria que hicieramos pruebas con meshy en 3d» | Pedidas y luego descartadas |
 | 14-12-2026 | Espera, al elegir y resto (frase abajo) | **Elegida**: S7, P7 y lo ya elegido |
 | 14-12-2026 | Meshy: «descartemos meshy por ahora .» | **Descartado por ahora**: el avatar sigue en 2D |
+| 14-12-2026 | Aprobación final de la página de muestras con la selección completa, P7 incluida: «apruebo» | **Aprobado** |
 | — | Nombre del coach | Abierto en CYC-328, fuera de esta tarjeta |
 
 ## Selección de animaciones
