@@ -41,6 +41,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .dl{display:grid;gap:4px;margin-top:2px;font-size:13px}
 .dl span{color:var(--muted-foreground,#5c6068)}
 .now{font-size:12px;color:var(--info,#1a55c2)}
+.empty{border:1px dashed var(--border,#bfc4cc);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:6px;justify-content:center;min-height:200px}
+.empty .what{font-size:12px;color:var(--muted-foreground,#5c6068)}
 
 /* ── Avatar ─────────────────────────────────────────── */
 .av .body,.av .ring,.av .halo,.av .sparks{transform-origin:50px 50px}
@@ -149,6 +151,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes P4r{0%,24%,100%{transform:none}10%{transform:scale(1.1)}}
 @keyframes P4h{0%{opacity:.5;transform:scale(.95)}35%,100%{opacity:0;transform:scale(1.4)}}
 
+.a-P6 .body{animation:P1b 2.4s cubic-bezier(.2,1.5,.4,1) infinite}
+.a-P6 .ring{animation:P1r 2.4s cubic-bezier(.3,1.3,.5,1) infinite}
+.a-P6 .eye.r .o{animation:P6o 2.4s infinite}
+.a-P6 .eye.r .s{animation:P6s 2.4s infinite}
+@keyframes P6o{0%,8%{opacity:1}11%,30%{opacity:0}33%,100%{opacity:1}}
+@keyframes P6s{0%,8%{opacity:0}11%,30%{opacity:1}33%,100%{opacity:0}}
+
 /* Al avanzar */
 .a-A1 .ring{animation:A1 2.6s cubic-bezier(.3,1.2,.5,1) infinite}
 @keyframes A1{0%,10%{transform:none}38%,100%{transform:rotate(180deg)}}
@@ -194,6 +203,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .a-F4 .body{transform-origin:50px 90px;animation:F4 2.6s ease infinite}
 @keyframes F4{0%,46%,100%{transform:none}10%{transform:translateY(-13px)}19%{transform:scale(1.07,.9)}28%{transform:translateY(-7px)}37%{transform:scale(1.04,.94)}}
 
+.a-F5 .body{animation:F1b 2.8s cubic-bezier(.2,1.5,.4,1) infinite}
+.a-F5 .ring{animation:F1r 2.8s cubic-bezier(.3,1.2,.5,1) infinite}
+.a-F5 .sparks{animation:F3 2.8s ease-out infinite}
+
 /* Salidas */
 .a-X1 .eye .o{animation:X1off 4s infinite}
 .a-X1 .eye .s{animation:X1on 4s infinite}
@@ -234,7 +247,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <body>
 <div class="wrap">
 <h1>Avatar del coach online</h1>
-<p class="muted">Propuesta de personalidad y catálogo de animaciones posibles para la encuesta del deportista (CYC-353). Nada está aprobado: elige las que te gusten por su código. Las muestras se repiten solo para que puedas verlas; en la encuesta cada reacción ocurre una vez.</p>
+<p class="muted">Personalidad y animaciones del avatar para la encuesta del deportista (CYC-353). La personalidad está aprobada y la selección de animaciones está casi completa. Las muestras se repiten solo para que puedas verlas; en la encuesta cada reacción ocurre una vez.</p>
 
 <div class="bar">
   <button class="toggle" type="button" id="rm" aria-pressed="false">Ver con «Reducir movimiento»</button>
@@ -267,6 +280,12 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
 </div>
 
+<h2>Tu selección</h2>
+<p class="muted">Lo que elegiste el 14-12-2026. Faltan la entrada y la espera.</p>
+<div class="grid" id="sel"></div>
+
+<h2>Catálogo completo</h2>
+<p class="muted">Todas las opciones, incluidas las que no elegiste, para comparar.</p>
 <div id="catalog"></div>
 
 <h2>2D o 3D</h2>
@@ -331,6 +350,7 @@ const M=[
   {id:'S4',n:'Inclina la cabeza',d:'Para una espera larga: inclina el anillo con curiosidad y parpadea.',dur:'Cada 5 s, tras 20 s',rm:'Quieto, sin inclinarse.'},
   {id:'S5',n:'Giro lento',d:'El anillo da una vuelta muy lenta mientras la cara queda fija. Ojo: puede confundirse con «cargando».',dur:'Vuelta de 24 s',rm:'Quieto.'}]},
  {t:'Al elegir una opción',d:'Reacción al tocar una respuesta, en las preguntas normales.',say:'Anotado.',items:[
+  {id:'P6',n:'Salto, giro y guiño',mine:1,d:'Tu combinación: el salto y la vuelta de P1, y en lo alto del salto guiña un ojo.',dur:'550 ms',rm:'Sin reacción visible; el globo confirma.'},
   {id:'P5',n:'Lo anota',ask:1,d:'Va con S6 o S9: al elegir, marca un visto azul en la libreta. Coincide con la frase «Anotado».',dur:'600 ms',base:{pad:{t:'front',lines:2,check:1}},rm:'Aparece el visto, sin trazo.'},
   {id:'P1',n:'Salto y giro',now:1,d:'Da un salto pequeño y el anillo da una vuelta completa.',dur:'550 ms',rm:'Sin reacción visible; el globo confirma.'},
   {id:'P2',n:'Asiente',d:'La cara baja y sube dos veces, como un «sí». Más sobrio que el salto.',dur:'500 ms',rm:'Sin reacción visible; el globo confirma.'},
@@ -347,6 +367,7 @@ const M=[
   {id:'C3',n:'Respira contigo',d:'Respira más lento que en la espera normal. Baja el ritmo de la pantalla.',dur:'Ciclo de 6 s',base:{mouth:'c'},rm:'Quieto con cara de cuidado.'},
   {id:'C4',n:'Asiente despacio',d:'Reemplaza la reacción al elegir en estas preguntas: un solo «sí» lento, sin salto.',dur:'900 ms',base:{mouth:'c'},rm:'Sin reacción visible; el globo dice «Gracias por contármelo».'}]},
  {t:'Perfil completo',d:'La única celebración grande, al terminar la encuesta.',say:'Listo. Ya tengo lo que necesito para tu plan.',items:[
+  {id:'F5',n:'Vuelta con chispas',mine:1,d:'Tu combinación: salta, el anillo da una vuelta completa y salen chispas azules, con ojos felices.',dur:'800 ms',base:{eyes:'h'},rm:'Ojos felices fijos, sin chispas.'},
   {id:'F1',n:'Vuelta y salto',d:'Salta más alto que al elegir y el anillo da una vuelta completa, con ojos felices.',dur:'800 ms',base:{eyes:'h'},rm:'Ojos felices fijos.'},
   {id:'F2',n:'Anillo cerrado',d:'Los espacios del anillo se cierran hasta formar un círculo completo: el ciclo está listo. Cambia el logo por un momento.',dur:'1,2 s',base:{eyes:'h'},rm:'Anillo cerrado fijo, con ojos felices.'},
   {id:'F3',n:'Chispas',d:'Ocho puntos azules salen del anillo y se desvanecen mientras salta.',dur:'800 ms',base:{eyes:'h'},rm:'Ojos felices, sin chispas.'},
@@ -361,14 +382,18 @@ const M=[
   {id:'R3',n:'Sin conexión',d:'Los dos arcos se separan y pierden color hasta que vuelve la conexión.',dur:'Mientras dure',base:{mouth:'f'},rm:'Arcos separados y tenues, sin moverse.'},
   {id:'R4',n:'Reintenta',d:'Cierra los ojos y el anillo gira como indicador de carga mientras vuelve a intentar.',dur:'Mientras carga',base:{eyes:'s',mouth:'f'},rm:'Ojos cerrados, sin girar; el globo dice «Guardando».'}]}
 ];
-const cat=document.getElementById('catalog');
+const cat=document.getElementById('catalog'),sel=document.getElementById('sel');
+const SEL=[['Entrada',null,'Por elegir: E1 a E4.'],['Espera',null,'Por elegir: una de las de apuntes, S6 a S9.'],['Al elegir','P6'],['Al avanzar','A1'],['Molestia y lesión','C1'],['Perfil completo','F5'],['Salidas','X3'],['Errores','R2']];
+const ALL=Object.fromEntries(M.flatMap(s=>s.items).map(i=>[i.id,i]));
+const card=(i,moment)=>`<article class="card"><div class="stage">${av(still&&i.still?{...i.base,...i.still}:i.base,(still?'still ':'')+'a-'+i.id)}</div>
+  <div class="info"><span class="code">${moment?moment+': ':''}${i.id}${i.now?' <span class="now">en el prototipo actual</span>':''}${i.ask?' <span class="now">según tu pedido</span>':''}${i.mine?' <span class="now">tu combinación</span>':''}${!moment&&SEL.some(x=>x[1]===i.id)?' <span class="now">elegida</span>':''}</span><h3>${i.n}</h3><p>${i.d}</p>
+  <div class="dl"><div><span>Duración: </span>${i.dur}</div><div><span>Reducir movimiento: </span>${i.rm}</div></div></div></article>`;
 let still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function draw(){
   cat.innerHTML=M.map(s=>`<section class="moment"><h2>${s.t}</h2><p class="muted">${s.d}</p>
   <div class="say">${av({},'still')}<p><span class="muted">Cómo habla aquí: </span>«${s.say}»${s.sayNote?` <span class="muted">${s.sayNote}</span>`:''}</p></div>
-  <div class="grid">${s.items.map(i=>`<article class="card"><div class="stage">${av(still&&i.still?{...i.base,...i.still}:i.base,(still?'still ':'')+'a-'+i.id)}</div>
-  <div class="info"><span class="code">${i.id}${i.now?' <span class="now">en el prototipo actual</span>':''}${i.ask?' <span class="now">según tu pedido</span>':''}</span><h3>${i.n}</h3><p>${i.d}</p>
-  <div class="dl"><div><span>Duración: </span>${i.dur}</div><div><span>Reducir movimiento: </span>${i.rm}</div></div></div></article>`).join('')}</div></section>`).join('');
+  <div class="grid">${s.items.map(i=>card(i)).join('')}</div></section>`).join('');
+  sel.innerHTML=SEL.map(([m,id,t])=>id?card(ALL[id],m):`<div class="empty"><span class="what">${m}</span><p>${t}</p></div>`).join('');
 }
 const btn=document.getElementById('rm');
 btn.onclick=()=>{still=!still;btn.setAttribute('aria-pressed',still);draw();};
