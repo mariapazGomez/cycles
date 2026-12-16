@@ -1,0 +1,34 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Crear cuenta en Cycles</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9edf3;color:#18212e;font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{background:white;max-width:390px;margin:12px auto;min-height:min(820px,95dvh);display:flex;flex-direction:column}.status{display:flex;justify-content:space-between;padding:14px 24px;font-size:13px;font-weight:600}.hero{background:radial-gradient(circle at 18% 22%,#cee0ff 2px,transparent 3px),radial-gradient(circle at 85% 73%,#cee0ff 2px,transparent 3px),#f4f7fb;display:grid;place-content:center;text-align:center;height:210px;font-size:24px;font-weight:600}.hero svg{width:72px;height:72px;margin:0 auto 10px}h1:focus{outline:none}.message.ok{color:#1e6b32}section{padding:20px 24px;display:flex;flex-direction:column;gap:12px;flex:1}h1{letter-spacing:-.035em;font-size:32px;line-height:1.09;margin:8px 0;font-weight:600}p{line-height:1.5;margin:0;color:#485769}button,input{font:inherit;border-radius:6px}button{min-height:48px;padding:10px;color:#155ab8;background:white;border:1px solid #a8bad3;cursor:pointer;font-weight:550}.primary{background:#1865d6;color:white;border:0}.apple{background:#17191c;color:white;border:0}.back{align-self:start;border:0;padding:0}.push{flex:1}label{display:grid;gap:5px;font-size:14px}input{min-height:48px;width:100%;border:1px solid #abb8c9;padding:10px}.accept{display:block;line-height:1.5}.accept input{width:18px;min-height:18px;vertical-align:middle}a{color:#1659b4}.legal{font-size:13px;display:flex;justify-content:center;gap:16px}.code{letter-spacing:.45em;font-size:25px}.message{color:#92311e}.message:empty{display:none}aside{max-width:390px;margin:10px auto 24px;font-size:14px}select{font:inherit}button:disabled{opacity:.65}
+</style><main><div class="status"><span>9:41</span><span aria-hidden="true">▮▮▮ ▰</span></div><div id="hero" class="hero"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#3080fc" stroke-width="17" stroke-linecap="round"><path d="M17.09 69A38 38 0 0 1 61.74 13.86M81.5 28.75A38 38 0 0 1 35.77 85.23"/></svg>Cycles</div><section id="screen"></section></main><aside><label>Simular respuesta de la maqueta<select id="scenario"><option>Correcta</option><option>Error de conexión</option><option>Código incorrecto</option><option>Código vencido</option></select></label></aside>
+<script>
+const screen=document.querySelector('#screen'),hero=document.querySelector('#hero'),scenario=document.querySelector('#scenario');
+const privacy='<a target="_blank" rel="noopener" href="https://app.getcycles.app/privacidad">Política de privacidad</a>',terms='<a target="_blank" rel="noopener" href="https://app.getcycles.app/terminos">Términos de uso</a>';
+const form={}, titles=['Entrena con un plan que se adapta a ti','Crea tu cuenta','Tus datos','Revisa tu correo'];
+let step=0;
+function action(label,fn,style=''){const b=document.createElement('button');b.textContent=label;b.className=style;b.onclick=fn;screen.append(b);return b}
+function add(html){screen.insertAdjacentHTML('beforeend',html)}
+function notify(text,ok){const s=screen.querySelector('[role=status]');s.textContent=text;s.classList.toggle('ok',!!ok)}
+function simulate(b,text,done){const label=b.textContent;b.disabled=true;b.textContent=text;setTimeout(()=>{if(!b.isConnected)return;b.disabled=false;b.textContent=label;if(scenario.value==='Error de conexión')notify('No pudimos conectarnos. Inténtalo de nuevo.');else done()},700)}
+function draw(n){
+ step=n;screen.replaceChildren();hero.hidden=n>1;hero.style.display=n>1?'none':'grid';
+ if(n)action('‹  Volver',()=>draw(n-1),'back');
+ add('<h1 tabindex="-1">'+titles[n]+'</h1>');
+ if(!n){add('<p>Tu fuerza, alrededor de tu deporte.</p><div class="push"></div>');action('Crear cuenta',()=>draw(1),'primary')}
+ if(n===1){for(const provider of ['Apple','Google']){const b=action('Continuar con '+provider,()=>simulate(b,'Conectando…',()=>notify('Aquí continúa la autorización con '+provider+'.')),provider==='Apple'?'apple':'')}action('Continuar con correo',()=>draw(2));add('<div class="push"></div>')}
+ if(n<2)action('Ya tengo cuenta',()=>notify('Aquí se abre el inicio de sesión existente.'));
+ if(n===0)add('<div class="legal">'+privacy+terms+'</div>');
+ if(n===2){
+ add('<label>Nombre<input id="name" autocomplete="given-name" required></label><label>Correo<input id="email" type="email" autocomplete="email" required></label><label>Contraseña<input id="password" type="password" autocomplete="new-password" required></label><label class="accept"><input id="policy" type="checkbox" required> Tengo 18 años o más y acepto los '+terms+' y la '+privacy+'.</label><div class="push"></div>');
+ for(const el of screen.querySelectorAll('input')){if(el.type==='checkbox')el.checked=!!form.policy;else el.value=form[el.id]||'';el.oninput=()=>form[el.id]=el.type==='checkbox'?el.checked:el.value}
+ const b=action('Crear cuenta',()=>{for(const el of screen.querySelectorAll('input'))if(!el.reportValidity())return;simulate(b,'Creando cuenta…',()=>draw(3))},'primary')}
+ if(n===3){
+ add('<p>Te enviamos un código de 6 dígitos a <strong id="dest"></strong>. Escríbelo aquí para confirmar tu cuenta.</p><label>Código<input class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></label>');screen.querySelector('#dest').textContent=form.email;
+ const code=screen.querySelector('.code');code.oninput=()=>code.value=code.value.replace(/[^0-9]/g,'');
+ const resend=action('Reenviar código',()=>simulate(resend,'Enviando…',()=>{code.value='';scenario.selectedIndex=0;notify('Enviamos un código nuevo. Revisa tu correo.',true);code.focus()}));add('<div class="push"></div>');
+ const b=action('Confirmar',()=>{if(!code.reportValidity())return;simulate(b,'Verificando…',()=>{if(scenario.selectedIndex===2)notify('El código es incorrecto. Revísalo e inténtalo de nuevo.');else if(scenario.selectedIndex===3)notify('El código venció. Toca Reenviar código para recibir otro.');else{notify('Cuenta confirmada. Aquí comienza la encuesta.',true);b.disabled=true;resend.disabled=true;code.disabled=true}})},'primary')}
+ add('<p role="status" class="message"></p>');screen.querySelector('h1').focus()
+}
+draw(0)
+</script></html>
