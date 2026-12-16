@@ -14,17 +14,21 @@ test("cada clave es única y las condiciones usan respuestas de pasos anteriores
       keys.add(option.key);
     }
     if (question.when) assert.ok(previous.get(question.when.question)?.has(question.when.equals));
-    if (question.answer === "text") assert.equal(question.maxLength, 60);
+    for (const variant of [question.textWhen, question.coachWhen].filter(Boolean)) {
+      assert.ok(previous.get(variant.question)?.has(variant.equals));
+    }
     previous.set(question.key, keys);
   }
 });
 
-test("los límites y los lados de rodilla y tobillo se comparten entre clientes", () => {
+test("el catálogo respeta los deportes, el evento, las zonas y los límites aprobados", () => {
   const byKey = new Map(questions.map(q => [q.key, q]));
   assert.deepEqual(byKey.get("strengthDays").values, [1, 2, 3, 4]);
   assert.deepEqual(byKey.get("sessionMinutes").values, [30, 45, 60, 90]);
   const zones = byKey.get("discomfortZones").options.map(o => o.key);
-  for (const key of ["rodilla_izquierda", "rodilla_derecha", "tobillo_izquierdo", "tobillo_derecho"]) {
-    assert.ok(zones.includes(key));
-  }
+  assert.deepEqual(zones, ["hombro_brazo", "espalda_cuello", "cadera", "rodilla", "tobillo", "pie", "otra"]);
+  assert.equal(byKey.get("discomfortZones").answer, "single");
+  assert.deepEqual(byKey.get("sport").options.map(o => o.key), ["futbol", "running", "triatlon", "ciclismo", "voleibol", "basquetbol", "otro"]);
+  assert.deepEqual(questions.slice(7, 11).map(q => q.key), ["hasEvent", "eventName", "eventStartDate", "goal"]);
+  assert.deepEqual(questions.filter(q => q.answer === "text").map(q => q.maxLength), [20, 40, 40, 180, 180]);
 });
