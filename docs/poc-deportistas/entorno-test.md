@@ -82,3 +82,11 @@ La guía paso a paso se entrega con CYC-333. Las direcciones y claves se pegan e
 - Un arreglo urgente se puede publicar solo, sin llevar lo demás.
 - Las reglas de `AGENTS.md` §6 tendrán que actualizarse: mezclar ya no publicará la web ni la API en producción, pero un cambio en la base sí llegará a ella.
 - No revisé si un segundo servicio cabe en los planes gratuitos de Render y Vercel. Las compilaciones de iOS tienen un cupo de 25 horas al mes, y habrá dos apps.
+
+## Configurar la API y la web de prueba
+
+1. En Render crea un Blueprint independiente del mismo repositorio con la ruta `render.test.yaml`. Pega la conexión de la base compartida en el servicio nuevo. Genera dos secretos JWT nuevos, distintos entre sí y exclusivos de test, de al menos 64 caracteres cada uno. El servicio compila desde `main` sin ejecutar migraciones.
+2. Agrega el dominio personalizado `api-test.getcycles.app` al servicio nuevo. Completa en DNS los registros que indique Render y espera el certificado.
+3. En Vercel importa el repositorio como **proyecto nuevo**, con raíz `deploy/web-test`, acceso a los archivos fuera de esa raíz y rama `main`. Agrega `test.getcycles.app` y completa sus registros DNS. La compilación usa la API de prueba y ambos dominios permiten la cookie de sesión del navegador.
+4. Abre la web de prueba e ingresa con las credenciales privadas de una cuenta de demostración existente, verificada y vinculada solo a otras cuentas ficticias. Si falta una cuenta de esas características, solicita su preparación al Revisor antes de probar. El registro público está cerrado.
+5. Comprueba la renovación de la sesión al recargar la página. Para probar un cambio antes de publicarlo, espera a que el Revisor confirme el cambio de rama de producción de CYC-346.

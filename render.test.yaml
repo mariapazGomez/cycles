@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: cycles-api-test
+    runtime: node
+    plan: free
+    region: virginia # la misma región que la base en Supabase (paso 2)
+    branch: main
+    autoDeployTrigger: commit
+    buildFilter:
+      paths:
+        - apps/api/**
+        - packages/**
+        - package.json
+        - package-lock.json
+        - render.test.yaml
+    buildCommand: >-
+      npm ci --include=dev &&
+      npx prisma generate --schema apps/api/prisma/schema.prisma &&
+      npm run build --workspace apps/api
+    startCommand: node apps/api/dist/main.js
+    healthCheckPath: /health
+    envVars:
+      - key: CYCLES_ENV
+        value: test
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: CLIENT_IP_HEADER
+        value: true-client-ip
+      - key: FRONTEND_URL
+        value: https://test.getcycles.app
+      - key: CORS_ORIGINS
+        value: https://test.getcycles.app
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        sync: false
+      - key: JWT_REFRESH_SECRET
+        sync: false
