@@ -10,6 +10,8 @@ export interface AthleteSurveyQuestion {
   coach: string;
   entry: string;
   answer: "single" | "multiple" | "number" | "date" | "text" | "bodyZones";
+  textWhen?: { question: string; equals: string; text: string };
+  coachWhen?: { question: string; equals: string; text: string };
   options?: readonly SurveyOption[];
   values?: readonly number[];
   maxLength?: number;
@@ -17,217 +19,409 @@ export interface AthleteSurveyQuestion {
   when?: { question: string; equals: string };
 }
 
-const yesNo = [
-  { key: "si", text: "Sí", icon: "checkmark" },
-  { key: "no", text: "No", icon: "xmark" },
-];
-
 export const athleteSurveyQuestions = [
   {
-    key: "sport",
-    text: "¿Qué deporte practicas?",
-    coach: "Empecemos por tu deporte principal.",
+    key: "mode",
+    text: "¿Cómo quieres entrenar?",
+    coach: "Arma tu entrenamiento de fuerza alrededor del deporte que practicas.",
     entry: "fade",
     answer: "single",
     options: [
-      { key: "futbol", text: "Fútbol", icon: "soccerball" },
-      { key: "basquetbol", text: "Básquetbol", icon: "basketball" },
-      { key: "tenis", text: "Tenis", icon: "tennisball" },
-      { key: "running", text: "Running", icon: "figure.run" },
-      { key: "otro", text: "Otro", icon: "plus" },
-    ],
+      {
+        key: "online",
+        text: "Con el coach online",
+        icon: "figure.run"
+      },
+      {
+        key: "human",
+        text: "Con mi coach",
+        icon: "person.2"
+      }
+    ]
+  },
+  {
+    key: "coachName",
+    text: "Ponle un nombre a tu coach (opcional)",
+    coach: "Te haré una pregunta a la vez. Si sales, podrás continuar donde quedaste.",
+    entry: "fade",
+    answer: "text",
+    maxLength: 20,
+    optional: true,
+    when: {
+      question: "mode",
+      equals: "online"
+    }
+  },
+  {
+    key: "sport",
+    text: "¿Qué deporte practicas?",
+    coach: "Elige el deporte para el que quieres entrenar fuerza.",
+    entry: "fade",
+    answer: "single",
+    options: [
+      {
+        key: "futbol",
+        text: "Fútbol",
+        icon: "soccerball"
+      },
+      {
+        key: "running",
+        text: "Running",
+        icon: "figure.run"
+      },
+      {
+        key: "triatlon",
+        text: "Triatlón",
+        icon: "medal"
+      },
+      {
+        key: "ciclismo",
+        text: "Ciclismo",
+        icon: "bicycle"
+      },
+      {
+        key: "voleibol",
+        text: "Vóleibol",
+        icon: "volleyball"
+      },
+      {
+        key: "basquetbol",
+        text: "Básquetbol",
+        icon: "basketball"
+      },
+      {
+        key: "otro",
+        text: "Otro deporte",
+        icon: "plus"
+      }
+    ]
   },
   {
     key: "sportOther",
     text: "¿Cuál es tu deporte?",
-    coach: "Escribe el nombre que usas para tu deporte.",
+    coach: "Escribe el deporte que practicas.",
     entry: "fade",
     answer: "text",
-    maxLength: 60,
-    when: { question: "sport", equals: "otro" },
+    maxLength: 40,
+    when: {
+      question: "sport",
+      equals: "otro"
+    }
   },
   {
     key: "level",
     text: "¿En qué nivel practicas?",
-    coach: "Esto me ayuda a entender la exigencia de tu deporte.",
+    coach: "Así adapto la exigencia de tu fuerza.",
     entry: "fade",
     answer: "single",
     options: [
-      { key: "recreativo", text: "Recreativo", icon: "figure.walk" },
-      { key: "competitivo_amateur", text: "Competitivo amateur", icon: "medal" },
-      { key: "profesional", text: "Profesional", icon: "trophy" },
-    ],
+      {
+        key: "recreativo",
+        text: "Recreativo",
+        icon: "figure.walk"
+      },
+      {
+        key: "competitivo_amateur",
+        text: "Competitivo amateur",
+        icon: "medal"
+      },
+      {
+        key: "profesional",
+        text: "Profesional",
+        icon: "trophy"
+      }
+    ]
   },
   {
     key: "timesPerWeek",
-    text: "¿Cuántas veces por semana practicas?",
-    coach: "Si practicas seis veces o más, elige 6+.",
+    text: "¿Cuántas veces practicas por semana?",
+    coach: "Quiero conocer tu ritmo habitual.",
     entry: "fade",
     answer: "number",
-    values: [1, 2, 3, 4, 5, 6],
+    values: [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
   },
   {
     key: "practiceDays",
-    text: "¿Qué días practicas?",
-    coach: "Marca todos los días habituales.",
+    text: "¿Qué días practicas tu deporte?",
+    coach: "Marca todos los días que sueles practicar.",
     entry: "slide",
     answer: "multiple",
     options: [
-      { key: "lunes", text: "Lunes", icon: "calendar" },
-      { key: "martes", text: "Martes", icon: "calendar" },
-      { key: "miercoles", text: "Miércoles", icon: "calendar" },
-      { key: "jueves", text: "Jueves", icon: "calendar" },
-      { key: "viernes", text: "Viernes", icon: "calendar" },
-      { key: "sabado", text: "Sábado", icon: "calendar" },
-      { key: "domingo", text: "Domingo", icon: "calendar" },
+      {
+        key: "lunes",
+        text: "Lunes",
+        icon: "calendar"
+      },
+      {
+        key: "martes",
+        text: "Martes",
+        icon: "calendar"
+      },
+      {
+        key: "miercoles",
+        text: "Miércoles",
+        icon: "calendar"
+      },
+      {
+        key: "jueves",
+        text: "Jueves",
+        icon: "calendar"
+      },
+      {
+        key: "viernes",
+        text: "Viernes",
+        icon: "calendar"
+      },
+      {
+        key: "sabado",
+        text: "Sábado",
+        icon: "calendar"
+      },
+      {
+        key: "domingo",
+        text: "Domingo",
+        icon: "calendar"
+      }
     ],
-  },
-  {
-    key: "goal",
-    text: "¿Cuál es tu objetivo?",
-    coach: "Elige lo que más te importa ahora.",
-    entry: "fade",
-    answer: "single",
-    options: [
-      { key: "rendir_en_su_deporte", text: "Rendir más en mi deporte", icon: "bolt" },
-      { key: "prevenir_lesiones", text: "Prevenir lesiones", icon: "shield" },
-      { key: "volver_de_una_lesion", text: "Volver de una lesión", icon: "arrow.uturn.backward" },
-    ],
+    textWhen: {
+      question: "sport",
+      equals: "futbol",
+      text: "¿Qué días juegas fútbol?"
+    }
   },
   {
     key: "hasEvent",
     text: "¿Tienes algún evento deportivo próximo?",
-    coach: "Puedo tenerlo en cuenta al distribuir las sesiones.",
+    coach: "Puede ser un partido o una competencia de un día, un torneo de varios días o un evento de toda la temporada, como una liga.",
     entry: "fade",
     answer: "single",
-    options: yesNo,
+    options: [
+      {
+        key: "si",
+        text: "Sí",
+        icon: "checkmark"
+      },
+      {
+        key: "no",
+        text: "No",
+        icon: "xmark"
+      }
+    ]
   },
   {
     key: "eventName",
     text: "¿Cómo se llama el evento?",
-    coach: "Usa un nombre que reconozcas en tu calendario.",
+    coach: "Piensa en el evento deportivo que quieres priorizar.",
     entry: "fade",
     answer: "text",
-    maxLength: 60,
-    when: { question: "hasEvent", equals: "si" },
-  },
-  {
-    key: "eventType",
-    text: "¿Qué tipo de evento es?",
-    coach: "Elige la opción que mejor lo describa.",
-    entry: "fade",
-    answer: "single",
-    when: { question: "hasEvent", equals: "si" },
-    options: [
-      { key: "un_dia", text: "Un día", icon: "calendar" },
-      { key: "torneo", text: "Torneo", icon: "trophy" },
-      { key: "temporada", text: "Temporada", icon: "calendar.badge.clock" },
-    ],
+    maxLength: 40,
+    when: {
+      question: "hasEvent",
+      equals: "si"
+    }
   },
   {
     key: "eventStartDate",
     text: "¿Cuándo empieza?",
-    coach: "Elige el primer día del evento.",
+    coach: "Con la fecha de inicio puedo planear cómo prepararte.",
     entry: "fade",
     answer: "date",
-    when: { question: "hasEvent", equals: "si" },
+    when: {
+      question: "hasEvent",
+      equals: "si"
+    }
   },
   {
-    key: "eventEndDate",
-    text: "¿Cuándo termina?",
-    coach: "Si aún no lo sabes, puedes seguir.",
+    key: "goal",
+    text: "¿Para qué quieres entrenar fuerza?",
+    coach: "Elige lo que más te importa ahora.",
     entry: "fade",
-    answer: "date",
-    optional: true,
-    when: { question: "hasEvent", equals: "si" },
+    answer: "single",
+    options: [
+      {
+        key: "rendir_en_su_deporte",
+        text: "Rendir más en mi deporte",
+        icon: "bolt"
+      },
+      {
+        key: "prevenir_lesiones",
+        text: "Prevenir lesiones",
+        icon: "shield"
+      },
+      {
+        key: "volver_de_una_lesion",
+        text: "Volver de una lesión",
+        icon: "arrow.uturn.backward"
+      }
+    ]
   },
   {
     key: "strengthDays",
-    text: "¿Cuántos días puedes dedicar a la fuerza?",
-    coach: "Elige una frecuencia que puedas mantener.",
+    text: "¿Cuántos días puedes entrenar fuerza?",
+    coach: "Elige hasta 4 días por semana.",
     entry: "fade",
     answer: "number",
-    values: [1, 2, 3, 4],
+    values: [
+      1,
+      2,
+      3,
+      4
+    ]
   },
   {
     key: "sessionMinutes",
-    text: "¿Cuántos minutos tienes por sesión?",
-    coach: "Ajustaré el entrenamiento a ese tiempo.",
+    text: "¿Cuánto tiempo tienes por sesión?",
+    coach: "Ajusto las sesiones al tiempo que tienes.",
     entry: "fade",
     answer: "number",
-    values: [30, 45, 60, 90],
+    values: [
+      30,
+      45,
+      60,
+      90
+    ]
   },
   {
     key: "place",
     text: "¿Dónde entrenas fuerza?",
-    coach: "Así puedo considerar el equipo disponible.",
+    coach: "Así puedo elegir ejercicios para tu espacio.",
     entry: "fade",
     answer: "single",
     options: [
-      { key: "gimnasio", text: "En gimnasio", icon: "dumbbell" },
-      { key: "casa", text: "En casa con poco equipo", icon: "house" },
-    ],
+      {
+        key: "gimnasio",
+        text: "En un gimnasio",
+        icon: "dumbbell"
+      },
+      {
+        key: "casa",
+        text: "En casa, con poco equipo",
+        icon: "house"
+      }
+    ]
   },
   {
     key: "hasDiscomfort",
-    text: "¿Tienes alguna molestia actualmente?",
-    coach: "Piensa en cómo te sientes al moverte hoy.",
+    text: "¿Tienes alguna molestia ahora?",
+    coach: "Quiero saber si hay algo que debamos tener en cuenta.",
     entry: "fade",
     answer: "single",
-    options: yesNo,
+    options: [
+      {
+        key: "si",
+        text: "Sí",
+        icon: "checkmark"
+      },
+      {
+        key: "no",
+        text: "No",
+        icon: "xmark"
+      }
+    ],
+    coachWhen: {
+      question: "mode",
+      equals: "human",
+      text: "Tu coach no verá tus respuestas sobre molestias y lesiones."
+    }
   },
   {
     key: "discomfortZones",
     text: "¿Dónde sientes la molestia?",
-    coach: "Puedes marcar varias zonas y ambos lados.",
+    coach: "Toca el cuerpo o elige de la lista.",
     entry: "slide",
-    answer: "bodyZones",
-    when: { question: "hasDiscomfort", equals: "si" },
+    answer: "single",
+    when: {
+      question: "hasDiscomfort",
+      equals: "si"
+    },
     options: [
-      { key: "cuello", text: "Cuello", icon: "figure.stand" },
-      { key: "zona_lumbar", text: "Zona lumbar", icon: "figure.stand" },
-      { key: "hombro_izquierdo", text: "Hombro izquierdo", icon: "figure.stand" },
-      { key: "hombro_derecho", text: "Hombro derecho", icon: "figure.stand" },
-      { key: "codo_izquierdo", text: "Codo izquierdo", icon: "figure.stand" },
-      { key: "codo_derecho", text: "Codo derecho", icon: "figure.stand" },
-      { key: "muneca_izquierda", text: "Muñeca izquierda", icon: "figure.stand" },
-      { key: "muneca_derecha", text: "Muñeca derecha", icon: "figure.stand" },
-      { key: "cadera_izquierda", text: "Cadera izquierda", icon: "figure.stand" },
-      { key: "cadera_derecha", text: "Cadera derecha", icon: "figure.stand" },
-      { key: "rodilla_izquierda", text: "Rodilla izquierda", icon: "figure.stand" },
-      { key: "rodilla_derecha", text: "Rodilla derecha", icon: "figure.stand" },
-      { key: "tobillo_izquierdo", text: "Tobillo izquierdo", icon: "figure.stand" },
-      { key: "tobillo_derecho", text: "Tobillo derecho", icon: "figure.stand" },
-      { key: "pie_izquierdo", text: "Pie izquierdo", icon: "figure.stand" },
-      { key: "pie_derecho", text: "Pie derecho", icon: "figure.stand" },
-    ],
+      {
+        key: "hombro_brazo",
+        text: "Hombro o brazo",
+        icon: "figure.stand"
+      },
+      {
+        key: "espalda_cuello",
+        text: "Espalda o cuello",
+        icon: "figure.stand"
+      },
+      {
+        key: "cadera",
+        text: "Cadera",
+        icon: "figure.stand"
+      },
+      {
+        key: "rodilla",
+        text: "Rodilla",
+        icon: "figure.stand"
+      },
+      {
+        key: "tobillo",
+        text: "Tobillo",
+        icon: "figure.stand"
+      },
+      {
+        key: "pie",
+        text: "Pie",
+        icon: "figure.stand"
+      },
+      {
+        key: "otra",
+        text: "Otra zona",
+        icon: "figure.stand"
+      }
+    ]
   },
   {
     key: "discomfortDetail",
-    text: "¿Cómo describirías la molestia?",
-    coach: "Cuéntame cuándo la notas.",
+    text: "¿Cómo es esa molestia?",
+    coach: "Cuéntame dónde la sientes y cuándo aparece.",
     entry: "fade",
     answer: "text",
-    maxLength: 60,
-    when: { question: "hasDiscomfort", equals: "si" },
+    maxLength: 180,
+    when: {
+      question: "hasDiscomfort",
+      equals: "si"
+    }
   },
   {
     key: "hadInjuryLastYear",
-    text: "¿Tuviste alguna lesión en el último año?",
-    coach: "Me ayuda a conocer tu historial reciente.",
+    text: "¿Te lesionaste en el último año?",
+    coach: "También me ayuda conocer lesiones recientes.",
     entry: "fade",
     answer: "single",
-    options: yesNo,
+    options: [
+      {
+        key: "si",
+        text: "Sí",
+        icon: "checkmark"
+      },
+      {
+        key: "no",
+        text: "No",
+        icon: "xmark"
+      }
+    ]
   },
   {
     key: "injuryDetail",
     text: "¿Qué lesión tuviste?",
-    coach: "Una descripción breve es suficiente.",
+    coach: "Cuenta qué pasó y cuándo, si lo recuerdas.",
     entry: "fade",
     answer: "text",
-    maxLength: 60,
-    when: { question: "hadInjuryLastYear", equals: "si" },
-  },
+    maxLength: 180,
+    when: {
+      question: "hadInjuryLastYear",
+      equals: "si"
+    }
+  }
 ] as const satisfies readonly AthleteSurveyQuestion[];
 
 export type AthleteSurveyKey = (typeof athleteSurveyQuestions)[number]["key"];
