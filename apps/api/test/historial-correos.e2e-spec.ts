@@ -89,20 +89,17 @@ describe("Registro del coach e historial de correos (CYC-295)", () => {
   it("apagado: registrarse no guarda ninguna huella", async () => {
     const res = await app
       .http("post", "/auth/register")
-      .send({ name: "Coach", email: "nuevo@e2e.test", password: PASSWORD, role: "coach", acceptPolicy: true, accessCode: PILOT_CODE });
+      .send({ name: "Atleta", email: "nuevo@e2e.test", password: PASSWORD, role: "athlete", acceptPolicy: true, accessCode: PILOT_CODE });
     expect(res.status).toBe(201);
     expect(await app.prisma.registeredEmail.count()).toBe(0);
   });
 
   it.each(["coach", "athlete"] as const)("encendido: la huella de un %s sobrevive a eliminar la cuenta y un alias no es un correo nuevo", async (role) => {
     enabled = true;
-    const res = await app
-      .http("post", "/auth/register")
-      .send({ name: "Persona", email: "ana.perez@gmail.com", password: PASSWORD, role, acceptPolicy: true, accessCode: PILOT_CODE });
-    expect(res.status).toBe(201);
+    const user = await mk("ana.perez@gmail.com", role);
+    await app.app.get(EmailHistoryService).recordRegistration(user);
     const first = (await entry("ana.perez@gmail.com"))!;
     expect(first.lastAccountDeletedAt).toBeNull();
-    await app.prisma.user.update({ where: { id: res.body.id }, data: { emailVerifiedAt: new Date() } });
 
     await remove("ana.perez@gmail.com");
 

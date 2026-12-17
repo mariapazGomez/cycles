@@ -203,11 +203,9 @@ describe("Flujos de token y de entrada", () => {
       expect((await app.http("post", "/auth/register").send(body({ accessCode: "codigo-que-no-es-0123456789" }))).status).toBe(403);
     });
 
-    it("con el código del piloto crea una cuenta de coach", async () => {
+    it("con el código del piloto rechaza crear un coach", async () => {
       const res = await app.http("post", "/auth/register").send(body({ accessCode: PILOT_CODE }));
-      expect(res.status).toBe(201);
-      const created = await app.prisma.user.findUniqueOrThrow({ where: { id: res.body.id } });
-      expect(created.role).toBe("coach");
+      expect(res.status).toBe(403);
     });
 
     it("un atleta tampoco se registra sin el código del piloto (403)", async () => {
@@ -218,7 +216,7 @@ describe("Flujos de token y de entrada", () => {
       const res = await app.http("post", "/auth/register").send(body({ role: "athlete", accessCode: PILOT_CODE }));
       expect(res.status).toBe(201);
       const created = await app.prisma.user.findUniqueOrThrow({
-        where: { id: res.body.id },
+        where: { email: res.body.email },
         include: { athleteRelations: true },
       });
       expect(created.role).toBe("athlete");
@@ -231,21 +229,12 @@ describe("Flujos de token y de entrada", () => {
   });
 
   describe("rol recién elegido (entrada con Google)", () => {
-    it("el token emitido sin rol no sirve como coach hasta renovarlo; el renovado sí", async () => {
-      await app.prisma.user.create({
-        data: { email: "sin.rol@e2e.test", name: "Sin rol", role: null, passwordHash: await passwordHash(), emailVerifiedAt: new Date() },
-      });
+    it("no permite asignar el rol de coach durante el registro", async () => {
+      await app.prisma.user.create({ data: { email: "sin.rol@e2e.test", name: "Sin rol", role: null, passwordHash: await passwordHash(), emailVerifiedAt: new Date() } });
       const tokens = (await login(app, "sin.rol@e2e.test")).body;
-
       const done = await app.http("post", "/auth/complete-profile", tokens.accessToken).send({ role: "coach", acceptPolicy: true });
-      expect(done.status).toBe(200);
-
-      // El rol viaja dentro del token: el viejo sigue sin rol aunque la base ya lo tenga.
+      expect(done.status).toBe(403);
       expect((await app.http("get", "/routines", tokens.accessToken)).status).toBe(403);
-
-      const renewed = await app.http("post", "/auth/refresh").send({ refreshToken: tokens.refreshToken });
-      expect(renewed.status).toBeLessThan(300);
-      expect((await app.http("get", "/routines", renewed.body.accessToken)).status).toBe(200);
     });
   });
 

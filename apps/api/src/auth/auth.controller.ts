@@ -47,10 +47,9 @@ export class AuthController {
 
   @Throttle(LIMITS.register)
   @Post("register")
-  async register(@Body() dto: RegisterDto, @Req() req: Request, @Res({ passthrough: true }) res: Response) {
-    const { tokens, ...account } = await this.authService.register(dto);
-    // Solo con invitación se entra directo; si no, falta verificar el correo.
-    return tokens ? { ...account, ...deliverTokens(req, res, tokens, this.secureCookies) } : account;
+  async register(@Body() dto: RegisterDto) {
+    await this.authService.register(dto);
+    return { email: dto.email, message: "Si puedes registrarte, recibirás un correo con los siguientes pasos." };
   }
 
   // ¿Sirve este enlace de invitación? El enlace va en el cuerpo para que no quede en direcciones ni registros.

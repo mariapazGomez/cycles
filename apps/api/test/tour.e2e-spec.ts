@@ -97,7 +97,7 @@ describe("Guía de primer uso", () => {
       const email = "nueva-novedades@e2e.test";
       const res = await app
         .http("post", "/auth/register")
-        .send({ name: "Coach Nueva", email, password: PASSWORD, role: "coach", acceptPolicy: true, accessCode: PILOT_CODE });
+        .send({ name: "Atleta Nueva", email, password: PASSWORD, role: "athlete", acceptPolicy: true, accessCode: PILOT_CODE });
       expect(res.status).toBe(201);
       const user = await app.prisma.user.findUniqueOrThrow({ where: { email } });
       expect(user.tourNewsSeen).toEqual(CURRENT_NOVELTY_KEYS);

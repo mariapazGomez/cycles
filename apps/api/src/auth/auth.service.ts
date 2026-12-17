@@ -1,3 +1,4 @@
+import { reserveRegistration } from "./registration-limits";
 import { CURRENT_NOVELTY_KEYS } from "../common/novelties";
 import {
   ConflictException,
@@ -27,7 +28,6 @@ import { SocialLoginDto } from "./dto/tokens.dto";
 import { generateJti, generateRawToken, hashToken } from "./token.util";
 import { normalizeEmail } from "../common/validation/normalize-email";
 import { INVITATION_GONE_MESSAGE, InvitationsService } from "../invitations/invitations.service";
-import { CoachProfileService } from "../coach-profile/coach-profile.service";
 import { EmailHistoryService } from "../email-history/email-history.service";
 
 const ACCESS_TOKEN_TTL = "15m";
@@ -80,7 +80,6 @@ export class AuthService {
     private readonly testflight: TestflightService,
     private readonly emailHistory: EmailHistoryService,
     private readonly invitations: InvitationsService,
-    private readonly coachProfiles: CoachProfileService,
   ) {}
 
   // Early adopters: el registro está cerrado salvo que REGISTRATION_OPEN=true.
@@ -105,55 +104,49 @@ export class AuthService {
     return { email: (await this.invitations.findUsable(token)).email };
   }
 
-  async register(dto: RegisterDto): Promise<{ id: string; email: string; tokens?: AuthTokens }> {
-    // Con invitación el enlace ya probó el correo: vale solo para ese correo.
+  async register(dto: RegisterDto): Promise<void> {
     const invitation = dto.invitationToken ? await this.invitations.findUsable(dto.invitationToken) : null;
-    if (invitation && invitation.email !== dto.email) {
-      throw new GoneException(INVITATION_GONE_MESSAGE);
-    }
+    if (invitation && invitation.email !== dto.email) throw new GoneException(INVITATION_GONE_MESSAGE);
     if (!invitation && !this.registrationOpen && !this.hasValidAccessCode(dto.accessCode)) {
       throw new ForbiddenException(dto.accessCode ? ACCESS_CODE_INVALID_MESSAGE : REGISTRATION_CLOSED_MESSAGE);
     }
-    const existing = await this.prisma.user.findUnique({ where: { email: dto.email } });
-    if (existing) {
-      throw new ConflictException("Ya existe una cuenta con este email.");
-    }
+    if (dto.role !== "athlete") throw new ForbiddenException("El registro es solo para deportistas.");
 
     const passwordHash = await bcrypt.hash(dto.password, BCRYPT_COST);
-    const data = {
-      email: dto.email,
-      name: dto.name,
-      passwordHash,
-      role: dto.role,
-      authProvider: "local" as const,
-      tourNewsSeen: CURRENT_NOVELTY_KEYS,
-      dataConsentAt: dto.dataConsent ? new Date() : null,
-      dataConsentVersion: dto.dataConsent ? DATA_CONSENT_VERSION : null,
-      policyAcceptances: { create: policyAcceptanceData("register") },
-    };
-    // La invitación se marca usada en la misma transacción que crea la cuenta.
-    const user = invitation
-      ? await this.prisma.$transaction(async (tx) => {
-          const created = await tx.user.create({ data: { ...data, emailVerifiedAt: new Date() } });
-          await this.invitations.claim(tx, invitation, created.id);
-          // Un coach invitado responde sus preguntas como parte del registro.
-          if (dto.role === "coach") await this.coachProfiles.startAtRegistration(tx, created.id);
-          return created;
-        })
-      : await this.prisma.user.create({ data });
-
-    await this.emailHistory.recordRegistration(user);
-    if (dto.role === "athlete") {
-      await this.testflight.recordRegistration(user.id, dto.phonePlatform, dto.appleIdEmail ?? user.email);
+    try {
+      const user = await this.prisma.$transaction(async (tx) => {
+        await reserveRegistration(tx);
+        const created = await tx.user.create({
+          data: {
+            email: dto.email,
+            name: dto.name,
+            passwordHash,
+            role: "athlete",
+            unconfirmedExpiresAt: invitation ? null : new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+            authProvider: "local",
+            phonePlatform: dto.phonePlatform,
+            tourNewsSeen: CURRENT_NOVELTY_KEYS,
+            dataConsentAt: dto.dataConsent ? new Date() : null,
+            dataConsentVersion: dto.dataConsent ? DATA_CONSENT_VERSION : null,
+            policyAcceptances: { create: policyAcceptanceData("register") },
+          },
+        });
+        if (invitation) await this.invitations.claim(tx, invitation, created.id);
+        if (dto.phonePlatform === "ios") {
+          await tx.betaInvite.createMany({
+            data: [{ userId: created.id, email: (dto.appleIdEmail ?? created.email).trim().toLowerCase() }],
+            skipDuplicates: true,
+          });
+        }
+        return created;
+      });
+      this.inBackground("registro", async () => {
+        await this.emailHistory.recordRegistration(user);
+        await this.issueEmailVerification(user);
+      });
+    } catch (error) {
+      if ((error as { code?: string }).code !== "P2002") throw error;
     }
-    if (!invitation) {
-      await this.issueEmailVerification(user);
-      return { id: user.id, email: user.email };
-    }
-    // Correo ya verificado: pasa lo mismo que al verificarlo, y entra con la sesión iniciada.
-    this.activity.coachJoined(user.id);
-    this.testflight.onEmailVerified(user.id);
-    return { id: user.id, email: user.email, tokens: await this.issueTokenPair(user) };
   }
 
   // `ip` alimenta las alertas de seguridad (docs/PLAN-Seguridad.md, 1E).
@@ -185,22 +178,25 @@ export class AuthService {
       if (!this.registrationOpen) {
         throw new ForbiddenException(REGISTRATION_CLOSED_MESSAGE);
       }
-      user = await this.prisma.user.create({
-        data: {
-          email,
-          name: profile.name,
-          authProvider: "google",
-          tourNewsSeen: CURRENT_NOVELTY_KEYS,
-          role: null,
-          emailVerifiedAt: new Date(),
-        },
+      user = await this.prisma.$transaction(async (tx) => {
+        await reserveRegistration(tx);
+        return tx.user.create({
+          data: {
+            email,
+            name: profile.name,
+            authProvider: "google",
+            tourNewsSeen: CURRENT_NOVELTY_KEYS,
+            role: null,
+            emailVerifiedAt: new Date(),
+          },
+        });
       });
     } else if (!user.emailVerifiedAt) {
       // Google confirma la propiedad del email; aprovechamos para verificarlo
       // aunque la cuenta se haya creado originalmente de forma manual.
       user = await this.prisma.user.update({
         where: { id: user.id },
-        data: { emailVerifiedAt: new Date() },
+        data: { emailVerifiedAt: new Date(), unconfirmedExpiresAt: null },
       });
     }
     await this.emailHistory.recordRegistration(user);
@@ -231,7 +227,7 @@ export class AuthService {
       // si faltaba, se da por verificado el correo de la cuenta.
       const user = existing.emailVerifiedAt
         ? existing
-        : await this.prisma.user.update({ where: { id: existing.id }, data: { emailVerifiedAt: new Date() } });
+        : await this.prisma.user.update({ where: { id: existing.id }, data: { emailVerifiedAt: new Date(), unconfirmedExpiresAt: null } });
       await this.prisma.userIdentity.create({
         data: { userId: user.id, provider, subject: identity.subject, email },
       });
@@ -324,6 +320,7 @@ export class AuthService {
   }
 
   async completeProfile(userId: string, dto: CompleteProfileDto): Promise<void> {
+    if (dto.role !== "athlete") throw new ForbiddenException("El registro es solo para deportistas.");
     const user = await this.prisma.user.findUniqueOrThrow({ where: { id: userId } });
     if (user.role) {
       throw new ConflictException("El rol ya fue asignado y no puede cambiarse aquí.");
@@ -344,9 +341,6 @@ export class AuthService {
         create: { userId, ...policyAcceptanceData("google_profile") },
       }),
     ]);
-    if (dto.role === "coach") {
-      this.activity.coachJoined(userId);
-    }
   }
 
   async refresh(rawRefreshToken: string, ip: string): Promise<AuthTokens> {
@@ -416,7 +410,7 @@ export class AuthService {
     await this.prisma.$transaction([
       this.prisma.user.update({
         where: { id: record.userId },
-        data: { emailVerifiedAt: new Date() },
+        data: { emailVerifiedAt: new Date(), unconfirmedExpiresAt: null },
       }),
       this.prisma.emailVerificationToken.deleteMany({ where: { userId: record.userId } }),
     ]);

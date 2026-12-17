@@ -5,15 +5,12 @@ import { useAuth } from "../hooks/useAuth";
 import { AuthCard } from "../components/AuthCard";
 import * as authApi from "../services/authApi";
 import { ApiError, refreshSession } from "../services/httpClient";
-import { RoleChoice } from "../components/RoleChoice";
 import { PolicyCheckbox } from "../components/PolicyCheckbox";
 
-// Solo la ven cuentas creadas por Google que aún no tienen rol asignado: eligen
-// coach o atleta. Un atleta sin coach espera a que uno lo invite.
 export function CompleteProfilePage() {
   const navigate = useNavigate();
   const { refreshCurrentUser } = useAuth();
-  const [role, setRole] = useState<authApi.SelfRole>("coach");
+  const role: authApi.SelfRole = "athlete";
   const [dataConsent, setDataConsent] = useState(false);
   const [acceptPolicy, setAcceptPolicy] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -43,7 +40,6 @@ export function CompleteProfilePage() {
 
   return (
     <AuthCard title="Un último paso">
-      <RoleChoice value={role} onChange={setRole} />
       {role === "athlete" && (
         <p className="auth-note">Tu coach debe invitarte con tu correo de Google para que veas tus entrenamientos.</p>
       )}

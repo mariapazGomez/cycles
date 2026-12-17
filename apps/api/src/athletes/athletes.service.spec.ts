@@ -14,7 +14,7 @@ function setup(existing: { id?: string; role?: string; athleteRelations?: Rel[] 
     },
     coachAthlete: { create: jest.fn().mockResolvedValue({ id: "rel1" }), delete: jest.fn() },
     athleteInvitationToken: { create: jest.fn(), deleteMany: jest.fn() },
-    $transaction: jest.fn().mockResolvedValue([]),
+    $transaction: jest.fn().mockImplementation((work) => typeof work === "function" ? work({ ...prisma, $executeRaw: jest.fn().mockResolvedValue(1) }) : Promise.all(work)),
   };
   const mail = {
     sendAthleteInvitationEmail: mailFails ? jest.fn().mockRejectedValue(new Error("x")) : jest.fn().mockResolvedValue(undefined),

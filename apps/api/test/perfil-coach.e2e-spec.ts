@@ -139,7 +139,7 @@ describe("Perfil del coach", () => {
     expect(await app.prisma.coachProfile.count()).toBe(0);
   });
 
-  it("quien se registra como coach con invitación responde como parte del registro, aun con la encuesta apagada", async () => {
+  it("una invitación no permite registrar un coach nuevo", async () => {
     let link = "";
     jest.spyOn(app.app.get(MailService), "sendPilotInvitationEmail").mockImplementation(async (_to, token) => {
       link = token;
@@ -149,12 +149,8 @@ describe("Perfil del coach", () => {
     const res = await app
       .http("post", "/auth/register")
       .send({ name: "Nueva", email: "nueva@e2e.test", password: PASSWORD, role: "coach", acceptPolicy: true, invitationToken: link });
-    expect(res.status).toBe(201);
-    expect((await me(res.body.accessToken)).coachSurvey).toBe("register");
-    expect((await answer(res.body.accessToken, "places", ["online"])).status).toBe(200);
-    // Si lo deja a medias, sigue siendo del registro aunque se encienda la encuesta.
-    surveyOn = true;
-    expect((await me(res.body.accessToken)).coachSurvey).toBe("register");
+    expect(res.status).toBe(403);
+    expect(await app.prisma.user.findUnique({ where: { email: "nueva@e2e.test" } })).toBeNull();
   });
 
   it("para admin: completa, a medias, sin responder y nada para atletas o demos", async () => {
