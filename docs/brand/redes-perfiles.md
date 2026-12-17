@@ -4,9 +4,11 @@ parent: "[[brand]]"
 status: draft
 tags: [brand, redes, perfiles]
 created: 2026-10-29
-updated: 2026-11-10
+updated: 2026-12-17
 ---
 
+> **Actualización 2026-12-17 (CYC-355): el producto es para el deportista y el entrenador es opcional.** Las biografías de abajo dicen «para coaches» y no deben publicarse así. Faltan las nuevas. Lo pendiente está en [[esencia]].
+>
 > Hijo de [[voz-y-tono]] y [[mensajes]]. Textos listos para pegar en los perfiles (CYC-141). Borrador de Claude para que la fundadora ajuste: nada está publicado. Alcance según CYC-138: **TikTok e Instagram ahora**; LinkedIn y YouTube cuando existan. Usuario de las cuentas: pendiente de CYC-140.
 
 # Perfiles de redes: foto, biografía y enlace

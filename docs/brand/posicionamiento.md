@@ -4,9 +4,11 @@ parent: "[[brand]]"
 status: draft
 tags: [brand, posicionamiento, frase-eje, escalera-de-mensajes]
 created: 2026-11-10
-updated: 2026-11-17
+updated: 2026-12-17
 ---
 
+> **Actualización 2026-12-17 (CYC-355): el producto es para el deportista y el entrenador es opcional.** La frase-eje se mantiene. La sección «Quién hace posible esa comprensión: el coach», el texto de apoyo sobre el coach independiente, las filas «para coaches» de «Reglas por canal» y las puertas que piden coaches reales quedan reemplazadas como mensaje principal: el entrenador suma, no es la condición. Lo pendiente está en [[esencia]].
+>
 > Hijo de [[esencia]]. Nace de la decisión de la fundadora del 2026-11-10 (CYC-266): la frase de abajo es el **eje de identidad, branding y posicionamiento** de Cycles. Este documento dice cómo se usa en cada canal y deja la **escalera de mensajes** que pedía CYC-266 (del speech de hoy al de mañana). Borrador para que la fundadora ajuste: nada de esto cambia la landing publicada hasta que ella apruebe la propuesta de [[landing]].
 
 # Posicionamiento: la comprensión de la élite

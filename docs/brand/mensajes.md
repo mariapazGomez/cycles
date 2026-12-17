@@ -4,9 +4,11 @@ parent: "[[brand]]"
 status: draft
 tags: [brand, mensajes, audiencias]
 created: 2026-10-02
-updated: 2026-11-17
+updated: 2026-12-17
 ---
 
+> **Actualización 2026-12-17 (CYC-355): el producto es para el deportista y el entrenador es opcional.** La audiencia principal es el deportista. Los mensajes al coach quedan como referencia y no se publican como principales. La promesa del atleta y la frase «entre tú y tu coach» dan por hecho que hay entrenador, así que también quedan por reescribir. Lo pendiente está en [[esencia]].
+>
 > Hijo de [[esencia]]. Mensajes para cada audiencia, en la voz de [[voz-y-tono]]. Los borradores de promesa fueron aprobados por la fundadora el 2026-10-02 ("suenan a mí"). Lo que se sabe del coach viene de la experiencia de la fundadora como atleta, **no de conversaciones con coaches**: es una hipótesis hasta validarla.
 
 # Mensajes por audiencia
