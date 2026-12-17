@@ -1,4 +1,4 @@
-import { FormEvent, useRef, useState } from "react";
+import { FormEvent, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import logo from "../assets/logo-cycles.png";
@@ -6,16 +6,13 @@ import { useAuth } from "../hooks/useAuth";
 import * as authApi from "../services/authApi";
 import { ApiError } from "../services/httpClient";
 import { clearInvitation } from "../lib/features";
-import { FINAL_STEP, progressOf } from "../lib/coachQuestions";
-import { track } from "../lib/analytics";
+import { progressOf } from "../lib/coachQuestions";
 import { AuthCard } from "../components/AuthCard";
 import { LoadingScreen } from "../components/LoadingScreen";
 import { PasswordField } from "../components/PasswordField";
 import { PolicyCheckbox } from "../components/PolicyCheckbox";
-import { RoleChoice } from "../components/RoleChoice";
 import { PhoneChoice } from "../components/PhoneChoice";
 import { OnboardingCard, useStepTransition } from "../components/onboarding/OnboardingCard";
-import { CoachSteps } from "../components/onboarding/CoachSteps";
 
 // El enlace vencido, usado o inválido lleva a una sola pantalla.
 function GoneInvitation() {
@@ -30,16 +27,11 @@ function GoneInvitation() {
   );
 }
 
-// Registro con invitación (CYC-295, docs/diseno/invitacion-onboarding/registro.md): la cuenta se crea
-// en el primer paso, con el correo ya verificado y la sesión iniciada. El coach sigue con sus
-// preguntas; el atleta pasa directo al final. Sin botón de Google ni «Revisa tu email».
 export function InvitedRegisterPage({ token }: { token: string }) {
   const navigate = useNavigate();
-  const { status, loginWithTokens, refreshCurrentUser } = useAuth();
-  // Se marca antes de iniciar la sesión: a partir de ahí, estar con sesión es parte del registro.
-  const creating = useRef(false);
+  const { status } = useAuth();
   const [step, setStep] = useState(0);
-  const [role, setRole] = useState<authApi.SelfRole>("coach");
+  const role: authApi.SelfRole = "athlete";
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
   const [dataConsent, setDataConsent] = useState(false);
@@ -61,7 +53,7 @@ export function InvitedRegisterPage({ token }: { token: string }) {
 
   if (status === "loading") return <LoadingScreen />;
   // Con otra sesión abierta no se crea una cuenta encima.
-  if (status === "authenticated" && !creating.current) return <Navigate to="/" replace />;
+  if (status === "authenticated") return <Navigate to="/" replace />;
 
   const isGone = gone || (invitation.error instanceof ApiError && invitation.error.status === 410);
   if (step === 0 && isGone) {
@@ -90,7 +82,7 @@ export function InvitedRegisterPage({ token }: { token: string }) {
     if (role === "athlete" && !phone) return setError("Elige qué teléfono usas: iPhone o Android.");
     setBusy(true);
     try {
-      const account = await authApi.register({
+      await authApi.register({
         role,
         name: name.trim(),
         email: email!,
@@ -102,10 +94,7 @@ export function InvitedRegisterPage({ token }: { token: string }) {
         ...(role === "athlete" && phone === "ios" ? { appleIdEmail: (appleEmail ?? email!).trim() } : {}),
       });
       clearInvitation();
-      track(role === "athlete" ? "athlete_registered" : "coach_registered");
-      creating.current = true;
-      await loginWithTokens({ accessToken: account.accessToken! });
-      await transition.go(role === "coach" ? 1 : FINAL_STEP, 1);
+      navigate(`/check-email?email=${encodeURIComponent(email!)}`, { replace: true });
     } catch (cause) {
       if (cause instanceof ApiError && cause.status === 410) setGone(true);
       else setError(cause instanceof ApiError ? cause.message : "No se pudo completar el registro.");
@@ -114,30 +103,6 @@ export function InvitedRegisterPage({ token }: { token: string }) {
     }
   }
 
-  async function enter() {
-    setBusy(true);
-    // Si no se puede refrescar, al entrar se retoma donde quedó.
-    await refreshCurrentUser().catch(() => undefined);
-    navigate("/", { replace: true });
-  }
-
-  // El atleta no responde preguntas: su final no habla de ciclos.
-  if (step === FINAL_STEP && role === "athlete") {
-    return (
-      <OnboardingCard stage={<Brand />} percent={100} step={step} transition={transition} announce="Tu cuenta está lista, 100 %">
-        <div className="ob-body ob-done">
-          <h1 tabIndex={-1}>Tu cuenta está lista</h1>
-        </div>
-        <div className="ob-foot">
-          <button type="button" className="ob-next ob-full" disabled={busy} onClick={() => void enter()}>
-            Entrar a Cycles
-          </button>
-        </div>
-      </OnboardingCard>
-    );
-  }
-
-  if (step > 0) return <CoachSteps step={step} transition={transition} entering={busy} onEnter={() => void enter()} />;
 
   return (
     <OnboardingCard stage={<Brand />} percent={progressOf(0)} step={0} transition={transition} announce="">
@@ -149,7 +114,6 @@ export function InvitedRegisterPage({ token }: { token: string }) {
               {error}
             </div>
           )}
-          <RoleChoice value={role} onChange={setRole} />
           {role === "athlete" && <p className="auth-note">Tu coach debe invitarte con este mismo correo para que veas tus entrenamientos.</p>}
           <div className="field">
             <label htmlFor="ob-email">Email</label>

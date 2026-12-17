@@ -17,11 +17,10 @@ export function CheckEmailPage() {
   return (
     <AuthCard title="Revisa tu email" pattern="b">
       <p>
-        Te enviamos un link de verificación{email ? ` a ${email}` : ""}. Ábrelo para activar tu
-        cuenta y poder iniciar sesión.
+        Si puedes registrarte, recibirás un enlace de verificación{email ? ` en ${email}` : ""}. Sigue las instrucciones del correo para continuar.
       </p>
 
-      {sent && <div className="success-banner">Reenviamos el link de verificación.</div>}
+      {sent && <div className="success-banner">Si corresponde, recibirás un enlace de verificación.</div>}
 
       <button
         type="button"

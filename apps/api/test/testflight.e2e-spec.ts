@@ -151,7 +151,7 @@ describe("Invitación a TestFlight", () => {
 
   it("un coach, o un atleta sin contestar, no genera invitación", async () => {
     const coach = await register({ role: "coach", phonePlatform: "ios", appleIdEmail: "coach.apple@e2e.test" });
-    await verify(coach.body.email);
+    expect(coach.status).toBe(403);
     const none = await register({});
     const id = await verify(none.body.email);
     expect(await inviteOf(id)).toBeNull();

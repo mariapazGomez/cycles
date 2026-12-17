@@ -13,8 +13,6 @@ interface MessageResponse {
 
 export type SelfRole = "coach" | "athlete";
 
-// El registro ofrece las dos opciones. Un atleta que se registra solo queda sin
-// coach hasta que uno lo invite con el mismo correo (ver PRD-General, sección 4).
 export function register(data: {
   role: SelfRole;
   name: string;
@@ -26,10 +24,10 @@ export function register(data: {
   // Solo atletas: con iPhone se invita a TestFlight al correo del Apple ID.
   phonePlatform?: "ios" | "android";
   appleIdEmail?: string;
-  // Enlace personal (CYC-295): crea la cuenta con el correo ya verificado y devuelve la sesión.
+  // Enlace personal para continuar con el registro cerrado.
   invitationToken?: string;
 }) {
-  return apiRequest<{ id: string; email: string; accessToken?: string }>("/auth/register", {
+  return apiRequest<MessageResponse>("/auth/register", {
     method: "POST",
     auth: false,
     body: data,

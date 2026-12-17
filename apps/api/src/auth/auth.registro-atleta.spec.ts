@@ -11,12 +11,12 @@ function setup(open: boolean) {
     },
     policyAcceptance: { upsert: jest.fn() },
     emailVerificationToken: { deleteMany: jest.fn(), create: jest.fn() },
-    $transaction: jest.fn().mockResolvedValue([]),
+    $transaction: jest.fn().mockImplementation((work) => typeof work === "function" ? work({ ...prisma, $executeRaw: jest.fn().mockResolvedValue(1) }) : Promise.resolve([])),
   };
   const activity = { coachJoined: jest.fn() };
   const config = { get: (key: string) => (key === "REGISTRATION_OPEN" && open ? "true" : undefined) };
   const mail = { sendVerificationEmail: jest.fn().mockResolvedValue(undefined) };
-  const service = new AuthService(prisma as never, {} as never, config as never, mail as never, {} as never, activity as never, {} as never, { recordRegistration: jest.fn(), onEmailVerified: jest.fn() } as never, { recordRegistration: jest.fn() } as never, {} as never, {} as never);
+  const service = new AuthService(prisma as never, {} as never, config as never, mail as never, {} as never, activity as never, {} as never, { recordRegistration: jest.fn().mockResolvedValue(undefined), onEmailVerified: jest.fn() } as never, { recordRegistration: jest.fn() } as never, {} as never);
   jest.spyOn(service as never, "issueEmailVerification" as never).mockResolvedValue(undefined as never);
   return { service, prisma, activity };
 }
@@ -42,9 +42,9 @@ describe("registro de atletas (CYC-187)", () => {
     expect(activity.coachJoined).not.toHaveBeenCalled();
   });
 
-  it("completar perfil como coach sí lo avisa", async () => {
+  it("impide crear un coach al completar el perfil", async () => {
     const { service, activity } = setup(true);
-    await service.completeProfile("u1", { role: "coach", acceptPolicy: true } as never);
-    expect(activity.coachJoined).toHaveBeenCalledWith("u1");
+    await expect(service.completeProfile("u1", { role: "coach", acceptPolicy: true } as never)).rejects.toBeInstanceOf(ForbiddenException);
+    expect(activity.coachJoined).not.toHaveBeenCalled();
   });
 });

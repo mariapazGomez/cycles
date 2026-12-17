@@ -10,7 +10,7 @@ function setup(user: object | null, environment?: string) {
   const alerts = { failedLogin: jest.fn() };
   const jwt = { sign: jest.fn().mockReturnValue("jwt") };
   const prismaFull = { ...prisma, refreshToken: { create: jest.fn() } };
-  const service = new AuthService(prismaFull as never, jwt as never, { get: jest.fn((key) => key === "CYCLES_ENV" ? environment : undefined) } as never, {} as never, alerts as never, {} as never, {} as never, { recordRegistration: jest.fn(), onEmailVerified: jest.fn() } as never, { recordRegistration: jest.fn() } as never, {} as never, {} as never);
+  const service = new AuthService(prismaFull as never, jwt as never, { get: jest.fn((key) => key === "CYCLES_ENV" ? environment : undefined) } as never, {} as never, alerts as never, {} as never, {} as never, { recordRegistration: jest.fn(), onEmailVerified: jest.fn() } as never, { recordRegistration: jest.fn() } as never, {} as never);
   return { service, alerts };
 }
 
