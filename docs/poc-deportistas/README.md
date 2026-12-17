@@ -12,6 +12,8 @@ Es la fuente común para UI/UX, Web y API y App móvil. Solo está aprobado lo q
 | [Flujos](flujos.md) | Los 4 flujos con sus maquetas y lo que cambió desde que se dibujaron |
 | [Perfil y modelo de datos](perfil-y-datos.md) | El perfil del deportista, el coach de IA y el diagrama |
 | [Proveedor de IA](proveedor-ia.md) | Datos de partida para el benchmark de modelos |
+| [Comparación de modelos](benchmark.md) | Qué modelos se comparan, con qué perfiles y cómo se decide |
+| [Prompt del plan](prompt-plan.md) | Instrucciones del coach de IA, datos que usa y preguntas opcionales |
 | [Entorno de test](entorno-test.md) | Cómo llega un cambio a test y cómo pasa a producción |
 | [Registro abierto](registro-abierto.md) | Lo que falta para que cualquier persona se registre en la app |
 
@@ -145,7 +147,7 @@ Los pasos 10 a 12 pueden empezar en cuanto este documento esté en `main`. Las p
 
 **Se valida:** una persona descarga la app desde la App Store, se registra, responde la encuesta y llega a su primera sesión.
 
-**El benchmark queda para más adelante.** Mientras no se haga, se pueden preparar los ejercicios y el diseño del plan, pero no hay planes con IA y esta etapa no se completa.
+**La [comparación](benchmark.md) está planificada y sin ejecutar.** Mientras no se haga, se pueden preparar los ejercicios y el diseño del plan, pero no hay planes con IA y esta etapa no se completa.
 
 ### Etapa 4: antes y después de entrenar
 
