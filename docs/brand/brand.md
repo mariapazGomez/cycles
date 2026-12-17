@@ -9,6 +9,8 @@ tags: [brand, vision]
 >
 > **Actualización 2026-09-24**: ya existen decisiones y assets concretos que ejecutan parte de este documento estratégico — ver [[identidad-visual]] (tipografía, color, y los primeros logos en `docs/brand/img/`). El isotipo (loop circular) coincide con el territorio visual de la sección 14 de abajo.
 >
+> **Actualización 2026-12-17 (CYC-355): el producto es para el deportista y el entrenador es opcional.** Prevalece sobre lo que este documento diga sobre a quién se le habla primero. Lo pendiente está en [[esencia]].
+>
 > **Actualización 2026-10-02**: este documento es la estrategia amplia y sigue en borrador. Las decisiones de esencia, historia, voz y mensajes se desarrollaron después con la fundadora y **prevalecen sobre lo que aquí se contradiga**. Orden de lectura:
 >
 > 1. [[esencia]] — propósito, creencias, enemigo, a quién le hablamos, emoción (decidido)

@@ -4,9 +4,11 @@ parent: "[[brand]]"
 status: draft
 tags: [brand, voz, copy]
 created: 2026-10-02
-updated: 2026-10-11
+updated: 2026-12-17
 ---
 
+> **Actualización 2026-12-17 (CYC-355): el producto es para el deportista y el entrenador es opcional.** La voz es la misma y habla primero al deportista; reemplaza lo del 2026-10-11. Los textos no deben dar por hecho que tiene entrenador: «Tu coach todavía no te asigna un plan» deja de valer como estado normal. Lo pendiente está en [[esencia]].
+>
 > **Actualización 2026-10-11:** el producto le habla primero al coach (ver [[esencia]]). La voz es la misma; cambia a quién se dirige y qué ejemplos van primero. Los ejemplos para el atleta se mantienen para la app móvil.
 >
 > Hijo de [[esencia]] y [[historia]]. Tres decisiones de la fundadora (2026-10-02): habla como **compañera de entrenamiento**, ante un problema **explica y propone el siguiente paso sin dramatizar**, y el humor es **un toque muy sutil**. Complementa la regla ya vigente de español latino neutro tuteando (ver guía de contenido del Design System).

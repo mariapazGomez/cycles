@@ -2,21 +2,23 @@
 type: prd
 level: feature
 parent: "[[PRD-General]]"
-status: complete
+status: in-progress
 phase: "Fase 2 — Planificación"
 created: 2026-09-20
-updated: 2026-11-01
+updated: 2026-12-17
 tags: [prd, feature/invitacion-atletas]
 related: ["[[PRD-Autenticacion]]"]
 ---
 
-# PRD — Invitación de atletas
+# PRD — Unión entre deportista y entrenador (invitación de atletas)
 
 > Hijo de [[PRD-General]]. Fase: Fase 2 — Planificación.
 
+> **Reforma del 17-12-2026 (CYC-355, CYC-356).** La invitación pasa a ser una unión opcional que cualquiera de los dos inicia. Las secciones 1 a 11 describen **lo que funciona hoy**, donde solo invita el entrenador. La sección 12 describe **lo que se va a construir**.
+
 ## 1. Resumen
 
-Permite a un coach invitar a un atleta por email para vincularlo a su cuenta. El atleta completa su cuenta (nombre ya cargado por el coach + contraseña) a partir del link de invitación, sin poder auto-registrarse eligiendo el rol `athlete` por fuera de este flujo (ver [[PRD-General]], sección 4).
+Permite a un coach invitar a un atleta por email para vincularlo a su cuenta. El atleta completa su cuenta (nombre ya cargado por el coach + contraseña) a partir del link de invitación. El atleta también puede registrarse solo (CYC-187) y queda sin entrenador (ver [[PRD-General]], sección 4).
 
 ## 2. Problema / motivación
 
@@ -100,3 +102,47 @@ El atleta que se **registra solo** (no el que acepta la invitación de un coach 
 - Aceptación vía Google pospuesta (ver sección 3) — se retoma cuando se configuren credenciales reales de Google OAuth.
 - Terminar la relación coach–atleta como acción del coach: pendiente, funcionalidad separada. Hoy la relación pasa a `inactive` solo cuando el coach elimina su cuenta ([[PRD-PrivacidadYTerminos]] §8).
 - Reenvío de invitación expirada: pendiente, se agrega si hay demanda.
+
+## 12. La unión con la reforma (por construir)
+
+Validada el 17-12-2026. Se construye en la etapa 5 de la [estrategia de la reforma](../../reforma-deportistas/estrategia.md).
+
+### Reglas
+
+- El deportista usa Cycles sin entrenador. La unión es opcional.
+- El entrenador crea su cuenta y usa Cycles por su lado.
+- Cualquiera de los dos invita y el otro acepta. Sin el sí del deportista no hay unión.
+- Aceptar es aceptarlo como entrenador: ve la actividad y puede planificar.
+- El deportista puede deshacer la unión cuando quiera. El entrenador deja de ver de inmediato y el deportista conserva su historial.
+- Un entrenador humano a la vez, además del coach de IA. Su plan y el de la IA pueden funcionar a la par, y el deportista decide si sigue con el de la IA.
+- Las uniones que ya existen siguen activas.
+
+### Qué ve el entrenador
+
+| Actividad del deportista | La ve |
+|---|---|
+| Lo que entrena desde que se unen, con cualquier plan | Sí |
+| Dolor anotado al cerrar una sesión | Solo en las sesiones que él planificó |
+| Lo entrenado antes de unirse | No |
+| Calendario deportivo | Sí, sin las notas |
+| Deporte, días, objetivo y próximo evento | Sí |
+| Molestias y lesiones de la encuesta | No, por ahora |
+
+El deportista ve esta lista antes de unirse.
+
+### Lo que cambia respecto de hoy
+
+- Invitar desde la app del deportista. Hoy solo invita el entrenador.
+- Terminar la relación. Hoy solo ocurre si el entrenador elimina su cuenta.
+- Mostrar al entrenador la actividad de planes que no creó. Hoy ve solo sus ciclos.
+- Guardar quién inició la unión. Es un cambio de base de datos: lleva su diagrama y su aprobación.
+
+### Seguridad
+
+- La respuesta al invitar no revela si un correo tiene cuenta.
+- Se prueban los casos prohibidos: sin sesión, otro rol, otro dueño, unión pendiente y unión deshecha.
+
+### Por resolver antes de construir
+
+- Qué pasa al deshacer la unión con los equipos, los ciclos de equipo, los ciclos que planeó el entrenador y las invitaciones pendientes.
+- Qué ve un entrenador que vuelve a unirse con alguien con quien ya estuvo.

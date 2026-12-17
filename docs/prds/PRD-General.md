@@ -3,7 +3,7 @@ type: prd
 level: general
 status: draft
 created: 2026-09-16
-updated: 2026-11-01
+updated: 2026-12-17
 tags: [prd, general]
 ---
 
@@ -11,12 +11,14 @@ tags: [prd, general]
 
 > Este es el **PRD padre del producto Cycles**. Cycles es, a su vez, el primer producto de una visión de compañía más amplia — ver [[VISION]]. Cada funcionalidad de Cycles se documenta en su propio PRD hijo dentro de `docs/prds/features/`, enlazado desde aquí. Ver [[README|convención de PRDs]] para cómo crear uno nuevo.
 
+> **Reforma del 17-12-2026 (CYC-355, CYC-356).** El deportista pasa a ser el usuario principal y el entrenador es opcional. Este documento describe hacia dónde va el producto; lo que aún no está construido se marca como **por construir**. El detalle y el orden están en la [estrategia de la reforma](../reforma-deportistas/estrategia.md).
+
 ## 0. PRDs hijos / Funcionalidades
 
 | Funcionalidad | Fase | Estado | PRD |
 |---|---|---|---|
 | Autenticación (manual + Google, verificación de email) | Fase 1 | complete | [[PRD-Autenticacion]] |
-| Invitación de atletas | Fase 2 | complete | [[PRD-InvitacionAtletas]] |
+| Unión entre deportista y entrenador (antes, invitación de atletas) | Fase 2 y reforma | in-progress | [[PRD-InvitacionAtletas]] |
 | Catálogo de ejercicios (incluye ejercicios propios e implementos) | Fase 2 | in-progress | [[PRD-CatalogoEjercicios]] |
 | CRUD de ciclos de entrenamiento | Fase 2 | superseded-parcial | [[PRD-CRUDCiclos]] |
 | CRUD de sesiones y ejercicios de sesión | Fase 2 | superseded-parcial | [[PRD-CRUDSesiones]] |
@@ -31,25 +33,30 @@ tags: [prd, general]
 
 ## 1. Resumen
 
-Cycles es una aplicación (web para el coach y para el atleta, y app iOS para el atleta) donde entrenadores (coaches) diseñan, asignan y dan seguimiento a ciclos de entrenamiento para sus atletas, y donde los atletas consultan sus sesiones y registran su progreso. Es, además, el primer producto de una compañía enfocada en correlacionar datos deportivos y de salud para impulsar el rendimiento atlético (ver [[VISION]]) — por lo que la calidad y consistencia de los datos que captura importan más allá del propio producto.
+Cycles es una app para personas que hacen deporte. El deportista arma su perfil, recibe un plan, registra lo que entrena y conserva su historial. Puede unirse con un entrenador para que vea su actividad y le planifique, sin depender de ello. El entrenador usa la web por su lado.
+
+Es, además, el primer producto de una compañía enfocada en correlacionar datos deportivos y de salud para impulsar el rendimiento atlético (ver [[VISION]]), por lo que la calidad y consistencia de los datos que captura importan más allá del propio producto.
+
+**Hoy:** el plan solo lo crea un entrenador, en la web, y el deportista lo ejecuta en la app iOS o en la web. **Por construir:** crear la cuenta en la app, la encuesta del deportista, el plan del coach de IA y la unión que inicia o deshace el deportista.
 
 ## 2. Problema
 
-Los coaches hoy gestionan la planificación de entrenamientos en hojas de cálculo, PDFs o apps genéricas de mensajería, lo que dificulta el seguimiento histórico, la reutilización de planes y la visibilidad del progreso real del atleta.
+Quien practica un deporte y quiere entrenar mejor tiene su plan, sus sensaciones y su calendario repartidos, y para tener un plan de fuerza que respete su deporte suele depender de que alguien se lo arme. Quien sí tiene entrenador coordina con él por hojas de cálculo y mensajes, y lo que pasa en cada sesión se pierde.
 
 ## 3. Objetivos
 
-- Permitir a un coach crear ciclos de entrenamiento estructurados (sesiones, ejercicios, cargas objetivo) y asignarlos a uno o más atletas.
-- Permitir a un atleta ver su plan vigente y registrar lo realmente ejecutado (series, reps, peso, percepción de esfuerzo).
-- Dar al coach visibilidad de la adherencia y el progreso de cada atleta.
-- Soportar autenticación con Google y registro manual (email/contraseña) en el MVP; Apple queda para una fase posterior (ver [[PRD-Autenticacion]]).
+- Permitir a un deportista crear su cuenta en la app y contar quién es, qué deporte practica y cuándo.
+- Darle un plan de fuerza armado alrededor de su deporte, sin necesidad de un entrenador (coach de IA, **por construir**).
+- Permitirle registrar lo realmente ejecutado (series, repeticiones, peso, percepción de esfuerzo) y ver su avance.
+- Permitirle unirse con un entrenador y deshacer esa unión cuando quiera.
+- Mantener lo que el entrenador ya puede hacer: crear ciclos, asignarlos y seguir la adherencia y el progreso. Por ahora no recibe mejoras.
 - Capturar los datos de ejecución con la consistencia suficiente (unidades normalizadas, timestamps UTC, sin pérdida de detalle) para que puedan alimentar, más adelante, el motor de correlación descrito en [[VISION]].
 
 ### No objetivos (fuera del MVP)
 
 - Pagos/suscripciones dentro de la plataforma (se retoma cuando exista tracción real, ver [[VISION]]).
 - Nutrición y seguimiento de dieta.
-- Chat en tiempo real entre coach y atleta (tampoco comentarios asíncronos por sesión en el MVP — se reevalúa en Fase 3).
+- Chat en tiempo real entre coach y atleta (tampoco comentarios asíncronos por sesión en el MVP — se reevalúa en Fase 3). Tampoco chat con el coach de IA.
 - Multi-tenant por gimnasio/organización (se documenta como evolución futura, no se implementa en el MVP).
 - Integraciones con wearables (Garmin, Polar, Google Fit, Strava): son parte de la visión de compañía, pero no se modelan ni implementan hasta que exista una integración real que las valide (ver [[VISION]], sección 3).
 - Internacionalización: el MVP se construye solo en español; no se agrega capa de i18n todavía.
@@ -58,19 +65,34 @@ Los coaches hoy gestionan la planificación de entrenamientos en hojas de cálcu
 
 | Rol | Descripción |
 |---|---|
-| **Coach** | Crea y gestiona atletas, ciclos, sesiones y ejercicios. Consulta el progreso de sus atletas. |
-| **Atleta** | Pertenece a un único coach activo a la vez. Consulta sus ciclos/sesiones asignadas y registra su ejecución real. |
+| **Deportista** (rol `athlete`) | Usuario principal. Practica un deporte. Usa Cycles solo o unido a un entrenador. |
+| **Entrenador** (rol `coach`) | Crea su cuenta y usa Cycles por su lado. Planifica a los deportistas unidos con él y ve su actividad. |
 | **Admin** | Rol interno de plataforma para soporte y moderación (gestión de usuarios, catálogo global de ejercicios). |
 
-Roles excluyentes: un usuario es coach **o** atleta, nunca ambos con la misma cuenta (si un coach quiere entrenar con otro coach, usa una segunda cuenta).
+Roles excluyentes: un usuario es coach **o** atleta, nunca ambos con la misma cuenta (si un coach quiere entrenar con otro coach, usa una segunda cuenta). Al crear la cuenta se elige el rol, con deportista primero.
 
-### Relación coach–atleta
+El **coach de IA** (por construir) arma el plan del deportista. Es una cuenta especial con la que nadie puede entrar. No reemplaza al entrenador humano: pueden funcionar a la par.
 
-- **Alta:** por invitación del coach (por email) o registrándose solo desde la web (decisión del 2026-11-02, CYC-187). Un atleta que se registra solo queda sin coach y espera a que uno lo invite con el mismo correo; al aceptar el link queda vinculado sin crear otra cuenta.
-- **Cardinalidad:** un atleta tiene como máximo **un coach activo a la vez** (`CoachAthlete.status = 'active'` es único por atleta). Puede tener relaciones anteriores en `status = 'inactive'` (histórico).
-- **Fin de relación:** cuando termina, la relación pasa a `inactive`. El **coach pierde acceso** a los ciclos/datos de ese atleta desde ese momento (sus queries solo consideran relaciones activas). El **atleta conserva acceso total** a su propio historial sin restricción. A nivel de compañía (no de producto), el dato no se borra — sigue existiendo como activo de datos sujeto al consentimiento del atleta (ver [[VISION]] y sección 8 de este documento).
+### La unión entre deportista y entrenador
+
+Las reglas completas, con lo que ve el entrenador, están en [[PRD-InvitacionAtletas]].
+
+- **Alta:** cualquiera de los dos invita y el otro acepta. Sin el sí del deportista no hay unión. **Hoy** solo invita el entrenador.
+- **Cardinalidad:** un deportista tiene como máximo un entrenador humano activo a la vez, además del coach de IA.
+- **Fin:** el deportista puede deshacerla cuando quiera (**por construir**). El entrenador deja de ver de inmediato y el deportista conserva todo su historial. El dato no se borra: sigue sujeto al consentimiento del deportista (ver [[VISION]] y sección 8).
+- **Sin entrenador** es un estado normal, no una cuenta a medias.
 
 ## 5. Historias de usuario clave (MVP)
+
+### Del deportista, con la reforma
+
+- Quiero crear mi cuenta desde la app, para empezar sin que nadie me invite.
+- Quiero contar mi deporte, mis días y mi objetivo, para recibir un plan que los respete.
+- Quiero entrenar y registrar sin tener entrenador.
+- Quiero unirme con un entrenador para que vea lo que entreno y me planifique.
+- Quiero deshacer la unión cuando yo decida.
+
+### Del MVP original
 
 1. Como **coach**, quiero registrarme e iniciar sesión con Google o email/contraseña, para acceder a la plataforma con el método que prefiera. → detalle en [[PRD-Autenticacion]]
 2. Como **coach**, quiero invitar a un atleta por email, para vincularlo a mi cuenta. → detalle en [[PRD-InvitacionAtletas]]
@@ -387,6 +409,11 @@ Convenciones que ya sigue el código y que todo cambio (código, infraestructura
 
 ## 9. Métricas de éxito (MVP)
 
+**Con la reforma** el foco pasa al deportista. Las candidatas son: cuántos terminan la encuesta, cuántos llegan a su primera sesión, cuántas sesiones planeadas hacen y cuántos siguen registrando en la cuarta semana. **El criterio de éxito todavía no está definido**: se decide con la prueba levantada.
+
+Las del MVP original se conservan como referencia del uso con entrenador:
+
+
 - % de sesiones planificadas que quedan con registro de ejecución (adherencia).
 - Nº de ciclos creados por coach activo.
 - Tiempo desde registro hasta la creación del primer ciclo (activación).
@@ -409,6 +436,18 @@ Convenciones que ya sigue el código y que todo cambio (código, infraestructura
 - **Construido durante el piloto** (no estaba en el plan original): biblioteca de rutinas y plantillas de ciclo, ejercicios propios con implementos, pizarra del ciclo con ciclos plegables, calendario y vista semanal, avisos dentro de la app, onboarding documentado, correos rediseñados, y la **app iOS del atleta** ([[PRD-AppMovilAtleta]]).
 - **Seguridad hecha desde el 2026-10-01:** Keychain en la app móvil (S-09), revisión de endpoints nuevos (`docs/SEGURIDAD.md` §3.5) y eliminar cuenta, exportar datos y retirar el consentimiento (CYC-107).
 - **Pendiente para abrir el piloto:** el ensayo general con un coach de prueba y la apertura con el código del piloto (paso 7 del deploy), el monitor de `/health`, la decisión sobre publicar la app de Google, el buzón `privacidad@`, la prueba de la app en TestFlight y los compromisos de privacidad que dependen de personas ([[PRD-PrivacidadYTerminos]] §4).
+
+### Reforma: deportistas que pueden sumar entrenadores
+
+| Etapa | Alcance |
+|---|---|
+| 0. Documentos | Visión, PRD y marca |
+| 1. Hablarle primero al deportista | Las dos opciones al crear la cuenta, textos de la web y página de inicio provisional |
+| 2. El deportista entra solo | Cuenta en la app, encuesta e Inicio |
+| 3. Tiene un plan | Comparación de modelos, coach de IA y plan |
+| 4. Publicar | App Store, términos y página de inicio completa |
+| 5. Unirse con un entrenador | Invitar en ambos sentidos, deshacer la unión y ver la actividad |
+| 6. Después | Antes y después de entrenar, Logros y plan de pago |
 
 La **tanda 3** de `docs/PLAN-Seguridad.md` (tiempos del login y append-only en la base) son mejoras sin fase fija: se hacen cuando haya espacio, antes de que crezca el volumen de datos.
 
@@ -436,6 +475,17 @@ Una fase (o un PR grande dentro de ella) no se da por terminada hasta verificar 
 - [ ] Todo entra a `main` por PR, con una descripción de qué se probó y qué no.
 
 ## 11. Decisiones abiertas
+
+Decisiones resueltas el 2026-12-17 (CYC-355):
+
+- Cycles es para deportistas, que pueden sumar un entrenador sin depender de él.
+- El entrenador conserva sus funciones y por ahora no recibe mejoras.
+- La reforma incluye la web y la página de inicio.
+- El entrenador no ve las molestias ni las lesiones de la encuesta. El dolor anotado al cerrar una sesión lo ve solo en las que él planificó.
+- El deportista sin entrenador entrena con el plan de la IA. No se publica en la App Store sin él.
+
+Pendientes de la reforma: el proveedor de IA y su presupuesto, el criterio de éxito, el plan de pago y los textos de marca para el deportista (ver [[esencia]]).
+
 
 Decisiones resueltas el 2026-09-19:
 

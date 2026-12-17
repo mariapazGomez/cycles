@@ -4,9 +4,11 @@ parent: "[[brand]]"
 status: decided
 tags: [brand, landing, copy]
 created: 2026-10-03
-updated: 2026-11-17
+updated: 2026-12-17
 ---
 
+> **Actualización 2026-12-17 (CYC-355): el producto es para el deportista y el entrenador es opcional.** Este texto describe la página publicada, que todavía le habla al coach. Se reescribe con el diseño de UI/UX, en dos pasos, según la [estrategia de la reforma](../reforma-deportistas/estrategia.md). Lo pendiente está en [[esencia]].
+>
 > Hijo de [[speech]]. Texto de la landing para **coaches**, en voz "nosotros" ([[voz-y-tono]]). Vive dentro de `apps/web`, en la ruta `/` para visitantes sin sesión (ver [[PRD-LandingContacto]]). Reescrita el 2026-10-06 tras el feedback de la fundadora: la primera versión no dejaba claro a quién le hablaba ni qué ofrecía, y los ciclos de entrenamiento no tenían protagonismo.
 
 # Landing page

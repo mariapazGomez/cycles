@@ -4,12 +4,14 @@ parent: "[[brand]]"
 status: decided
 tags: [brand, esencia, storytelling]
 created: 2026-10-02
-updated: 2026-11-17
+updated: 2026-12-17
 ---
 
 > Hijo de [[brand]]. Nace de una conversación con la fundadora el 2026-10-02: el origen, el enemigo, la atleta y la emoción salen de su experiencia, no de investigación de mercado. Es un borrador para ajustar; las decisiones ya tomadas están marcadas.
 >
-> **Actualización 2026-10-11: el producto se enfoca en el coach.** La esencia nació desde la experiencia de la atleta, pero Cycles le habla primero al coach: es quien lo adopta, quien arma el ciclo y quien necesita saber cómo les fue a sus atletas. El mensaje, la landing y el diseño de la web apuntan al coach (ver [[mensajes]] y [[landing]], reescritos el 2026-10-06). El origen se mantiene como historia de fondo; la promesa y la frase cambian de destinatario. Las secciones de abajo ya reflejan este giro.
+> **Actualización 2026-12-17 (CYC-355): el producto es para el deportista.** Frase de la fundadora: «ya no sera una app para entrenadores, sera una app para deportistas que pueden complementar con entrenadores .» El entrenador es opcional. **Reemplaza el enfoque en el coach del 2026-10-11.** El propósito no cambia. Los textos públicos escritos para el coach quedan por reescribir: ver «Pendiente tras la reforma», al final.
+>
+> **Actualización 2026-10-11: el producto se enfoca en el coach.** *(Reemplazada.)* La esencia nació desde la experiencia de la atleta, pero Cycles le habla primero al coach: es quien lo adopta, quien arma el ciclo y quien necesita saber cómo les fue a sus atletas. El mensaje, la landing y el diseño de la web apuntan al coach (ver [[mensajes]] y [[landing]], reescritos el 2026-10-06). El origen se mantiene como historia de fondo; la promesa y la frase cambian de destinatario. Las secciones de abajo ya reflejan este giro.
 
 > **Actualización 2026-11-08 (CYC-262, CYC-263): Cycles es un solo fundamento, el ciclo.** No son «dos ciclos» ni dos productos pegados: los ciclos que planea el coach (en la web) y los de planificación y feedback del atleta (en la app) son lo mismo visto desde dos lados. Juntos son lo que da nombre a Cycles y explican por qué existen la web del coach y la app del atleta. Ver «El nombre: un solo ciclo» más abajo.
 
@@ -49,20 +51,18 @@ InProgress Co. existe para que cualquier atleta que entrena en serio tenga a su 
 
 ## A quién le hablamos
 
-**Al coach, primero.** Es quien adopta Cycles, diseña el ciclo de entrenamiento y no puede estar en cada sesión. Lleva a lo sumo unos 20 atletas (hipótesis, sin validar con coaches reales). Sus dos preocupaciones: **ahorrar tiempo** y **demostrar resultados**. Ya trabaja bien: Cycles no cambia cómo entrena, le suma saber qué pasó sin preguntar, a quién mirar primero y cómo ajustar el ciclo con datos.
+**Al deportista, primero.** Alguien que entrena en serio, tenga o no el deporte como profesión (sin adjetivos; «aspirante a atleta» se descartó por limitante). Trabaja durante el día, decide en la tarde según cómo se siente si va a entrenar y cómo lo hace. No necesita que lo motiven: necesita que el sistema le quepa en la vida. Puede no tener entrenador.
 
-**El atleta** (decidido: sin adjetivos; "aspirante a atleta" se descartó por limitante) es quien registra desde el celular. Alguien que entrena en serio, tenga o no el deporte como profesión. Trabaja durante el día, decide en la tarde según cómo se siente si va al gimnasio y cómo lo hace, y cumple la rutina de su coach. Lo que siente y lo que pasa en esa sesión rara vez le llega entero a quien diseñó el plan. No necesita que lo motiven: necesita que el sistema le quepa en la vida.
-
-El orden importa: primero se engancha al coach; el atleta llega por invitación suya.
+**El entrenador** es un complemento. Usa Cycles por su lado y, cuando un deportista se une con él, ve su actividad y le planifica. Lo que ya puede hacer se mantiene; por ahora no recibe mejoras ni es el destinatario de la marca.
 
 ## Emoción
 
 **Tranquilidad y claridad.**
 
-- Tranquilidad: nada se pierde, nadie tiene que acordarse de todo. Para el coach, no perseguir mensajes.
-- Claridad: el coach sabe qué pasó en cada sesión y a quién mirar primero; el atleta sabe qué toca y qué sigue.
+- Tranquilidad: nada se pierde, nadie tiene que acordarse de todo.
+- Claridad: el deportista sabe qué toca y qué sigue; si tiene entrenador, este sabe qué pasó sin preguntar.
 
-La incertidumbre ("¿cómo les fue a mis atletas?", "¿y ahora qué hago con esta sesión?") es lo que la marca viene a resolver, no la culpa.
+La incertidumbre ("¿y ahora qué hago con esta sesión?", "¿voy bien?") es lo que la marca viene a resolver, no la culpa.
 
 ## Las dos marcas juntas
 
@@ -78,6 +78,8 @@ Idea conjunta: **el progreso ocurre en ciclos.**
 
 ## El nombre: un solo ciclo
 
+> Desde el 2026-12-17 el ciclo existe aunque no haya entrenador: el deportista lo entrena, lo responde y el siguiente parte de eso. La descripción y las frases de esta sección se escribieron para el coach y quedan por reescribir.
+
 El coach **planifica** el ciclo en la web. El atleta lo **entrena** en la app y **responde** con su feedback. Esa respuesta vuelve al coach, que **ajusta el siguiente**. Es un solo círculo con dos lados, y de ahí viene el nombre: Cycles.
 
 - La web y la app no son dos cosas: son los dos lados del mismo ciclo.
@@ -86,6 +88,8 @@ El coach **planifica** el ciclo en la web. El atleta lo **entrena** en la app y 
 - Título de la portada: **Planifica el ciclo. Recibe el feedback. Ajusta el siguiente.**
 
 ## Promesa: hoy y hacia dónde vamos
+
+> Escrita para el coach. La promesa para el deportista está pendiente.
 
 | Capa | Qué decimos |
 |---|---|
@@ -111,3 +115,14 @@ La frase original, aprobada el 2026-10-02, decía "entre tú y tu coach" y le ha
 - Cómo se ve InProgress Co. dentro de la app y los correos (firma).
 - Naming sin cerrar: búsqueda de marca registrada sigue pendiente (ver [[VISION]]). Decisión de la fundadora: seguir con los nombres actuales mientras tanto.
 - Idea de producto surgida de esta conversación, no de marca: cuando una sesión no se puede hacer, mostrar dónde cabe dentro de la semana. Hoy solo existe "omitida" con nota.
+
+## Pendiente tras la reforma
+
+Cada punto es una decisión de marca de la fundadora. Hasta entonces no se publican textos nuevos. Los de la página de inicio se resuelven con su diseño.
+
+1. La promesa y el título para el deportista.
+2. La causa («Queremos poner la ciencia del deporte al alcance de cada coach») cambia de destinatario.
+3. La frase de marca. «Nada se pierde entre tú y tus atletas» y «Tú planificas el ciclo. Tu atleta te responde. Cycles los une.» le hablan al coach.
+4. Si se nombra la inteligencia artificial en público, ahora que el producto tendrá un coach de IA. Hoy la regla es no decir «agentes de IA».
+5. Cómo se dice «el coach siempre decide» cuando puede no haber entrenador.
+6. Las biografías de redes dicen «para coaches» (ver [[redes-perfiles]]).
