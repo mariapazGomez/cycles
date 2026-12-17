@@ -6,11 +6,13 @@ import { createEvent, deleteEvent, fetchEvents, updateEvent } from '../src/servi
 import { ApiError } from '../src/services/httpClient';
 
 const mockNavigate = jest.fn();
+const mockRoute = { params: undefined as undefined | { date?: string } };
 jest.mock('@react-navigation/native', () => {
   const React = require('react');
   return {
     useFocusEffect: (cb: () => void) => React.useEffect(cb, [cb]),
     useNavigation: () => ({ navigate: mockNavigate }),
+    useRoute: () => mockRoute,
   };
 });
 jest.mock('react-native-safe-area-context', () => ({

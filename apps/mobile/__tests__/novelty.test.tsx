@@ -42,6 +42,34 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
+describe('ficha athlete-home@1', () => {
+  const n = NOVELTIES.find(x => x.key === 'athlete-home')!;
+  test('es la novedad móvil de Inicio con tres láminas y animaciones', () => {
+    expect(n).toMatchObject({ platforms: ['mobile'], roles: ['athlete'], version: 1 });
+    expect(n.slides).toHaveLength(3);
+    expect(n.slides.map(slide => slide.demo)).toEqual([
+      'athlete-home-week', 'athlete-home-cycle', 'athlete-home-load',
+    ]);
+    n.slides.forEach(slide => {
+      expect(slide.text.length).toBeLessThanOrEqual(MAX_NOVELTY_TEXT);
+      expect(slide.demoLabel.length).toBeGreaterThan(0);
+    });
+  });
+  test('las tres láminas muestran su título y su demo correspondiente', () => {
+    let r!: ReactTestRenderer.ReactTestRenderer;
+    act(() => {
+      r = ReactTestRenderer.create(<NoveltyDialog novelty={n} slides={n.slides} onClose={() => {}} />);
+    });
+    mounted.push(r);
+    expect(texts(r)).toContain('Tu semana, a la vista');
+    press(r, 'Siguiente');
+    expect(texts(r)).toContain('Avance del ciclo');
+    press(r, 'Siguiente');
+    expect(texts(r)).toContain('Series de fuerza');
+    expect(texts(r)).toContain('Esfuerzo medio');
+  });
+});
+
 describe('ficha athlete-blocks@1', () => {
   const n = NOVELTIES.find(x => x.key === 'athlete-blocks')!;
   test('es de la atleta en móvil, con 2 a 4 slides de texto corto y demostración', () => {
@@ -55,9 +83,9 @@ describe('ficha athlete-blocks@1', () => {
     });
   });
   test('la atleta en móvil la ve; la coach en la web no', () => {
-    expect(pendingNovelty(['routine-blocks@1', 'athlete-share-session@1', 'athlete-rm-percent@1'], NOVELTY_VIEWER)?.key).toBe('athlete-blocks');
+    expect(pendingNovelty(['athlete-home@1', 'routine-blocks@1', 'athlete-share-session@1', 'athlete-rm-percent@1'], NOVELTY_VIEWER)?.key).toBe('athlete-blocks');
     expect(pendingNovelty(['coach-team-session-panel@1', 'coach-team-calendar@1', 'coach-team-events@1', 'coach-team-cycle@1', 'coach-teams@1', 'coach-two-cycles@1', 'cycle-calendar@1', 'coach-rm-percent@1'], { role: 'coach', platform: 'web' })?.key).toBe('routine-blocks');
-    expect(pendingNovelty(['athlete-blocks@1', 'athlete-weekly@1', 'athlete-share-session@1', 'athlete-rm-percent@1'], NOVELTY_VIEWER)).toBeNull();
+    expect(pendingNovelty(['athlete-home@1', 'athlete-blocks@1', 'athlete-weekly@1', 'athlete-share-session@1', 'athlete-rm-percent@1'], NOVELTY_VIEWER)).toBeNull();
   });
 });
 
@@ -73,9 +101,9 @@ describe('ficha athlete-weekly@1', () => {
     });
   });
   test('sale cuando ya vio la de bloques, y una sola a la vez', () => {
-    expect(pendingNovelty(['routine-blocks@1', 'athlete-share-session@1', 'athlete-rm-percent@1'], NOVELTY_VIEWER)?.key).toBe('athlete-blocks');
-    expect(pendingNovelty(['routine-blocks@1', 'athlete-blocks@1', 'athlete-share-session@1', 'athlete-rm-percent@1'], NOVELTY_VIEWER)?.key).toBe('athlete-weekly');
-    expect(pendingNovelty(['routine-blocks@1', 'athlete-blocks@1', 'athlete-weekly@1', 'athlete-share-session@1', 'athlete-rm-percent@1'], NOVELTY_VIEWER)).toBeNull();
+    expect(pendingNovelty(['athlete-home@1', 'routine-blocks@1', 'athlete-share-session@1', 'athlete-rm-percent@1'], NOVELTY_VIEWER)?.key).toBe('athlete-blocks');
+    expect(pendingNovelty(['athlete-home@1', 'routine-blocks@1', 'athlete-blocks@1', 'athlete-share-session@1', 'athlete-rm-percent@1'], NOVELTY_VIEWER)?.key).toBe('athlete-weekly');
+    expect(pendingNovelty(['athlete-home@1', 'routine-blocks@1', 'athlete-blocks@1', 'athlete-weekly@1', 'athlete-share-session@1', 'athlete-rm-percent@1'], NOVELTY_VIEWER)).toBeNull();
   });
   test('las dos demostraciones se dibujan con su descripción', () => {
     let r!: ReactTestRenderer.ReactTestRenderer;
@@ -103,7 +131,7 @@ describe('ficha athlete-share-session@1', () => {
     });
   });
   test('sale a quien aún no la vio, y una cuenta nueva la recibe ya vista', () => {
-    expect(pendingNovelty(['routine-blocks@1', 'athlete-blocks@1', 'athlete-weekly@1', 'athlete-rm-percent@1'], NOVELTY_VIEWER)?.key).toBe('athlete-share-session');
+    expect(pendingNovelty(['athlete-home@1', 'routine-blocks@1', 'athlete-blocks@1', 'athlete-weekly@1', 'athlete-rm-percent@1'], NOVELTY_VIEWER)?.key).toBe('athlete-share-session');
     expect(CURRENT_NOVELTY_KEYS).toContain('athlete-share-session@1');
   });
   test('no promete nada que la imagen no lleve: nunca pesos, esfuerzo, notas ni nombre', () => {
@@ -135,7 +163,7 @@ describe('ficha athlete-rm-percent@1 (CYC-313)', () => {
     expect(n.slides[0].when).toBeUndefined();
   });
   test('es la más reciente: sale primero a quien aún no la vio, y una cuenta nueva la recibe ya vista', () => {
-    expect(pendingNovelty(['routine-blocks@1', 'athlete-blocks@1', 'athlete-weekly@1', 'athlete-share-session@1'], NOVELTY_VIEWER)?.key).toBe('athlete-rm-percent');
+    expect(pendingNovelty(['athlete-home@1', 'routine-blocks@1', 'athlete-blocks@1', 'athlete-weekly@1', 'athlete-share-session@1'], NOVELTY_VIEWER)?.key).toBe('athlete-rm-percent');
     expect(CURRENT_NOVELTY_KEYS).toContain('athlete-rm-percent@1');
   });
   test('la demostración se dibuja con su descripción y termina con «72,5 kg»', () => {
@@ -152,6 +180,7 @@ describe('ficha athlete-rm-percent@1 (CYC-313)', () => {
 describe('canShowNovelty', () => {
   test('solo en una pestaña, sin guía pendiente ni cortina de bienvenida', () => {
     expect(canShowNovelty({ route: 'Today', tourPending: false, welcome: false })).toBe(true);
+    expect(canShowNovelty({ route: 'Home', tourPending: false, welcome: false })).toBe(true);
     expect(canShowNovelty({ route: 'ExerciseLog', tourPending: false, welcome: false })).toBe(false);
     expect(canShowNovelty({ route: undefined, tourPending: false, welcome: false })).toBe(false);
     expect(canShowNovelty({ route: 'Today', tourPending: true, welcome: false })).toBe(false);
@@ -174,7 +203,7 @@ describe('NoveltyLayer', () => {
     const r = render();
     expect(texts(r)).toEqual([]);
     wait();
-    expect(texts(r)).toContain('Tu sesión ahora viene por bloques');
+    expect(texts(r)).toContain('Tu semana, a la vista');
   });
 
   test('cerrar la marca como vista con su clave', () => {
@@ -182,7 +211,7 @@ describe('NoveltyLayer', () => {
     const r = render();
     wait();
     press(r, 'Saltar');
-    expect(markNewsSeen).toHaveBeenCalledWith('athlete-blocks@1');
+    expect(markNewsSeen).toHaveBeenCalledWith('athlete-home@1');
     expect(texts(r)).toEqual([]);
   });
 
@@ -193,7 +222,7 @@ describe('NoveltyLayer', () => {
     const onExercise = render('ExerciseLog');
     wait();
     expect(texts(onExercise)).toEqual([]);
-    authMock.mockReturnValue(athlete({}, { tourNewsSeen: ['athlete-blocks@1', 'athlete-weekly@1', 'athlete-share-session@1', 'athlete-rm-percent@1'] }));
+    authMock.mockReturnValue(athlete({}, { tourNewsSeen: ['athlete-home@1', 'athlete-blocks@1', 'athlete-weekly@1', 'athlete-share-session@1', 'athlete-rm-percent@1'] }));
     const seen = render();
     wait();
     expect(texts(seen)).toEqual([]);

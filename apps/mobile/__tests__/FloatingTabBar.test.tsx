@@ -13,9 +13,8 @@ jest.mock('react-native-safe-area-context', () => ({
 function renderBar(index: number) {
   const routes = [
     { key: 'c', name: 'Calendar' },
-    { key: 't', name: 'Today' },
-    { key: 's', name: 'Summary' },
-    { key: 'a', name: 'Assistant' },
+    { key: 'h', name: 'Home' },
+    { key: 'a', name: 'Achievements' },
   ];
   const navigation = { emit: jest.fn(() => ({ defaultPrevented: false })), navigate: jest.fn() };
   let tree!: ReactTestRenderer.ReactTestRenderer;
@@ -30,24 +29,24 @@ function renderBar(index: number) {
 const texts = (tree: ReactTestRenderer.ReactTestRenderer) =>
   tree.root.findAllByType('Text' as never).map(n => n.props.children);
 
-test('la isla solo muestra íconos, pero cada opción conserva su nombre accesible', () => {
+test('la isla muestra las tres etiquetas y conserva sus nombres accesibles', () => {
   const { tree } = renderBar(1);
-  expect(texts(tree)).toEqual([]);
+  expect(texts(tree)).toEqual(['Ciclos', 'Inicio', 'Logros']);
   const names = tree.root
     .findAll(n => n.props.accessibilityRole === 'button' && typeof n.props.onPress === 'function')
     .map(n => n.props.accessibilityLabel);
-  expect([...new Set(names)]).toEqual(['Calendario', 'Inicio', 'Resumen', 'Asistente']);
+  expect([...new Set(names)]).toEqual(['Ciclos', 'Inicio', 'Logros']);
 });
 
 test('la isla mide lo mismo en cualquier pestaña', () => {
   const island = (index: number) => {
     const node = renderBar(index).tree.root.findAll(
-      n => Array.isArray(n.props.style) && n.props.style.some((s: { width?: number }) => s && s.width === 250),
+      n => Array.isArray(n.props.style) && n.props.style.some((s: { width?: number }) => s && s.width === 268),
     )[0];
     return node ? StyleSheetFlatten(node.props.style) : null;
   };
   expect(island(0)).not.toBeNull();
-  expect(island(0)).toEqual(island(3));
+  expect(island(0)).toEqual(island(2));
 });
 
 test('solo la opción activa queda marcada como seleccionada', () => {
@@ -55,14 +54,14 @@ test('solo la opción activa queda marcada como seleccionada', () => {
     .tree.root.findAll(n => n.props.accessibilityState && typeof n.props.onPress === 'function')
     .filter(n => n.props.accessibilityState.selected)
     .map(n => n.props.accessibilityLabel);
-  expect([...new Set(selected)]).toEqual(['Resumen']);
+  expect([...new Set(selected)]).toEqual(['Logros']);
 });
 
 test('tocar una pestaña inactiva navega a ella', () => {
   const { tree, navigation } = renderBar(1);
-  const summary = tree.root.findAll(n => n.props.accessibilityLabel === 'Resumen')[0];
-  ReactTestRenderer.act(() => summary.props.onPress());
-  expect(navigation.navigate).toHaveBeenCalledWith('Summary');
+  const achievements = tree.root.findAll(n => n.props.accessibilityLabel === 'Logros')[0];
+  ReactTestRenderer.act(() => achievements.props.onPress());
+  expect(navigation.navigate).toHaveBeenCalledWith('Achievements');
 });
 
 test('el spinner se monta y desmonta sin errores', () => {
@@ -76,6 +75,6 @@ test('el spinner se monta y desmonta sin errores', () => {
 test('el área táctil de cada pestaña llena su hueco, para que el ícono quede centrado en el resaltado (CYC-229)', () => {
   const { tree } = renderBar(1);
   const pressables = tree.root.findAll(n => n.props.accessibilityRole === 'button' && typeof n.props.onPressIn === 'function');
-  expect(pressables.length).toBe(4);
+  expect(pressables.length).toBe(3);
   pressables.forEach(p => expect(StyleSheetFlatten(p.props.style)).toMatchObject({ flex: 1 }));
 });

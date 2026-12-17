@@ -44,11 +44,11 @@ afterAll(() => {
   viewPrototype.measureInWindow = originalMeasure;
 });
 
-async function mount(route: string | undefined, onGoToday = jest.fn(), children: React.ReactNode = null) {
+async function mount(route: string | undefined, onGoToday = jest.fn(), children: React.ReactNode = null, onNext = jest.fn()) {
   let tree!: Instance;
   await ReactTestRenderer.act(async () => {
     tree = ReactTestRenderer.create(
-      <TourProvider route={route} onGoToday={onGoToday}>
+      <TourProvider route={route} onGoToday={onGoToday} onNext={onNext}>
         <Probe />
         {children}
       </TourProvider>,
@@ -61,7 +61,7 @@ async function mount(route: string | undefined, onGoToday = jest.fn(), children:
 const rerender = async (tree: Instance, route: string | undefined, children: React.ReactNode = null) => {
   await ReactTestRenderer.act(async () => {
     tree.update(
-      <TourProvider route={route} onGoToday={jest.fn()}>
+      <TourProvider route={route} onGoToday={jest.fn()} onNext={jest.fn()}>
         <Probe />
         {children}
       </TourProvider>,
@@ -82,34 +82,35 @@ afterEach(() => {
 
 describe('cuándo aparece la guía', () => {
   test('una atleta con la guía pendiente la ve en Inicio', async () => {
-    await mount('Today');
+    await mount('Home');
     expect(tour?.visible).toBe(true);
     expect(tour?.step).toBe(0);
   });
 
   test.each(['completed', 'skipped', undefined])('con tourStatus %s no aparece', async status => {
     authMock.mockReturnValue(athlete(status));
-    await mount('Today');
+    await mount('Home');
     expect(tour?.visible).toBe(false);
   });
 
   test('no aparece con la bienvenida activa, sin sesión ni para un coach', async () => {
     authMock.mockReturnValue(athlete('pending', { welcome: true }));
-    await mount('Today');
+    await mount('Home');
     expect(tour?.visible).toBe(false);
 
     authMock.mockReturnValue(athlete('pending', { status: 'signedOut' }));
-    await mount('Today');
+    await mount('Home');
     expect(tour?.visible).toBe(false);
 
     authMock.mockReturnValue(athlete('pending', { user: { id: 'c1', role: 'coach', tourStatus: 'pending' } }));
-    await mount('Today');
+    await mount('Home');
     expect(tour?.visible).toBe(false);
   });
 
-  test('la primera marca solo se ve en Inicio y fuera de las pestañas no se dibuja nada', async () => {
+  test('al abrir Ciclos la guía enfoca esa pestaña y fuera de las pestañas no aparece', async () => {
     const calendar = await mount('Calendar');
-    expect(tour?.visible).toBe(false);
+    expect(tour?.visible).toBe(true);
+    expect(tour?.step).toBe(1);
     const exercise = await mount('ExerciseLog');
     expect(tour?.visible).toBe(false);
     expect(calendar).toBeTruthy();
@@ -118,33 +119,32 @@ describe('cuándo aparece la guía', () => {
 });
 
 describe('avance entre marcas', () => {
-  test('abrir un ejercicio (tocar el botón real) pasa a la marca 2', async () => {
-    const tree = await mount('Today');
-    await rerender(tree, 'ExerciseLog');
+  test('abrir Ciclos desde Inicio pasa a la marca 2', async () => {
+    const tree = await mount('Home');
+    await rerender(tree, 'Calendar');
     expect(tour?.step).toBe(1);
-    await rerender(tree, 'Today');
+    await rerender(tree, 'Home');
     expect(tour?.visible).toBe(true);
   });
 
-  test('tocar la pestaña Calendario pasa a la marca 3 y Resumen termina la guía', async () => {
-    const tree = await mount('Today');
-    await ReactTestRenderer.act(async () => tour?.next());
-    expect(tour?.step).toBe(1);
+  test('volver a Inicio pasa a la marca 3 y Logros termina la guía', async () => {
+    const tree = await mount('Home');
     await rerender(tree, 'Calendar');
+    expect(tour?.step).toBe(1);
+    await rerender(tree, 'Home');
     expect(tour?.step).toBe(2);
     expect(setTourStatus).not.toHaveBeenCalled();
-    await rerender(tree, 'Summary');
+    await rerender(tree, 'Achievements');
     expect(setTourStatus).toHaveBeenCalledWith('completed');
     expect(tour?.step).toBe(0);
   });
 
-  test('Siguiente recorre las tres marcas y la última marca la guía como completada', async () => {
-    await mount('Today');
+  test('Siguiente solicita navegar a la pestaña que indica la guía', async () => {
+    const onNext = jest.fn();
+    await mount('Home', jest.fn(), null, onNext);
     await ReactTestRenderer.act(async () => tour?.next());
-    await ReactTestRenderer.act(async () => tour?.next());
-    expect(tour?.step).toBe(2);
-    await ReactTestRenderer.act(async () => tour?.next());
-    expect(setTourStatus).toHaveBeenCalledWith('completed');
+    expect(onNext).toHaveBeenCalledTimes(1);
+    expect(tour?.step).toBe(0);
   });
 
   test('Saltar la guarda como saltada y «Cómo usar Cycles» la pide de nuevo y vuelve a Inicio', async () => {
@@ -155,70 +155,70 @@ describe('avance entre marcas', () => {
     await ReactTestRenderer.act(async () => tour?.restart());
     expect(setTourStatus).toHaveBeenLastCalledWith('pending');
     expect(onGoToday).toHaveBeenCalled();
-    expect(tour?.step).toBe(0);
+    expect(tour?.step).toBe(1);
   });
 });
 
 describe('capa de la guía', () => {
-  const startButton = (
-    <TourAnchor id="start" radius={999} label="Iniciar rutina">
+  const weekAnchor = (
+    <TourAnchor id="homeWeek" radius={18}>
       <View />
     </TourAnchor>
   );
 
-  test('señala el botón real con su nombre, con halo que no bloquea toques', async () => {
-    const tree = await mount('Today', jest.fn(), (
+  test('señala la semana con halo que no bloquea toques', async () => {
+    const tree = await mount('Home', jest.fn(), (
       <>
-        {startButton}
+        {weekAnchor}
         <TourOverlay />
       </>
     ));
     const t = texts(tree);
     expect(t).toContain('Paso 1 de 3');
-    expect(t).toContain('Toca Iniciar rutina cuando vayas a entrenar.');
+    expect(t).toContain('Revisa tu semana y elige un día.');
     expect(t).toContain('Siguiente');
     expect(t).toContain('Saltar');
     const halo = tree.root.findAll(n => n.props.pointerEvents === 'none' && n.props.style && JSON.stringify(n.props.style).includes('rgba(48, 128, 252, 0.10)'));
     expect(halo.length).toBeGreaterThan(0);
   });
 
-  test('sin sesión señala la tarjeta vacía con otro texto', async () => {
-    const tree = await mount('Today', jest.fn(), (
+  test('la semana es el primer paso de la guía', async () => {
+    const tree = await mount('Home', jest.fn(), (
       <>
-        <TourAnchor id="todayEmpty" radius={18}>
-          <View />
-        </TourAnchor>
+        {weekAnchor}
         <TourOverlay />
       </>
     ));
-    expect(texts(tree)).toContain('Aquí aparecerá tu sesión de hoy.');
+    expect(texts(tree)).toContain('Revisa tu semana y elige un día.');
   });
 
   test('las marcas 2 y 3 piden tocar la pestaña y la última ofrece «Listo»', async () => {
     const children = (
       <>
-        <TourAnchor id="tab:Calendar" radius={21}>
+        <TourAnchor id="tab:Home" radius={21}>
           <View />
         </TourAnchor>
-        <TourAnchor id="tab:Summary" radius={21}>
+        <TourAnchor id="tab:Achievements" radius={21}>
           <View />
         </TourAnchor>
         <TourOverlay />
       </>
     );
-    const tree = await mount('Today', jest.fn(), children);
+    const tree = await mount('Home', jest.fn(), children);
     await ReactTestRenderer.act(async () => tour?.next());
-    expect(texts(tree)).toContain('Toca Calendario.');
+    await rerender(tree, 'Calendar', children);
+    expect(texts(tree)).toContain('Vuelve a Inicio.');
     expect(texts(tree)).toContain('Paso 2 de 3');
     await ReactTestRenderer.act(async () => tour?.next());
-    expect(texts(tree)).toContain('Toca Resumen.');
+    await rerender(tree, 'Home', children);
+    expect(texts(tree)).toContain('Este espacio quedará para Logros.');
     expect(texts(tree)).toContain('Listo');
   });
 
   test('Saltar desde el globo guarda la guía como saltada', async () => {
-    const tree = await mount('Today', jest.fn(), (
+    const tree = await mount('Home', jest.fn(), (
       <>
-        {startButton}
+        {weekAnchor}
         <TourOverlay />
       </>
     ));
@@ -229,9 +229,9 @@ describe('capa de la guía', () => {
 
   test('con la guía terminada no dibuja ningún globo', async () => {
     authMock.mockReturnValue(athlete('completed'));
-    const tree = await mount('Today', jest.fn(), (
+    const tree = await mount('Home', jest.fn(), (
       <>
-        {startButton}
+        {weekAnchor}
         <TourOverlay />
       </>
     ));

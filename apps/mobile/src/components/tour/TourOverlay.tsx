@@ -31,17 +31,12 @@ const same = (a: Rect | null, b: Rect | null) =>
 function resolveStep(step: number, get: (id: string) => TourAnchorInfo | undefined) {
   const present = (id: string) => (get(id)?.ref.current ? get(id) : undefined);
   if (step === 0) {
-    const start = present('start');
-    if (start) {
-      return { info: start, text: `Toca ${start.label ?? 'el botón'} cuando vayas a entrenar.` };
-    }
-    // Sin coach o sin ciclo no hay botón: se señala la tarjeta vacía.
-    return { info: present('todayEmpty'), text: 'Aquí aparecerá tu sesión de hoy.' };
+    return { info: present('homeWeek'), text: 'Revisa tu semana y elige un día.' };
   }
   if (step === 1) {
-    return { info: present('tab:Calendar'), text: 'Toca Calendario.' };
+    return { info: present('tab:Home'), text: 'Vuelve a Inicio.' };
   }
-  return { info: present('tab:Summary'), text: 'Toca Resumen.' };
+  return { info: present('tab:Achievements'), text: 'Este espacio quedará para Logros.' };
 }
 
 // Capa de la guía: un halo sobre el elemento real y un globo corto. No atenúa

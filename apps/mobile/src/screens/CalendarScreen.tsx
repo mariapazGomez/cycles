@@ -1,5 +1,6 @@
-import React, { useCallback, useMemo, useState } from 'react';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
+import type { RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { TrainingCycle, TrainingSession } from '@cycles/shared';
 import {
@@ -31,6 +32,7 @@ import { useViewScale } from '../hooks/useViewScale';
 import { calendarWeek, groupByDay, monthOf, monthRange, shiftMonth, shiftWeek } from '../utils/eventCalendar';
 import type { AthleteEventOccurrence } from '@cycles/shared';
 import type { AppStackParamList } from '../navigation/types';
+import type { TabParamList } from '../navigation/types';
 import { fetchActiveCycles, fetchCycleSessions } from '../services/planApi';
 import { colors, viewColors } from '../theme/colors';
 import { cardShadow } from '../theme/elevation';
@@ -67,6 +69,7 @@ export function CalendarScreen() {
   const scale = useViewScale();
   const clearance = useTabBarClearance();
   const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
+  const route = useRoute<RouteProp<TabParamList, 'Calendar'>>();
   const [plans, setPlans] = useState<PlanData[] | undefined>(undefined);
   const [planIndex, setPlanIndex] = useState(0);
   const [week, setWeek] = useState<number | null>(null);
@@ -85,6 +88,15 @@ export function CalendarScreen() {
   const [weekMode, setWeekMode] = useState<'cycle' | 'dates'>('cycle');
   const [weekAnchor, setWeekAnchor] = useState(() => toLocalDay(new Date()));
   const [eventSheet, setEventSheet] = useState<{ day: string; editing: AthleteEventOccurrence | null } | null>(null);
+
+  useEffect(() => {
+    const selected = route.params?.date;
+    if (!selected) return;
+    setSelectedDay(selected);
+    setWeekAnchor(selected);
+    setCursor(monthOf(selected));
+    setWeekMode('dates');
+  }, [route.params?.date]);
 
   const load = useCallback(async () => {
     setError(null);
@@ -208,7 +220,7 @@ export function CalendarScreen() {
         contentContainerStyle={[styles.content, { paddingTop: insets.top + 8, paddingBottom: clearance }]}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
         <ScreenHeader
-          title="Calendario"
+          title="Ciclos"
           right={
             <>
               <TouchableOpacity

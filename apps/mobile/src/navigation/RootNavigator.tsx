@@ -5,10 +5,8 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useAuth } from '../store/AuthContext';
 import { LoginScreen } from '../screens/LoginScreen';
-import { TodayScreen } from '../screens/TodayScreen';
+import { AchievementsScreen, HomeScreen } from '../screens/HomeScreen';
 import { CalendarScreen } from '../screens/CalendarScreen';
-import { SummaryScreen } from '../screens/SummaryScreen';
-import { AssistantScreen } from '../screens/AssistantScreen';
 import { FloatingTabBar } from '../components/FloatingTabBar';
 import { useReduceMotion } from '../hooks/useReduceMotion';
 import { slideInterpolator, slideSpec } from './tabTransition';
@@ -37,7 +35,7 @@ function Tabs() {
   const reduceMotion = useReduceMotion();
   return (
     <Tab.Navigator
-      initialRouteName="Today"
+      initialRouteName="Home"
       tabBar={props => <FloatingTabBar {...props} />}
       screenOptions={{
         headerShown: false,
@@ -45,9 +43,8 @@ function Tabs() {
         ...(reduceMotion ? { animation: 'none' as const } : { transitionSpec: slideSpec, sceneStyleInterpolator: slideInterpolator }),
       }}>
       <Tab.Screen name="Calendar" component={CalendarScreen} />
-      <Tab.Screen name="Today" component={TodayScreen} />
-      <Tab.Screen name="Summary" component={SummaryScreen} />
-      <Tab.Screen name="Assistant" component={AssistantScreen} />
+      <Tab.Screen name="Home" component={HomeScreen} />
+      <Tab.Screen name="Achievements" component={AchievementsScreen} />
     </Tab.Navigator>
   );
 }
@@ -64,8 +61,13 @@ export function RootNavigator() {
   const syncRoute = useCallback(() => setRoute(navigationRef.getCurrentRoute()?.name), []);
   const goToday = useCallback(() => {
     if (navigationRef.isReady()) {
-      navigationRef.navigate('Tabs', { screen: 'Today' });
+      navigationRef.navigate('Tabs', { screen: 'Home' });
     }
+  }, []);
+  const nextTourTab = useCallback((step: number) => {
+    if (!navigationRef.isReady()) return;
+    const target = ['Calendar', 'Home', 'Achievements'][step] as 'Calendar' | 'Home' | 'Achievements';
+    navigationRef.navigate('Tabs', { screen: target });
   }, []);
 
   if (!splashDone) {
@@ -89,7 +91,7 @@ export function RootNavigator() {
   }
 
   return (
-    <TourProvider route={route} onGoToday={goToday}>
+    <TourProvider route={route} onGoToday={goToday} onNext={nextTourTab}>
       <View style={styles.root}>
         <NavigationContainer ref={navigationRef} onReady={syncRoute} onStateChange={syncRoute}>
           {status === 'signedOut' ? (

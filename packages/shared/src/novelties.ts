@@ -22,6 +22,10 @@ export type NoveltyDemoId =
   // App del atleta: la tarjeta «Esta semana» de Hoy.
   | "athlete-weekly-ring"
   | "athlete-weekly-figures"
+  // Inicio de la atleta (CYC-343).
+  | "athlete-home-week"
+  | "athlete-home-cycle"
+  | "athlete-home-load"
   // App del atleta: compartir la sesión como imagen.
   | "athlete-share-button"
   | "athlete-share-formats"
@@ -165,6 +169,34 @@ export const NOVELTIES: Novelty[] = [
         text: "Sesiones, tiempo entrenado y esfuerzo medio, siempre de la semana en curso. Si no registraste esfuerzo, verás «Sin dato».",
         demoLabel: "Tres cifras de la semana: sesiones, tiempo entrenado y esfuerzo medio.",
         demo: "athlete-weekly-figures",
+      },
+    ],
+  },
+  {
+    key: "athlete-home",
+    version: 1,
+    since: "2026-12-16",
+    platforms: ["mobile"],
+    roles: ["athlete"],
+    name: "Inicio",
+    slides: [
+      {
+        title: "Tu semana, a la vista",
+        text: "Revisa tus sesiones por día. Toca una fecha para abrirla en Ciclos.",
+        demoLabel: "La semana muestra días con sesiones y lleva a una fecha de Ciclos.",
+        demo: "athlete-home-week",
+      },
+      {
+        title: "Sigue el avance del ciclo",
+        text: "Consulta las semanas del ciclo y las sesiones que completaste.",
+        demoLabel: "El avance del ciclo muestra semanas y sesiones completadas.",
+        demo: "athlete-home-cycle",
+      },
+      {
+        title: "Mira tus series y esfuerzo",
+        text: "Consulta las series registradas y el esfuerzo medio de esta semana.",
+        demoLabel: "Dos paneles muestran las series registradas y el esfuerzo medio semanal.",
+        demo: "athlete-home-load",
       },
     ],
   },

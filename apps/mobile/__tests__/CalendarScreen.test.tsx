@@ -6,11 +6,13 @@ import { scheduleSession } from '../src/services/executionApi';
 import { toLocalDay } from '../src/utils/planCalendar';
 
 const mockNavigate = jest.fn();
+const mockRoute = { params: undefined as undefined | { date?: string } };
 
 jest.mock('@react-navigation/native', () => {
   const React = require('react');
   return {
     useNavigation: () => ({ navigate: mockNavigate }),
+    useRoute: () => mockRoute,
     useFocusEffect: (cb: () => void) => React.useEffect(cb, [cb]),
   };
 });
@@ -23,6 +25,10 @@ jest.mock('../src/services/planApi', () => ({
 }));
 jest.mock('../src/services/executionApi', () => ({ scheduleSession: jest.fn() }));
 jest.mock('../src/components/ProfileAvatar', () => ({ ProfileAvatar: () => null }));
+jest.mock('../src/hooks/useEvents', () => ({
+  EVENTS_ERROR: 'No pudimos cargar las actividades.',
+  useEvents: () => ({ events: [], loading: false, error: false, reload: jest.fn() }),
+}));
 
 const cycles = fetchActiveCycles as jest.Mock;
 const sessions = fetchCycleSessions as jest.Mock;
@@ -48,7 +54,18 @@ async function mount() {
 const texts = (tree: ReactTestRenderer.ReactTestRenderer) =>
   tree.root.findAll(n => typeof n.props.children === 'string').map(n => n.props.children as string);
 
-beforeEach(() => jest.clearAllMocks());
+beforeEach(() => {
+  jest.clearAllMocks();
+  mockRoute.params = undefined;
+});
+
+test('abre la semana de la fecha solicitada desde Inicio en la vista de días reales', async () => {
+  cycles.mockResolvedValue([]);
+  sessions.mockResolvedValue([]);
+  mockRoute.params = { date: '2026-12-16' };
+  const tree = await mount();
+  expect(texts(tree)).toContain('Semana del 14 al 20');
+});
 
 test('muestra las sesiones de la semana con su estado y marca la siguiente', async () => {
   cycles.mockResolvedValue([cycle]);

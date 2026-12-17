@@ -2,12 +2,10 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import { View } from 'react-native';
 import { useAuth } from './AuthContext';
 
-// Guía de primer uso de la atleta (CYC-192, diseño v3.1 «Tour móvil»): tres
-// marcas sobre la interfaz real. Inicio (botón de la sesión), Calendario y
-// Resumen (pestañas de la isla). El Asistente queda fuera mientras sea demo.
+// Guía de primer uso: Inicio, Ciclos y el espacio reservado para Logros.
 export const TOUR_STEPS = 3;
 export type TourNode = React.ElementRef<typeof View>;
-const TAB_ROUTES = ['Calendar', 'Today', 'Summary', 'Assistant'];
+const TAB_ROUTES = ['Calendar', 'Home', 'Achievements'];
 
 export interface TourAnchorInfo {
   ref: React.RefObject<TourNode | null>;
@@ -19,7 +17,7 @@ export interface TourAnchorInfo {
 
 interface TourContextValue {
   // Si la marca debe dibujarse ahora: guía pendiente, en una pestaña y, en la
-  // primera marca, solo sobre Inicio (ahí está el botón).
+  // primera marca, solo sobre Inicio.
   visible: boolean;
   step: number;
   next: () => void;
@@ -40,9 +38,10 @@ interface ProviderProps {
   // Nombre de la pantalla enfocada (la pestaña, o la pantalla de la pila).
   route: string | undefined;
   onGoToday: () => void;
+  onNext: (step: number) => void;
 }
 
-export function TourProvider({ children, route, onGoToday }: ProviderProps) {
+export function TourProvider({ children, route, onGoToday, onNext }: ProviderProps) {
   const { user, status, welcome, setTourStatus } = useAuth();
   const [step, setStep] = useState(0);
   const [anchorsVersion, setAnchorsVersion] = useState(0);
@@ -50,7 +49,7 @@ export function TourProvider({ children, route, onGoToday }: ProviderProps) {
 
   const pending = status === 'signedIn' && user?.role === 'athlete' && user.tourStatus === 'pending' && !welcome;
   const onTabs = route !== undefined && TAB_ROUTES.includes(route);
-  const visible = pending && onTabs && (step !== 0 || route === 'Today');
+  const visible = pending && onTabs && (step !== 0 || route === 'Home');
 
   const finish = useCallback(() => {
     setStep(0);
@@ -58,12 +57,12 @@ export function TourProvider({ children, route, onGoToday }: ProviderProps) {
   }, [setTourStatus]);
 
   const next = useCallback(() => {
-    if (step >= TOUR_STEPS - 1) {
+    if (step >= TOUR_STEPS - 1 && route === 'Achievements') {
       finish();
     } else {
-      setStep(step + 1);
+      onNext(step);
     }
-  }, [step, finish]);
+  }, [step, route, finish, onNext]);
 
   const skip = useCallback(() => {
     setStep(0);
@@ -82,11 +81,11 @@ export function TourProvider({ children, route, onGoToday }: ProviderProps) {
     if (!pending) {
       return;
     }
-    if (step === 0 && route === 'ExerciseLog') {
+    if (step === 0 && route === 'Calendar') {
       setStep(1);
-    } else if (step === 1 && route === 'Calendar') {
+    } else if (step === 1 && route === 'Home') {
       setStep(2);
-    } else if (step === 2 && route === 'Summary') {
+    } else if (step === 2 && route === 'Achievements') {
       finish();
     }
   }, [pending, step, route, finish]);

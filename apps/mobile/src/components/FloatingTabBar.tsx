@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Keyboard, StyleSheet, View } from 'react-native';
+import { Animated, Easing, Keyboard, StyleSheet, Text, View } from 'react-native';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon, type IconName } from './Icon';
@@ -12,14 +12,13 @@ import { cardShadow } from '../theme/elevation';
 export const TAB_BAR_HEIGHT = 52;
 export const TAB_BAR_BOTTOM_GAP = 12;
 // Cada pestaña ocupa el mismo ancho, así la isla mide siempre lo mismo.
-const SLOT_WIDTH = 60;
+const SLOT_WIDTH = 86;
 const PAD = 5;
 
 const ITEMS: Record<string, { icon: IconName; label: string }> = {
-  Calendar: { icon: 'calendar', label: 'Calendario' },
-  Today: { icon: 'barbell', label: 'Inicio' },
-  Summary: { icon: 'chart', label: 'Resumen' },
-  Assistant: { icon: 'chat', label: 'Asistente' },
+  Calendar: { icon: 'calendar', label: 'Ciclos' },
+  Home: { icon: 'barbell', label: 'Inicio' },
+  Achievements: { icon: 'trophy', label: 'Logros' },
 };
 
 // Alto que las pantallas deben reservar abajo para que su contenido no
@@ -29,9 +28,7 @@ export function useTabBarClearance() {
   return insets.bottom + TAB_BAR_HEIGHT + TAB_BAR_BOTTOM_GAP + 24;
 }
 
-// Barra inferior en forma de isla flotante: píldora separada de los bordes, de
-// tamaño fijo, solo con íconos (la etiqueta va en `accessibilityLabel`). Un
-// resaltado se desliza hasta la elegida.
+// Isla inferior con las tres secciones principales y sus etiquetas visibles.
 export function FloatingTabBar({ state, navigation }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
   const reduceMotion = useReduceMotion();
@@ -100,7 +97,10 @@ export function FloatingTabBar({ state, navigation }: BottomTabBarProps) {
                 accessibilityState={{ selected: focused }}
                 containerStyle={styles.itemPress}
                 style={styles.itemPress}>
-                <Icon name={item.icon} size={22} color={focused ? colors.blue : colors.inkSecondary} />
+                <View style={styles.itemContent}>
+                  <Icon name={item.icon} size={20} color={focused ? colors.blue : colors.inkSecondary} />
+                  <Text style={[styles.label, focused && styles.labelActive]}>{item.label}</Text>
+                </View>
               </PressableScale>
             </TourAnchor>
           );
@@ -132,4 +132,7 @@ const styles = StyleSheet.create({
   },
   item: { width: SLOT_WIDTH, height: TAB_BAR_HEIGHT - 10 },
   itemPress: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  itemContent: { alignItems: 'center', justifyContent: 'center', gap: 2 },
+  label: { fontSize: 10, lineHeight: 12, color: colors.inkSecondary },
+  labelActive: { color: colors.blue, fontWeight: '600' },
 });

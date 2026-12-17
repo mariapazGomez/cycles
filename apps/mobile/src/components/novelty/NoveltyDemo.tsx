@@ -366,6 +366,58 @@ function ShareDataDemo() {
   );
 }
 
+function HomeWeekDemo() {
+  const t = useTimeline();
+  const selected = range(t, [[0, 0], [0.24, 0], [0.4, 1], [0.82, 1], [1, 0]]);
+  return (
+    <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 4 }}>
+      {['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map((day, index) => (
+        <View key={day} style={{ width: 37, height: 72, borderRadius: 30, backgroundColor: '#ffffff', alignItems: 'center', justifyContent: 'center', gap: 5 }}>
+          <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.blueTint, borderRadius: 30, opacity: index === 2 ? selected : 0 }]} />
+          <Text style={{ color: colors.inkSecondary, fontSize: 10 }}>{day}</Text>
+          <Text style={{ color: colors.ink, fontSize: 13 }}>{index + 7}</Text>
+          {index === 2 && <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.blue }} />}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+function HomeCycleDemo() {
+  const t = useTimeline();
+  const progress = range(t, [[0, 0.15], [0.32, 0.15], [0.58, 0.68], [0.86, 0.68], [1, 0.15]]);
+  return (
+    <View style={[styles.card, { position: 'relative', padding: 14 }]}>
+      <Text style={styles.headText}>Avance del ciclo</Text>
+      <Text style={{ marginTop: 8, color: colors.ink, fontSize: 18, fontWeight: '700' }}>Fuerza base</Text>
+      <Text style={{ color: colors.inkSecondary, fontSize: 12, marginTop: 3 }}>4 de 6 semanas</Text>
+      <View style={{ height: 8, borderRadius: 5, backgroundColor: colors.blueTint, marginTop: 11, overflow: 'hidden' }}>
+        <Animated.View style={{ width: progress.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }), height: 8, backgroundColor: colors.brand, borderRadius: 5 }} />
+      </View>
+      <Text style={{ color: colors.inkSecondary, fontSize: 12, marginTop: 7 }}>11 de 18 sesiones completadas</Text>
+    </View>
+  );
+}
+
+function HomeLoadDemo() {
+  const t = useTimeline();
+  const count = range(t, [[0, 0.3], [0.25, 0.3], [0.5, 1], [0.82, 1], [1, 0.3]]);
+  return (
+    <View style={{ flexDirection: 'row', gap: 8 }}>
+      {[
+        { title: 'Series de fuerza', value: '18', detail: 'Registradas esta semana' },
+        { title: 'Esfuerzo medio', value: '6,5 / 10', detail: 'Según 2 sesiones' },
+      ].map((metric, index) => (
+        <View key={metric.title} style={[styles.card, { position: 'relative', flex: 1, padding: 12, minHeight: 104 }]}>
+          <Text style={{ color: colors.inkSecondary, fontSize: 11 }}>{metric.title}</Text>
+          <Animated.Text style={{ color: colors.ink, fontSize: 19, fontWeight: '700', marginTop: 9, opacity: index === 0 ? count : 1 }}>{metric.value}</Animated.Text>
+          <Text style={{ color: colors.inkSecondary, fontSize: 9, marginTop: 5 }}>{metric.detail}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
 // 9. El % de tu RM se convierte en el peso ya calculado: aparece «80 % de tu RM», la flecha y «72,5 kg».
 function RmPercentDemo() {
   const t = useTimeline();
@@ -397,6 +449,9 @@ const DEMOS: Partial<Record<NoveltyDemoId, () => React.JSX.Element>> = {
   'athlete-blocks-progress': ProgressDemo,
   'athlete-weekly-ring': WeeklyRingDemo,
   'athlete-weekly-figures': WeeklyFiguresDemo,
+  'athlete-home-week': HomeWeekDemo,
+  'athlete-home-cycle': HomeCycleDemo,
+  'athlete-home-load': HomeLoadDemo,
   'athlete-share-button': ShareButtonDemo,
   'athlete-share-formats': ShareFormatsDemo,
   'athlete-share-data': ShareDataDemo,

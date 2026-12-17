@@ -3,10 +3,10 @@ import type { Exercise, ExerciseLog, SessionExercise } from '@cycles/shared';
 import type { ShareData } from '../utils/shareSession';
 
 export type TabParamList = {
-  Calendar: undefined;
+  Calendar: { date?: string } | undefined;
+  Home: undefined;
+  Achievements: undefined;
   Today: undefined;
-  Summary: undefined;
-  Assistant: undefined;
 };
 
 export type AppStackParamList = {
