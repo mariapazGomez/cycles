@@ -2,6 +2,8 @@
 
 CYC-330. Estrategia al 10 de diciembre de 2026, validada ese día.
 
+> **Reforma en curso (CYC-355).** La [estrategia de la reforma](../reforma-deportistas/estrategia.md) cambia lo que aquí se dice sobre las cuentas de entrenador y sobre tener un solo coach.
+
 Es la fuente común para UI/UX, Web y API y App móvil. Solo está aprobado lo que aparece en la sección [Aprobado](#aprobado). Todo lo demás es **propuesta** y sigue pendiente.
 
 | Documento | Qué contiene |
