@@ -1,6 +1,8 @@
 # Reforma de Cycles: para deportistas que pueden sumar entrenadores
 
-CYC-355. **Propuesta al 17 de diciembre de 2026. Falta la validación del documento completo.** Lo decidido está en las tablas de respuestas.
+CYC-355. **Estrategia validada el 17 de diciembre de 2026** en el chat del Agente de diseño: «apruebo la estrategia». Vio la propuesta en ese chat, con este documento enlazado.
+
+Validarla no autoriza cambios en la base de datos, en producción ni mezclas. Cada uno necesita su propia aprobación.
 
 > «haremos una reforma , en la app en general. ya no sera una app para entrenadores, sera una app para deportistas que pueden complementar con entrenadores .», 17-12-2026
 >
@@ -50,8 +52,6 @@ Retirar es dejar de ofrecer. No se borra código, datos ni cuentas.
 Las construcciones de la vista de entrenador en la app y de los ejercicios por tiempo ya estaban canceladas. La encuesta para entrenadores sigue apagada y así se queda.
 
 ## El deportista y su entrenador
-
-**Propuesta:**
 
 - Cualquiera de los dos puede invitar y el otro acepta. Siempre decide el deportista: sin su sí no hay unión. Aceptar es aceptarlo como entrenador, que ve la actividad y puede planificar.
 - Las uniones actuales siguen activas y cada deportista puede deshacerlas.
@@ -138,5 +138,5 @@ Si la página completa nombra la inteligencia artificial es una decisión de mar
 | Riesgo | Cómo se reduce |
 |---|---|
 | Sin coach de IA, un deportista solo no tiene qué entrenar | No publicar en la App Store antes de la etapa 3 |
-| Sin entorno de test, cada mezcla llega a producción | Respaldo antes de cada migración. Retomar test antes de publicar en la App Store |
+| Sin entorno de test, cada mezcla llega a producción | Respaldo antes de cada migración. Retomar el entorno de test queda sin decidir |
 | La app instalada espera un solo entrenador | Web y API revisa cada lugar que lo supone antes de cambiar la regla |
