@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ciclos · Propuesta de calendario iOS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;color:#1f2228}
+button,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}button:focus-visible,select:focus-visible{outline:3px solid #1a66dd;outline-offset:2px}
+.stage{display:flex;justify-content:center;padding:12px 6px}.phone{position:relative;width:390px;max-width:100%;height:844px;border:5px solid #21242b;border-radius:38px;background:#f2f5fa;overflow:hidden;display:flex;flex-direction:column}
+.status{height:48px;flex:none;padding:13px 24px;display:flex;justify-content:space-between;font-size:13px;font-weight:600}.island{width:94px;height:24px;background:#15171b;border-radius:18px;margin-top:-5px}
+header{display:flex;align-items:center;gap:8px;padding:10px 18px 4px}header h1{font-size:28px;letter-spacing:-1px;font-weight:600;margin:0;flex:1}.brand{width:18px;height:18px;border:4px solid #2d7bff;border-right-color:#9cbdff;border-radius:50%}.square{height:44px;min-width:44px;display:grid;place-items:center;border-radius:6px;color:#165bc2}.square svg{width:24px;height:24px}.profile{background:#22262c;color:#fff;font-size:12px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+main{flex:1;min-height:0;overflow:auto;padding:0 16px 20px}.cycle{display:flex;align-items:center;gap:7px;min-height:44px;color:#536075;font-size:14px;padding:0 2px}.cycle span:last-child{color:#1761c9}
+.calendar{background:#fff;border-radius:6px;padding:12px 8px 8px}.monthhead{display:flex;align-items:center;padding:0 4px 6px;gap:0}.monthhead h2{font-size:21px;font-weight:600;letter-spacing:-.5px;margin:0;flex:1}.monthhead .square{min-width:36px}.todayButton{color:#165bc2;padding:8px;min-height:44px;font-size:14px}
+.weekdays,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.weekdays span{text-align:center;font-size:12px;color:#687382;padding:6px 0}
+.date{height:48px;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0}.number{font-size:17px;display:grid;place-items:center;width:30px;height:30px;border-radius:6px}.date[aria-pressed=true] .number{background:#1a66dd;color:#fff}.date.today:not([aria-pressed=true]) .number{color:#155ac2;box-shadow:inset 0 0 0 1px #1a66dd}.date.outside{color:#a8b0bc}.marks{height:5px;display:flex;gap:3px}.dot{height:4px;width:4px;background:#1a66dd;border-radius:50%}.dot.sport{background:#7354c8}
+.dayhead{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px}.dayhead h2{font-size:18px;font-weight:600;margin:0;letter-spacing:-.3px}.dayhead small{font-size:12px;color:#647184}
+.agenda{display:grid;gap:9px}.event{display:flex;align-items:center;gap:12px;background:#fff;border-radius:6px;text-align:left;padding:13px 12px;min-height:78px;width:100%}.bar{width:3px;height:38px;background:#1a66dd;border-radius:4px;flex:none}.event.sport .bar{background:#7354c8}.event .copy{flex:1}.event strong{display:block;font-size:16px;font-weight:600}.event small{display:block;color:#637084;font-size:13px;line-height:1.4;margin-top:4px}.chev{color:#8893a1;font-size:22px}.empty{padding:28px 14px;background:#fff;border-radius:6px;text-align:center;color:#617084;font-size:14px;line-height:1.5}.empty strong{display:block;color:#263143;font-size:16px;font-weight:500;margin-bottom:6px}
+.bottom{padding:10px 32px 6px;background:#f2f5fa;flex:none}.tabs{display:flex;justify-content:space-between;background:white;padding:8px 12px;border-radius:6px}.tab{width:82px;text-align:center;font-size:11px;color:#6b7483;display:grid;justify-items:center;gap:5px;padding:4px}.tab svg{width:22px;height:22px}.tab.active{color:#1665df;background:#eaf2ff;border-radius:6px}.homebar{width:112px;height:5px;background:#22262c;border-radius:4px;margin:14px auto 2px}
+.modal{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;background:#15203966;padding-top:80px}.modal[hidden]{display:none}.sheet{background:#f2f5fa;width:100%;max-height:100%;overflow:auto;border-radius:18px 18px 0 0;padding:10px 20px 28px}.handle{width:40px;height:4px;border-radius:4px;background:#bdc6d1;margin:0 auto 12px}.sheethead{display:flex;align-items:center;justify-content:space-between}.sheethead h2{font-weight:600;font-size:23px;letter-spacing:-.5px;margin:12px 0}.close{min-width:44px;min-height:44px;color:#155ec8}.sheet p{color:#5b687b;line-height:1.5}.panel{padding:16px;background:#fff;border-radius:6px;margin:12px 0}.panel strong{font-weight:600}.meter{height:5px;background:#e1e8f2;border-radius:4px;margin-top:12px;overflow:hidden}.meter i{display:block;height:100%;width:50%;background:#1a66dd}.primary{width:100%;min-height:48px;border-radius:6px;color:#fff;background:#1a66dd;margin-top:12px}.meta{font-size:13px;color:#647184;line-height:1.7;margin-top:8px}.outline{width:100%;text-align:left;border:1px solid #c3cfdf;border-radius:6px;padding:14px;margin-top:8px;min-height:48px;background:#fff}
+.demo{max-width:390px;margin:8px auto 20px;padding:0 12px;font-size:13px;color:#647184}.demo label{display:flex;align-items:center;justify-content:space-between;gap:10px}.demo select{font-size:13px;max-width:200px;min-height:38px;background:#fff;border:1px solid #c5cfde;border-radius:6px}
+main{padding-top:18px}.calendar{padding:14px 6px 18px}.date{height:77px;justify-content:flex-start;padding:8px 3px 4px;gap:7px}.marks{height:auto;min-height:12px;width:100%;display:grid;gap:3px}.dot,.dot.sport{display:block;width:100%;height:4px;border-radius:2px;background:#1a66dd}.monthhead{padding-bottom:14px}.weekdays span{padding-bottom:12px}.calendar-status{font-size:14px;line-height:1.5;color:#647184;text-align:center;margin:16px 6px}.calendar-status:empty{display:none}.demo select{max-width:190px}
+/* Lenguaje visual de Inicio aprobado */
+:root{--blue:#1a66dd;--ice:#eef3fc;--muted:#515f73}
+.phone{background:var(--ice);border-color:#1f2228;border-radius:39px;box-shadow:0 24px 70px #19325729}
+header{gap:9px;padding:8px 16px 0}header h1{font-size:27px;letter-spacing:-.8px;font-weight:780}
+.brand{width:17px;height:17px;border-width:3px;border-color:var(--blue);border-right-color:#91bafb}
+.profile{background:#1f2228;font-weight:700}.status{font-size:14px;font-weight:700}
+header #add{color:var(--blue);font-size:26px}
+main{padding:18px 16px 106px;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+.calendar{border-radius:16px;padding:14px 8px 18px;box-shadow:0 8px 23px -13px #1a66dd65,0 0 0 1px #1f222808}
+.monthhead{padding:0 2px 14px;flex-wrap:wrap}.monthhead h2{font-size:20px;font-weight:720;letter-spacing:-.42px}
+.monthhead .square{min-width:36px;font-size:24px}.todayButton{font-size:13px;font-weight:650;padding:8px 5px}
+.weekdays span{font-size:11px;color:var(--muted)}
+.date{height:77px;padding:4px 2px 3px;gap:3px}
+.grid.six-weeks .date{height:67px}
+.number{height:30px;width:30px;font-size:15px;border-radius:50%;font-weight:500;flex:none}
+.date[aria-pressed=true] .number{background:var(--blue);box-shadow:0 5px 15px -6px #1a66dd;color:white}
+.date.today:not([aria-pressed=true]) .number{box-shadow:inset 0 0 0 1px var(--blue);color:var(--blue)}
+.marks{width:100%;height:34px;display:flex;flex-direction:column;align-items:center;justify-content:start;gap:3px}
+.event-marks{display:flex;justify-content:center;align-items:center;gap:2px;min-height:22px;width:100%}
+.event-marks:empty{min-height:0}
+.training-marks{width:100%;display:grid;gap:2px;padding:0 3px}
+.training-bar{display:block;width:100%;height:4px;border-radius:3px}
+.event-icon{width:22px;height:22px;border-radius:50%;flex:none;display:inline-grid;place-items:center;overflow:hidden}
+.event-icon svg{width:15px;height:15px;display:block}
+.event-icon.orange{background:#fff0df;color:#914400}
+.event-icon.ink{background:#1f2228;color:#fff}
+.event-icon.gray{background:#edf1f7;color:#515f73}
+.more,.bar-more{font-size:9px;line-height:10px;color:#515f73}
+.event-marks:has(.more) .event-icon{width:17px;height:17px}
+.event-marks:has(.more) .event-icon svg{width:12px;height:12px}
+.bottom{position:absolute;left:0;right:0;bottom:0;padding:0 30px 10px;background:linear-gradient(transparent,#eef3fc 35%)}
+.tabs{width:max-content;max-width:100%;margin:auto;gap:4px;padding:6px;border-radius:999px;box-shadow:0 8px 22px -7px #1a66dd66,0 0 0 1px #1a66dd12}
+.tab{width:86px;min-height:51px;border-radius:999px;font-size:10px;font-weight:650;gap:2px;align-content:center;color:var(--muted)}
+.tab.active{border-radius:999px;color:#1457bd}
+.homebar{width:126px;background:#1f2228;margin:14px auto 0}
+.sheet{background:var(--ice);border-radius:24px 24px 0 0;padding-bottom:32px}
+.sheethead h2{font-weight:720;font-size:22px}
+.event,.panel,.empty{border-radius:16px;box-shadow:0 8px 23px -13px #1a66dd35}
+.event{margin:10px 0}.event strong{font-weight:650}.event .event-icon{height:34px;width:34px}.event .event-icon svg{width:22px;height:22px}
+.event small,.meta{color:var(--muted)}
+.event-detail-icon{margin:18px 0}.event-detail-icon .event-icon{width:48px;height:48px}.event-detail-icon svg{width:30px;height:30px}
+.session-stats{display:flex;gap:40px;margin-top:24px}.session-stats strong{font-size:24px;display:block}.session-stats small{display:block;font-size:12px;margin-top:5px;color:var(--muted)}
+.primary{border-radius:999px;font-weight:650}
+</style>
+<div class="stage"><section class="phone" aria-label="Propuesta de Ciclos en iOS">
+<div class="status" aria-hidden="true"><span>9:41</span><span class="island"></span><span>▮▮▮ ▰</span></div>
+<header><span class="brand" aria-hidden="true"></span><h1>Ciclos</h1><button class="square" id="add" aria-label="Agregar actividad">＋</button><span class="profile" aria-label="Mi cuenta">TU</span></header>
+<main>
+<section class="calendar" aria-label="Calendario mensual"><div class="monthhead"><h2 id="month"></h2><button class="todayButton" id="today">Hoy</button><button class="square" id="prev" aria-label="Mes anterior">‹</button><button class="square" id="next" aria-label="Mes siguiente">›</button></div><div class="weekdays" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div><div class="grid" id="grid"></div></section>
+<p id="calendarStatus" role="status" class="calendar-status"></p>
+</main>
+<div class="bottom"><nav class="tabs" aria-label="Navegación principal de referencia">
+<span class="tab active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v5m8-5v5M4 11h16"/></svg>Ciclos</span>
+<span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10v4m3-7v10m3-12v14m0-7h8m0-7v14m3-12v10m3-7v4"/></svg>Inicio</span>
+<span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h10v7a5 5 0 0 1-10 0V3Zm0 2H3v3q0 4 5 4m9-7h4v3q0 4-5 4m-4 3v5m-4 1h8"/></svg>Logros</span>
+</nav><div class="homebar"></div></div>
+<div class="modal" id="modal" hidden><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="handle"></div><div class="sheethead"><h2 id="sheetTitle"></h2><button class="close" id="close">Cerrar</button></div><div id="sheetBody"></div></section></div>
+</section></div>
+<div class="demo"><label>Estado de la maqueta<select id="state"><option value="ready">Entrenamientos y eventos</option><option value="empty">Sin actividades</option><option value="nocycle">Sin ciclo asignado</option><option value="loading">Cargando</option><option value="error">Error de conexión</option></select></label></div>
+<script>
+const $=id=>document.getElementById(id);
+const GLYPHS={"soccer": "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,39.38,24.79-17.05a88.41,88.41,0,0,1,36.18,27l-8,26.94c-.2,0-.41.1-.61.17l-22.82,7.41a7.59,7.59,0,0,0-1,.4L136,88.62c0-.2,0-.41,0-.62V64C136,63.79,136,63.58,136,63.38ZM95.24,46.33,120,63.38c0,.2,0,.41,0,.62V88c0,.21,0,.42,0,.62L91.44,108.29a7.59,7.59,0,0,0-1-.4l-22.82-7.41c-.2-.07-.41-.12-.61-.17l-8-26.94A88.41,88.41,0,0,1,95.24,46.33Zm-13,129.09H53.9a87.4,87.4,0,0,1-13.79-43.07l22-16.88a5.77,5.77,0,0,0,.58.22l22.83,7.42a7.83,7.83,0,0,0,.93.22l10.79,31.42c-.15.18-.3.36-.44.55L82.7,174.71A7.8,7.8,0,0,0,82.24,175.42ZM150.69,213a88.16,88.16,0,0,1-45.38,0L95.25,184.6c.13-.16.27-.31.39-.48l14.11-19.42a7.66,7.66,0,0,0,.46-.7h35.58a7.66,7.66,0,0,0,.46.7l14.11,19.42c.12.17.26.32.39.48Zm23.07-37.61a7.8,7.8,0,0,0-.46-.71L159.19,155.3c-.14-.19-.29-.37-.44-.55l10.79-31.42a7.83,7.83,0,0,0,.93-.22l22.83-7.42a5.77,5.77,0,0,0,.58-.22l22,16.88a87.4,87.4,0,0,1-13.79,43.07Z", "trophy": "M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z", "run": "M120,56a32,32,0,1,1,32,32A32,32,0,0,1,120,56Zm103.28,74.08a8,8,0,0,0-10.6-4c-.25.12-26.71,10.72-72.18-20.19-52.29-35.54-88-7.77-89.51-6.57a8,8,0,1,0,10,12.48c.26-.21,25.12-19.5,64.07,3.27-4.25,13.35-12.76,31.82-25.25,47-18.56,22.48-41.11,32.56-67,30A8,8,0,0,0,31.2,208a92.29,92.29,0,0,0,9.34.47c27.38,0,52-12.38,71.63-36.18.57-.69,1.14-1.4,1.69-2.1C133.31,175.29,168,190.3,168,232a8,8,0,0,0,16,0c0-24.65-10.08-45.35-29.15-59.86a104.29,104.29,0,0,0-31.31-15.81A169.31,169.31,0,0,0,139,124c26.14,16.09,46.84,20,60.69,20,12.18,0,19.06-3,19.67-3.28A8,8,0,0,0,223.28,130.08Z", "bag": "M192,48H168V24A24,24,0,0,0,144,0H112A24,24,0,0,0,88,24V48H64A16,16,0,0,0,48,64V208a16,16,0,0,0,16,16H80v16a8,8,0,0,0,16,0V224h64v16a8,8,0,0,0,16,0V224h16a16,16,0,0,0,16-16V64A16,16,0,0,0,192,48ZM96,192a8,8,0,0,1-16,0V80a8,8,0,0,1,16,0Zm40,0a8,8,0,0,1-16,0V80a8,8,0,0,1,16,0ZM152,48H104V24a8,8,0,0,1,8-8h32a8,8,0,0,1,8,8Zm24,144a8,8,0,0,1-16,0V80a8,8,0,0,1,16,0Z", "dots": "M224,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V96A16,16,0,0,0,224,80ZM60,140a12,12,0,1,1,12-12A12,12,0,0,1,60,140Zm68,0a12,12,0,1,1,12-12A12,12,0,0,1,128,140Zm68,0a12,12,0,1,1,12-12A12,12,0,0,1,196,140Z"};
+function eventIcon(e){
+ return '<span class="event-icon '+e.family+'" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="'+GLYPHS[e.glyph]+'"/></svg></span>';
+}
+function marker(e){return e.type==='session'?'<i class="training-bar" style="background:'+e.color+'"></i>':eventIcon(e)}
+const today=new Date(2026,11,20);let selected=new Date(2026,11,20),view=new Date(2026,11,1),focusBefore;
+const key=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');
+const same=(a,b)=>key(a)===key(b);
+const fmt=(d,opts)=>new Intl.DateTimeFormat('es-CL',opts).format(d);
+const events=[
+ {date:'2026-12-2',name:'Piernas',type:'session',state:'Completada',cycle:'Fuerza base',color:'#1a66dd'},
+ {date:'2026-12-4',name:'Empuje',type:'session',state:'Completada',cycle:'Fuerza base',color:'#1a66dd'},
+ {date:'2026-12-7',name:'Tirón',type:'session',state:'Completada',cycle:'Fuerza base',color:'#1a66dd'},
+ {date:'2026-12-9',name:'Piernas',type:'session',state:'Completada',cycle:'Fuerza base',color:'#1a66dd'},
+ {date:'2026-12-11',name:'Empuje',type:'session',state:'Completada',cycle:'Fuerza base',color:'#1a66dd'},
+ {date:'2026-12-14',name:'Tirón',type:'session',state:'Completada',cycle:'Fuerza base',color:'#1a66dd'},
+ {date:'2026-12-16',name:'Piernas',type:'session',state:'Completada',cycle:'Fuerza base',color:'#1a66dd'},
+ {date:'2026-12-18',name:'Empuje',type:'session',state:'Completada',cycle:'Fuerza base',color:'#1a66dd'},
+ {date:'2026-12-18',name:'Fuerza y potencia',type:'session',state:'Completada',cycle:'Bloque de potencia',color:'#7354c8'},
+ {date:'2026-12-21',name:'Piernas',type:'session',state:'Pendiente',cycle:'Fuerza base'},
+ {date:'2026-12-5',name:'Partido de fútbol',type:'match',time:'16:00',glyph:'trophy',family:'ink'},
+ {date:'2026-12-12',name:'Partido de fútbol',type:'match',time:'16:00',glyph:'trophy',family:'ink'},
+ {date:'2026-12-18',name:'Práctica de fútbol',type:'sport',time:'19:00',glyph:'soccer',family:'orange'},
+ {date:'2026-12-20',name:'Correr',type:'sport',time:'10:00',glyph:'run',family:'orange'},
+ {date:'2026-12-21',name:'Práctica de fútbol',type:'sport',time:'19:00',glyph:'soccer',family:'orange'},
+ {date:'2026-12-24',name:'Viaje',type:'travel',time:'Todo el día',glyph:'bag',family:'gray'},
+ {date:'2026-12-27',name:'Partido de fútbol',type:'match',time:'16:00',glyph:'trophy',family:'ink'},
+ {date:'2026-12-23',name:'Empuje',type:'session',state:'Pendiente',cycle:'Fuerza base'},
+ {date:'2026-12-25',name:'Tirón',type:'session',state:'Pendiente',cycle:'Fuerza base'},
+ {date:'2026-12-28',name:'Saltos y fuerza',type:'session',state:'Pendiente',cycle:'Bloque de potencia'},
+ {date:'2026-12-30',name:'Fuerza de piernas',type:'session',state:'Pendiente',cycle:'Bloque de potencia'},
+ {date:'2026-12-16',name:'Empuje',type:'session',state:'Sin completar',cycle:'Fuerza base'}];
+function data(d){return events.filter(e=>e.date===key(d)&&(e.type!=='session'||e.state==='Completada')&&($('state').value!=='nocycle'||e.type!=='session'))}
+function render(){
+ const state=$('state').value,available=state==='ready'||state==='nocycle';
+ $('month').textContent=fmt(view,{month:'long'}).replace(/^./,s=>s.toUpperCase())+' '+view.getFullYear();
+ $('grid').replaceChildren();
+ const start=new Date(view);start.setDate(1-(view.getDay()+6)%7);
+ const weeks=Math.ceil(((view.getDay()+6)%7+new Date(view.getFullYear(),view.getMonth()+1,0).getDate())/7);
+ $('grid').classList.toggle('six-weeks',weeks===6);
+ for(let i=0;i<weeks*7;i++){
+ const d=new Date(start);d.setDate(start.getDate()+i);const entries=available?data(d):[];
+ const b=document.createElement('button');b.className='date'+(d.getMonth()!==view.getMonth()?' outside':'')+(same(d,today)?' today':'');
+ b.setAttribute('aria-pressed',same(d,selected));if(same(d,today))b.setAttribute('aria-current','date');
+ const completed=entries.filter(e=>e.type==='session'),scheduled=entries.filter(e=>e.type!=='session');
+ const names=entries.map(e=>e.name+(e.type==='session'?', completada':', '+e.time)).join('; ');
+ b.setAttribute('aria-label',fmt(d,{dateStyle:'full'})+(names?', '+names:', sin actividades')+(same(d,today)?', hoy':''));
+ const displayed=scheduled.slice(0,2);
+ b.innerHTML='<span class="number">'+d.getDate()+'</span><span class="marks" aria-hidden="true"><span class="event-marks">'+displayed.map(eventIcon).join('')+(scheduled.length>2?'<span class="more">+'+(scheduled.length-2)+'</span>':'')+'</span><span class="training-marks">'+completed.slice(0,3).map(marker).join('')+(completed.length>3?'<span class="bar-more">+'+(completed.length-3)+'</span>':'')+'</span></span>';
+ b.onclick=()=>{selected=d;view=new Date(d.getFullYear(),d.getMonth(),1);render();if(state!=='loading'&&state!=='error')openDay(d)};
+
+ $('grid').append(b)}
+ $('calendarStatus').textContent=state==='loading'?'Cargando tus entrenamientos…':state==='error'?'No pudimos cargar los entrenamientos. Revisa tu conexión.':state==='empty'?'Aún no hay actividades este mes.':state==='nocycle'?'Aún no tienes un ciclo asignado. Tus eventos siguen en el calendario.':'';
+ if(state==='error'){
+ const retry=document.createElement('button');retry.className='todayButton';retry.textContent='Reintentar';retry.onclick=()=>{$('state').value='ready';render()};$('calendarStatus').append(document.createElement('br'),retry)}
+}
+function openDay(d){
+ const list=['ready','nocycle'].includes($('state').value)?data(d):[];
+ const title=fmt(d,{weekday:'long',day:'numeric',month:'long'});
+ open(title,list.length?list.map(e=>'<button class="event">'+(e.type==='session'?'<span class="bar" style="background:'+e.color+'"></span>':eventIcon(e))+'<span class="copy"><strong>'+e.name+'</strong><small>'+(e.type==='session'?'Completada':e.time)+'</small></span><span class="chev" aria-hidden="true">›</span></button>').join(''):'<div class="empty"><strong>Un día libre</strong>Sin entrenamientos realizados ni eventos programados.</div>');
+
+ $('sheetBody').querySelectorAll('.event').forEach((b,i)=>b.onclick=()=>openEvent(list[i]));
+}
+function open(title,body){if($('modal').hidden)focusBefore=document.activeElement;$('sheetTitle').textContent=title;$('sheetBody').innerHTML=body;$('modal').hidden=false;$('close').focus()}
+function close(){$('modal').hidden=true;focusBefore?.focus()}
+$('close').onclick=close;$('modal').onclick=e=>{if(e.target===$('modal'))close()};document.addEventListener('keydown',e=>{if($('modal').hidden)return;if(e.key==='Escape')close();if(e.key==='Tab'){const a=[...$('modal').querySelectorAll('button,[href],input,select')];const first=a[0],last=a.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+function openEvent(e){
+ const dayTitle=fmt(selected,{weekday:'long',day:'numeric',month:'long'});
+ const session=e.type==='session';
+ const detail=session?'<div class="meta">'+e.cycle+'</div><div class="session-stats"><div><strong>45 min</strong><small>Duración</small></div><div><strong>6/10</strong><small>Esfuerzo</small></div></div>':'<div class="event-detail-icon">'+eventIcon(e)+'</div><div class="meta">'+e.time+'</div>';
+ open(e.name,'<p>'+dayTitle+'</p><div class="panel"><strong>'+(session?'Entrenamiento completado':e.type==='match'?'Partido':e.type==='travel'?'Viaje':'Práctica deportiva')+'</strong>'+detail+'</div><button class="primary" id="returnDay">Volver al día</button>');
+ $('returnDay').onclick=()=>openDay(selected);
+}
+
+$('add').onclick=()=>open('Agregar actividad','<p>En esta propuesta, este botón abre el formulario actual para agregar una actividad a tu calendario.</p>');
+$('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);selected=new Date(view);render()};
+$('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);selected=new Date(view);render()};
+$('today').onclick=()=>{selected=new Date(today);view=new Date(today.getFullYear(),today.getMonth(),1);render()};
+$('state').onchange=render;
+
+render();
+</script></html>
