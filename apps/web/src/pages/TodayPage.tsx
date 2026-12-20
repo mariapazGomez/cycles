@@ -51,9 +51,8 @@ export function TodayPage() {
   if (user?.hasActiveCoach === false) {
     return (
       <div className="log-shell">
-        <EmptyState title="Falta tu coach">
-          Pídele a tu coach que te invite a Cycles con el correo {user.email}. Cuando aceptes la invitación, tus
-          entrenamientos aparecerán aquí.
+        <EmptyState title="Aún no tienes entrenamientos">
+          Cuando tengas sesiones programadas, aparecerán aquí.
         </EmptyState>
       </div>
     );
@@ -73,7 +72,7 @@ export function TodayPage() {
     return (
       <div className="log-shell">
         {noCycle ? (
-          <EmptyState title="Tu coach está preparando tu ciclo">Cuando te asigne tu primera sesión, la verás aquí.</EmptyState>
+          <EmptyState title="Aún no tienes sesiones">Cuando tengas una sesión programada, la verás aquí.</EmptyState>
         ) : (
           <EmptyState title="Hoy no tienes sesión">Descansa.</EmptyState>
         )}

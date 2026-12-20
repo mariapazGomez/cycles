@@ -43,7 +43,7 @@ export function PlanHero({ kind, stats, weeks, currentWeek, startDate, isCoach, 
           <p className="cy-strip-line">
             {isCoach
               ? `Toca un día para asignarle una rutina. ${name ?? "Tu atleta"} la verá en su celular apenas la asignes.`
-              : "Tu coach aún no asigna rutinas a este ciclo."}
+              : "Este ciclo aún no tiene rutinas asignadas."}
           </p>
         </>
       )}
