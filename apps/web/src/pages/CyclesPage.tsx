@@ -16,7 +16,7 @@ export function CyclesPage() {
         {cyclesQuery.isLoading && <p>Cargando…</p>}
         {cyclesQuery.isError && <div className="error-banner">No se pudo cargar la lista.</div>}
         {cyclesQuery.data && cyclesQuery.data.length === 0 && (
-          <EmptyState title="Aún no tienes ciclos">Aparecerán cuando tu coach te asigne uno.</EmptyState>
+          <EmptyState title="Aún no tienes ciclos">Cuando tengas un ciclo, aparecerá aquí.</EmptyState>
         )}
         {cyclesQuery.data && cyclesQuery.data.length > 0 && <AthleteCycleList cycles={cyclesQuery.data} />}
       </div>

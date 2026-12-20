@@ -201,7 +201,7 @@ export function NotificationBell() {
   const emptyText =
     user?.role === "coach"
       ? "Cuando tus atletas programen o registren una sesión, lo verás aquí."
-      : "Cuando tu coach cambie algo en tu ciclo, lo verás aquí.";
+      : "Cuando haya novedades en tu ciclo, las verás aquí.";
 
   return (
     <div className="notif" ref={containerRef}>
