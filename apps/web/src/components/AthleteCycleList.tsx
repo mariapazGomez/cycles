@@ -43,10 +43,10 @@ function CycleCard({ row }: { row: Row }) {
     line = `Completaste ${stats.completed} de ${stats.assigned} sesiones.`;
   } else if (stats.assigned === 0) {
     pill = <span className="pill">Sin sesiones</span>;
-    line = "Tu coach aún no asigna rutinas a este ciclo.";
+    line = "Este ciclo aún no tiene rutinas asignadas.";
   } else if (currentWeek < 1) {
     pill = <span className="pill">Empieza el {formatShortDate(cycle.startDate)}</span>;
-    line = `Tu coach asignó ${stats.assigned} ${stats.assigned === 1 ? "sesión" : "sesiones"}.`;
+    line = `${stats.assigned} ${stats.assigned === 1 ? "sesión asignada" : "sesiones asignadas"}.`;
   } else if (due) {
     line = (
       <>

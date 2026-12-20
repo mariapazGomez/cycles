@@ -134,14 +134,14 @@ export function AthleteCycle({ cycle }: { cycle: TrainingCycle }) {
           {kind === "empty" && (
             <>
               <p className="hm-hero-big hm-hero-big-text">Todavía sin sesiones</p>
-              <p className="hm-hero-line">Tu coach aún no asigna rutinas a este ciclo.</p>
+              <p className="hm-hero-line">Este ciclo aún no tiene rutinas asignadas.</p>
             </>
           )}
           {kind === "upcoming" && (
             <>
               <p className="hm-hero-big hm-hero-big-text">Empieza el {formatShortDate(cycle.startDate)}</p>
               <p className="hm-hero-line">
-                Tu coach asignó {stats.assigned} {stats.assigned === 1 ? "sesión" : "sesiones"}.
+                {stats.assigned} {stats.assigned === 1 ? "sesión asignada" : "sesiones asignadas"}.
               </p>
             </>
           )}

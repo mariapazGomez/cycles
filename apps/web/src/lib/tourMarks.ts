@@ -253,7 +253,7 @@ export const ATHLETE_MARKS: Mark[] = [
     step: 3,
     during: [3],
     selector: () => tour("athlete-cycles"),
-    text: () => "Los ciclos que tu coach te asignó, con tu avance.",
+    text: () => "Tus ciclos y el avance de cada uno.",
     when: () => true,
     closing: true,
   },
