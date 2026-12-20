@@ -1,30 +1,29 @@
 import React from 'react';
 import ReactTestRenderer from 'react-test-renderer';
 import { CalendarScreen } from '../src/screens/CalendarScreen';
-import { fetchActiveCycles, fetchCycleSessions } from '../src/services/planApi';
+import { fetchCycles, fetchCycleSessions } from '../src/services/planApi';
 import { createEvent, deleteEvent, fetchEvents, updateEvent } from '../src/services/eventsApi';
 import { ApiError } from '../src/services/httpClient';
 
 const mockNavigate = jest.fn();
 jest.mock('@react-navigation/native', () => {
-  const React = require('react');
+  const ReactModule = require('react');
   return {
-    useFocusEffect: (cb: () => void) => React.useEffect(cb, [cb]),
+    useFocusEffect: (cb: () => void) => ReactModule.useEffect(cb, [cb]),
     useNavigation: () => ({ navigate: mockNavigate }),
   };
 });
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
 }));
-jest.mock('../src/services/planApi', () => ({ fetchActiveCycles: jest.fn(), fetchCycleSessions: jest.fn() }));
-jest.mock('../src/services/executionApi', () => ({ scheduleSession: jest.fn() }));
+jest.mock('../src/services/planApi', () => ({ fetchCycles: jest.fn(), fetchCycleSessions: jest.fn() }));
 jest.mock('../src/services/eventsApi', () => {
   const actual = jest.requireActual('../src/services/eventsApi');
   return { ...actual, fetchEvents: jest.fn(), createEvent: jest.fn(), updateEvent: jest.fn(), deleteEvent: jest.fn() };
 });
 jest.mock('../src/components/ProfileAvatar', () => ({ ProfileAvatar: () => null }));
 
-const cycles = fetchActiveCycles as jest.Mock;
+const cycles = fetchCycles as jest.Mock;
 const sessions = fetchCycleSessions as jest.Mock;
 const events = fetchEvents as jest.Mock;
 const create = createEvent as jest.Mock;
@@ -38,6 +37,13 @@ const todayIso = () => {
 const occurrence = (date: string, over = {}) => ({
   seriesId: 'ev1', date, isException: false, type: 'training' as const, sport: 'volleyball' as const, title: 'Voleibol',
   startTime: '19:00', durationMin: 90, allDay: false, intensity: 'medium' as const, notes: null, repeat: null, ...over,
+});
+const cycle = {
+  id: 'c1', coachId: 'coach', athleteId: 'athlete', name: 'Ciclo de fuerza', startDate: '2026-11-01', endDate: '2026-12-31',
+  status: 'active', isTemplate: false, cycleType: 'mesocycle',
+};
+const session = (id: string, status: 'completed' | 'pending', day: string) => ({
+  id, cycleId: cycle.id, name: `Sesión ${id}`, weekNumber: 1, slotNumber: 1, status, scheduledDate: `${day}T00:00:00.000Z`,
 });
 
 async function mount() {
@@ -67,47 +73,46 @@ beforeEach(() => {
   events.mockResolvedValue([]);
 });
 
-test('sin ciclo la semana usa el modo Fechas: pide lunes a domingo y no ofrece Ciclo | Fechas', async () => {
+test('sin ciclo muestra el calendario mensual y sigue cargando los eventos personales', async () => {
   const tree = await mount();
   expect(events).toHaveBeenCalledTimes(1);
   const [from, to] = events.mock.calls[0];
-  expect((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86400000).toBe(6);
   expect(from <= todayIso() && todayIso() <= to).toBe(true);
-  expect(texts(tree).some(t => t.startsWith('Semana del '))).toBe(true);
-  expect(texts(tree)).toContain('Aún no tienes un ciclo activo');
-  expect(tree.root.findAll(n => n.props.accessibilityLabel === 'Fechas' && typeof n.props.onPress === 'function')).toHaveLength(0);
-  await press(tree, 'Mes');
-  expect(events).toHaveBeenCalledTimes(2);
-});
-
-test('el mes funciona sin ciclo ni coach: pide el rango del mes con sus días de relleno', async () => {
-  const tree = await mount();
-  events.mockClear();
-  await press(tree, 'Mes');
-  const [from, to] = events.mock.calls[0];
-  expect(from <= todayIso() && todayIso() <= to).toBe(true);
-  expect((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86400000 + 1).toBeLessThanOrEqual(42);
-  // La tarjeta de «sin ciclo» es de la vista de semana: en el mes no estorba.
-  expect(texts(tree)).not.toContain('Aún no tienes un ciclo activo');
+  const days = (Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86400000 + 1;
+  expect(days).toBeGreaterThanOrEqual(28);
+  expect(days).toBeLessThanOrEqual(42);
+  expect(texts(tree)).toContain('Ciclos');
   expect(texts(tree).some(t => /^[A-Z][a-z]+ \d{4}$/.test(t))).toBe(true);
+  expect(texts(tree)).toContain('Aún no tienes un ciclo asignado. Tus eventos personales siguen aquí.');
 });
 
-test('muestra las actividades del día elegido y abre su edición al tocarlas', async () => {
+test('un ciclo muestra entrenamientos completados y no marca los pendientes', async () => {
+  cycles.mockResolvedValue([cycle]);
+  sessions.mockResolvedValue([session('hecha', 'completed', todayIso()), session('pendiente', 'pending', todayIso())]);
+  const tree = await mount();
+  expect(sessions).toHaveBeenCalledWith(cycle.id);
+  expect(texts(tree)).toContain('Sesión hecha');
+  expect(texts(tree)).toContain('Completada');
+  expect(texts(tree)).not.toContain('Sesión pendiente');
+  const today = tree.root.find(n => typeof n.props.accessibilityLabel === 'string' && n.props.accessibilityLabel.includes('Entrenamiento completado: Sesión hecha') && typeof n.props.onPress === 'function');
+  expect(today.props.accessibilityState.selected).toBe(true);
+});
+
+test('el día combinado muestra el entrenamiento completado y el evento; ambos se pueden abrir', async () => {
+  cycles.mockResolvedValue([cycle]);
+  sessions.mockResolvedValue([session('hecha', 'completed', todayIso())]);
   events.mockResolvedValue([occurrence(todayIso())]);
   const tree = await mount();
-  await press(tree, 'Mes');
+  expect(texts(tree)).toContain('Sesión hecha');
   expect(texts(tree)).toContain('Voleibol');
-  expect(texts(tree)).toContain('19:00 · 90 min, Media');
   await ReactTestRenderer.act(async () => {
     tree.root.find(n => typeof n.props.accessibilityLabel === 'string' && n.props.accessibilityLabel.startsWith('Voleibol: Voleibol') && typeof n.props.onPress === 'function').props.onPress();
   });
   expect(texts(tree)).toContain('Editar actividad');
 });
 
-test('agregar una actividad: abre la hoja, valida, guarda y recarga el mes', async () => {
+test('agregar una actividad valida, guarda y recarga el mes', async () => {
   const tree = await mount();
-  await press(tree, 'Mes');
-  events.mockClear();
   create.mockResolvedValue({ id: 'nuevo' });
   await press(tree, 'Agregar actividad');
   expect(texts(tree)).toContain('Agregar al calendario');
@@ -118,14 +123,11 @@ test('agregar una actividad: abre la hoja, valida, guarda y recarga el mes', asy
   await press(tree, 'Guardar');
   expect(create).toHaveBeenCalledTimes(1);
   expect(create.mock.calls[0][0]).toMatchObject({ type: 'training', title: 'Voleibol', date: todayIso() });
-  // Tras guardar: la hoja se cierra y se vuelve a pedir el mes.
-  expect(events).toHaveBeenCalledTimes(1);
-  expect(texts(tree)).not.toContain('Agregar al calendario');
+  expect(events).toHaveBeenCalledTimes(2);
 });
 
 test('si guardar falla, la hoja sigue abierta con el mensaje de la API', async () => {
   const tree = await mount();
-  await press(tree, 'Mes');
   create.mockRejectedValue(new ApiError(400, 'La fecha de inicio debe caer en uno de los días de la repetición.'));
   await press(tree, 'Agregar actividad');
   await type(tree, 'Nombre', 'Voleibol');
@@ -134,98 +136,38 @@ test('si guardar falla, la hoja sigue abierta con el mensaje de la API', async (
   expect(texts(tree)).toContain('Agregar al calendario');
 });
 
-test('editar «solo este día» y eliminar una ocurrencia llaman a la API con su alcance', async () => {
+test('editar y eliminar una ocurrencia mantienen su alcance de un solo día', async () => {
   events.mockResolvedValue([occurrence(todayIso(), { repeat: { days: [0, 1, 2, 3, 4, 5, 6], until: null } })]);
   update.mockResolvedValue({});
   remove.mockResolvedValue(undefined);
   const tree = await mount();
-  await press(tree, 'Mes');
-  const open = async () =>
-    ReactTestRenderer.act(async () => {
-      tree.root.find(n => typeof n.props.accessibilityLabel === 'string' && n.props.accessibilityLabel.startsWith('Voleibol: Voleibol') && typeof n.props.onPress === 'function').props.onPress();
-    });
-  await open();
+  const openEvent = async () => ReactTestRenderer.act(async () => {
+    tree.root.find(n => typeof n.props.accessibilityLabel === 'string' && n.props.accessibilityLabel.startsWith('Voleibol: Voleibol') && typeof n.props.onPress === 'function').props.onPress();
+  });
+  await openEvent();
   await press(tree, 'Guardar');
   expect(update).toHaveBeenCalledWith('ev1', expect.objectContaining({ scope: 'occurrence', occurrenceDate: todayIso() }));
-  expect(update.mock.calls[0][1]).not.toHaveProperty('date');
-  await open();
+  await openEvent();
   await press(tree, 'Eliminar');
   expect(remove).toHaveBeenCalledWith('ev1', 'occurrence', todayIso());
 });
 
-test('si las actividades no cargan, avisa aparte y permite reintentar sin esconder el calendario', async () => {
-  events.mockRejectedValue(new Error('sin red'));
+test('si los eventos no cargan, muestra un error y permite reintentar', async () => {
+  events.mockRejectedValueOnce(new Error('sin red')).mockResolvedValue([occurrence(todayIso())]);
   const tree = await mount();
-  await press(tree, 'Mes');
   expect(texts(tree)).toContain('No pudimos cargar tus actividades. Tus sesiones sí están al día.');
-  events.mockResolvedValue([occurrence(todayIso())]);
-  await press(tree, 'Reintentar');
+  await press(tree, 'Reintentar actividades');
   expect(texts(tree)).not.toContain('No pudimos cargar tus actividades. Tus sesiones sí están al día.');
   expect(texts(tree)).toContain('Voleibol');
 });
 
-test('las flechas cambian de mes y «Ir a hoy» vuelve', async () => {
+test('las flechas cambian de mes y Hoy regresa al mes actual', async () => {
   const tree = await mount();
-  await press(tree, 'Mes');
-  events.mockClear();
   const title = () => texts(tree).find(t => /^[A-Z][a-z]+ \d{4}$/.test(t));
   const first = title();
   await press(tree, 'Mes siguiente');
   expect(title()).not.toBe(first);
-  expect(events).toHaveBeenCalledTimes(1);
+  expect(events).toHaveBeenCalledTimes(2);
   await press(tree, 'Ir a hoy');
   expect(title()).toBe(first);
-});
-
-
-describe('semana con actividades', () => {
-  const session = (id: string, day: string) => ({ id, cycleId: 'c1', name: `Sesión ${id}`, weekNumber: 1, slotNumber: 1, status: 'pending', scheduledDate: `${day}T00:00:00.000Z` });
-  const cycle = {
-    id: 'c1', name: 'Rutina en Casa 1',
-    startDate: new Date(Date.now() - 2 * 86400000).toISOString(),
-    endDate: new Date(Date.now() + 30 * 86400000).toISOString(),
-  };
-
-  test('modo Fechas: lista por día las actividades y las sesiones del coach, y deja agregar si no hay nada', async () => {
-    events.mockResolvedValue([occurrence(todayIso())]);
-    cycles.mockResolvedValue([cycle]);
-    sessions.mockResolvedValue([session('a', todayIso())]);
-    const tree = await mount();
-    await press(tree, 'Fechas');
-    const t = texts(tree);
-    expect(t.some(x => x.startsWith('Semana del '))).toBe(true);
-    expect(t.some(x => x.startsWith('Hoy, '))).toBe(true);
-    expect(t).toContain('Voleibol');
-    expect(t).toContain('Sesión a');
-  });
-
-  test('modo Ciclo: debajo de las sesiones, «Tus actividades esta semana»; sin actividades no aparece', async () => {
-    cycles.mockResolvedValue([cycle]);
-    sessions.mockResolvedValue([session('a', todayIso())]);
-    expect(texts(await mount())).not.toContain('Tus actividades esta semana');
-    events.mockResolvedValue([occurrence(todayIso())]);
-    const t = texts(await mount());
-    expect(t).toContain('Tus actividades esta semana');
-    expect(t).toContain('Voleibol');
-  });
-
-  test('en Fechas las flechas cambian de semana y «Ir a hoy» vuelve, pidiendo cada rango', async () => {
-    cycles.mockResolvedValue([cycle]);
-    sessions.mockResolvedValue([]);
-    const tree = await mount();
-    await press(tree, 'Fechas');
-    events.mockClear();
-    await press(tree, 'Semana siguiente');
-    const [from] = events.mock.calls[0];
-    expect(from > todayIso()).toBe(true);
-    await press(tree, 'Ir a hoy');
-    expect(events.mock.calls[1][0] <= todayIso()).toBe(true);
-  });
-
-  test('una semana sin nada lo dice y ofrece agregar una actividad', async () => {
-    const tree = await mount();
-    expect(texts(tree)).toContain('Esta semana no tienes nada');
-    await press(tree, 'Agregar actividad esta semana');
-    expect(texts(tree)).toContain('Agregar al calendario');
-  });
 });
