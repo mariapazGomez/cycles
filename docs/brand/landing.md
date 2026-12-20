@@ -11,6 +11,23 @@ updated: 2026-12-17
 >
 > Hijo de [[speech]]. Texto de la landing para **coaches**, en voz "nosotros" ([[voz-y-tono]]). Vive dentro de `apps/web`, en la ruta `/` para visitantes sin sesión (ver [[PRD-LandingContacto]]). Reescrita el 2026-10-06 tras el feedback de la fundadora: la primera versión no dejaba claro a quién le hablaba ni qué ofrecía, y los ciclos de entrenamiento no tenían protagonismo.
 
+> **Diseño provisional aprobado el 20-12-2026 (CYC-358).** La usuaria aprobó en UI/UX la composición con «perfecto esto es lo que estoy buscando» y los textos con «apruebo los textos de la pagina tambien». Vio la maqueta de escritorio y celular con dos videos verticales representados por marcadores, gimnasio con registro y partido sin teléfono. La implementación y los clips quedan pendientes. [Ficha y maqueta](../diseno/landing-provisional-deportistas/ficha.md).
+
+## Textos aprobados de la página provisional para deportistas
+
+- **Título de portada.** «Lo que entrenas, queda contigo.»
+- **Apoyo.** «Registra tus series y cómo te sentiste al terminar. Tu entrenamiento queda en Cycles.»
+- **Acción de portada.** «Quiero estar en la lista».
+- **Registro durante la sesión.** «Mientras entrenas». «Guarda lo que hiciste.» «Las series, las repeticiones y el peso que usaste, en el registro de tu sesión.»
+- **Cierre.** «Cuando terminas». «Cuenta cómo te fue.» «Registra el esfuerzo y las sensaciones al cerrar tu sesión. También forman parte de tu entrenamiento.»
+- **Lista de espera.** «¿Quieres probar Cycles?» «Estamos preparando la app para deportistas. Deja tu correo para que podamos avisarte cuando puedas probarla.»
+- **Campo y acción.** «Tu correo». «Unirme a la lista de espera».
+- **Confirmación.** «Ya estás en la lista. Te avisaremos cuando puedas probar Cycles.»
+- **Error recuperable.** «No pudimos guardar tu correo. Inténtalo de nuevo.» «Volver a intentar».
+- **Accesos.** «Ya tengo una cuenta», «Privacidad» y «Términos de uso».
+
+La disposición de videos se detalla en la ficha de CYC-358. La definición legal y el funcionamiento de la lista de espera corresponden a Web y API y Textos legales. La simulación de la maqueta sirve para revisar los estados visuales.
+
 # Landing page
 
 ## Principios de esta versión
