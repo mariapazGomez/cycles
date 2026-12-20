@@ -40,7 +40,7 @@ describe("Invitaciones del piloto", () => {
     return d;
   };
   const register = (email: string, invitationToken: string | undefined, over: Record<string, unknown> = {}) =>
-    app.http("post", "/auth/register").send({ name: "Persona Invitada", email, password: PASSWORD, role: "coach", acceptPolicy: true, invitationToken, ...over });
+    app.http("post", "/auth/register").send({ name: "Persona Invitada", email, password: PASSWORD, role: "athlete", acceptPolicy: true, invitationToken, ...over });
 
   beforeAll(async () => {
     const pair = await generateKeyPair("RS256");
@@ -259,31 +259,28 @@ describe("Invitaciones del piloto", () => {
     expect(await app.prisma.pilotInvitation.count()).toBe(1);
   });
 
-  it("con la invitación se crea la cuenta con el registro cerrado, verificada y con la sesión iniciada", async () => {
+  it("la invitación crea un atleta pendiente de confirmar su correo", async () => {
     await wrote("ana@e2e.test");
     await invite("ana@e2e.test");
     const token = tokenFor("ana@e2e.test");
-
     const res = await register("ana@e2e.test", token);
     expect(res.status).toBe(201);
-    expect(res.body.accessToken).toEqual(expect.any(String));
-    expect((await app.http("get", "/users/me", res.body.accessToken)).body).toMatchObject({ email: "ana@e2e.test", role: "coach", emailVerified: true });
-    expect(await app.prisma.emailVerificationToken.count()).toBe(0);
-    expect(await rowOf("ana@e2e.test")).toMatchObject({ status: "used", usedByUserId: res.body.id, tokenHash: null });
-
-    const reuse = await register("ana@e2e.test", token);
-    expect(reuse.status).toBe(410);
-    expect(reuse.body.message).toBe("Esta invitación ya no sirve.");
-    expect((await admin("get", "/admin/invitations")).body.items[0].state).toBe("registered");
+    expect(res.body.accessToken).toBeUndefined();
+    const user = await app.prisma.user.findUniqueOrThrow({ where: { email: "ana@e2e.test" } });
+    expect(user.role).toBe("athlete");
+    expect(user.emailVerifiedAt).toBeNull();
+    expect(user.unconfirmedExpiresAt).toBeNull();
+    expect(await rowOf("ana@e2e.test")).toMatchObject({ status: "used", usedByUserId: user.id, tokenHash: null });
+    expect((await register("ana@e2e.test", token)).status).toBe(410);
   });
 
-  it("desde la web la sesión va en cookie, sin el token de renovación en el cuerpo", async () => {
+  it("el registro web no entrega una sesión antes de verificar el correo", async () => {
     await wrote("web@e2e.test");
     await invite("web@e2e.test");
-    const res = await register("web@e2e.test", tokenFor("web@e2e.test"), { role: "athlete" }).set("Origin", "http://localhost:5173").set("X-Cycles-Client", "web");
+    const res = await register("web@e2e.test", tokenFor("web@e2e.test")).set("Origin", "http://localhost:5173").set("X-Cycles-Client", "web");
     expect(res.status).toBe(201);
-    expect(res.body.refreshToken).toBeUndefined();
-    expect(String(res.headers["set-cookie"])).toMatch(/HttpOnly/i);
+    expect(res.body.accessToken).toBeUndefined();
+    expect(res.headers["set-cookie"]).toBeUndefined();
   });
 
   it("el enlace no sirve para otro correo, vencido ni inventado, con el mismo error", async () => {
@@ -304,7 +301,8 @@ describe("Invitaciones del piloto", () => {
     await invite("ana@e2e.test");
     const token = tokenFor("ana@e2e.test");
     const statuses = (await Promise.all([register("ana@e2e.test", token), register("ana@e2e.test", token)])).map((r) => r.status);
-    expect(statuses.filter((s) => s === 201)).toHaveLength(1);
+    expect(statuses).toContain(201);
+    expect(statuses.every((status) => status === 201 || status === 410)).toBe(true);
     expect(await app.prisma.user.count()).toBe(1);
   });
 

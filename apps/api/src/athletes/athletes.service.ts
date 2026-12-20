@@ -1,3 +1,4 @@
+import { reserveRegistration } from "../auth/registration-limits";
 import { BadRequestException, ConflictException, Injectable, ServiceUnavailableException, UnauthorizedException } from "@nestjs/common";
 import * as bcrypt from "bcrypt";
 import { PrismaService } from "../prisma/prisma.service";
@@ -46,8 +47,9 @@ export class AthletesService {
 
     const athlete =
       existing ??
-      (await this.prisma.user.create({
-        data: { email: dto.email, name: dto.name, role: "athlete", authProvider: "local" },
+      (await this.prisma.$transaction(async tx => {
+        await reserveRegistration(tx);
+        return tx.user.create({ data: { email: dto.email, name: dto.name, role: "athlete", authProvider: "local" } });
       }));
 
     const coachAthlete = await this.prisma.coachAthlete.create({
@@ -117,8 +119,8 @@ export class AthletesService {
     }
 
     const accountUpdate = alreadyHasAccount
-      ? { emailVerifiedAt: record.coachAthlete.athlete.emailVerifiedAt ?? new Date() }
-      : { passwordHash: await bcrypt.hash(password as string, 12), emailVerifiedAt: new Date() };
+      ? { emailVerifiedAt: record.coachAthlete.athlete.emailVerifiedAt ?? new Date(), unconfirmedExpiresAt: null }
+      : { passwordHash: await bcrypt.hash(password as string, 12), emailVerifiedAt: new Date(), unconfirmedExpiresAt: null };
 
     const [, , athlete] = await this.prisma.$transaction([
       this.prisma.athleteInvitationToken.update({

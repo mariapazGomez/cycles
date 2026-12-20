@@ -1,3 +1,4 @@
+import { RegistrationMaintenance } from "./registration-maintenance";
 import { Module } from "@nestjs/common";
 import { PassportModule } from "@nestjs/passport";
 import { JwtModule } from "@nestjs/jwt";
@@ -19,7 +20,7 @@ if (!googleConfigured) {
 @Module({
   imports: [PassportModule, JwtModule.register({})],
   controllers: [AuthController],
-  providers: [AuthService, IdentityTokenVerifier, JwtStrategy, ...(googleConfigured ? [GoogleStrategy] : [])],
+  providers: [RegistrationMaintenance, AuthService, IdentityTokenVerifier, JwtStrategy, ...(googleConfigured ? [GoogleStrategy] : [])],
   exports: [AuthService],
 })
 export class AuthModule {}

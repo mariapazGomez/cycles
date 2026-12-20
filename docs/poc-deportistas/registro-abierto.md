@@ -60,3 +60,19 @@ No revisé cuántos correos al día permite el plan actual de envío.
 ## Cuándo abrirlo
 
 **Recomendación:** probarlo en test desde la etapa 1, y abrirlo en producción cuando estén la encuesta y el plan, justo antes de enviar la app a Apple. Las cuentas creadas antes de que exista la encuesta no la harían, y llegarían a una app sin plan.
+
+## Datos de las protecciones
+
+```mermaid
+erDiagram
+  RegistrationDay {
+    date localDate PK
+    int registrations
+    datetime alertSentAt "Opcional"
+  }
+  User {
+    string id PK
+    datetime emailVerifiedAt "Existente"
+    datetime unconfirmedExpiresAt "Opcional"
+  }
+```

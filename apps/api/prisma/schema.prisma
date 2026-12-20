@@ -86,6 +86,12 @@ enum TourStatus {
   completed
 }
 
+model RegistrationDay {
+  localDate DateTime @id @db.Date
+  registrations Int
+  alertSentAt DateTime?
+}
+
 model User {
   id                 String         @id @default(uuid())
   email              String         @unique
@@ -95,6 +101,7 @@ model User {
   role               UserRole?
   authProvider       AuthProvider   @default(local)
   weightUnit         WeightUnit     @default(kg)
+  unconfirmedExpiresAt DateTime?
   emailVerifiedAt    DateTime?
   dataConsentAt      DateTime?
   dataConsentVersion String?
@@ -137,6 +144,8 @@ model User {
   pilotInvitation         PilotInvitation?
   coachProfile            CoachProfile?
   athleteEvents           AthleteEvent[]
+
+  @@index([unconfirmedExpiresAt])
 }
 
 // Invitación al grupo externo «Piloto» de TestFlight (CYC-194). El correo es el del
