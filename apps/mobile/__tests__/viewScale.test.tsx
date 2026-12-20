@@ -74,30 +74,31 @@ const cellOf = (tree: ReactTestRenderer.ReactTestRenderer) =>
   tree.root.find(n => typeof n.props.accessibilityLabel === 'string' && n.props.accessibilityLabel.startsWith('sábado 7 de noviembre') && typeof n.props.onPress === 'function');
 
 describe('mes con letra y ancho distintos', () => {
-  test('letra normal, 390 pt: dos perlas de 19 y celdas de 54', () => {
+  test('letra normal, 390 pt: dos perlas y celdas de 77', () => {
     mockScale = viewScale(1, 390);
     const cell = cellOf(render(<MonthView {...monthProps} />));
     const circles = cell.findAllByType(Circle as never);
     expect(circles).toHaveLength(2);
-    expect(circles[0].props.r).toBe(9.5);
-    expect(StyleSheet.flatten(cell.props.style).minHeight).toBe(54);
+    expect(circles[0].props.r).toBe(11);
+    expect(StyleSheet.flatten(cell.props.style).minHeight).toBe(77);
   });
 
-  test('letra ×2: una sola perla y «+1», perla de 26 y celda más alta; el texto sigue escalando', () => {
+  test('letra ×2: conserva dos iconos, muestra «+1» y agranda la celda', () => {
     mockScale = viewScale(2, 390);
-    const tree = render(<MonthView {...monthProps} />);
+    const tree = render(<MonthView {...monthProps} eventsByDay={{ '2026-11-07': [ev('2026-11-07', 'A'), ev('2026-11-07', 'B'), ev('2026-11-07', 'C')] }} largeText />);
     const cell = cellOf(tree);
     const circles = cell.findAllByType(Circle as never);
-    expect(circles).toHaveLength(1);
-    expect(circles[0].props.r).toBe(13);
-    expect(StyleSheet.flatten(cell.props.style).minHeight).toBe(73);
+    expect(circles).toHaveLength(2);
+    expect(circles[0].props.r).toBe(15);
+    expect(StyleSheet.flatten(cell.props.style).minHeight).toBe(154);
     expect(tree.root.findAll(n => n.props.children === '+1').length).toBeGreaterThan(0);
   });
 
-  test('pantalla de 320 pt con letra normal: también una sola perla (reorganiza)', () => {
+  test('pantalla de 320 pt con letra normal conserva las dos marcas visibles', () => {
     mockScale = viewScale(1, 320);
     const cell = cellOf(render(<MonthView {...monthProps} />));
-    expect(cell.findAllByType(Circle as never)).toHaveLength(1);
+    expect(cell.findAllByType(Circle as never)).toHaveLength(2);
+    expect(StyleSheet.flatten(cell.props.style).minWidth).toBe(44);
   });
 });
 

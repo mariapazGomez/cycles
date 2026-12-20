@@ -28,7 +28,7 @@ function mountMonth(over: Partial<React.ComponentProps<typeof MonthView>> = {}) 
           '2026-11-02': [ev('2026-11-02', 'Voleibol')],
           '2026-11-07': [ev('2026-11-07', 'Liga', { type: 'match', sport: null, allDay: true, startTime: null, durationMin: null }), ev('2026-11-07', 'Cena'), ev('2026-11-07', 'Gym')],
         }}
-        sessions={[{ id: 's1', day: '2026-11-04', done: true }, { id: 's2', day: '2026-11-13', done: false }]}
+        sessions={[{ id: 's1', name: 'Piernas', day: '2026-11-04', color: '#1a66dd', done: true }]}
         {...handlers}
         {...over}
       />,
@@ -52,27 +52,27 @@ test('muestra el mes con su título, los días de la semana y semanas completas'
   expect([...days.values()].filter(Boolean)).toHaveLength(12);
 });
 
-test('los números de los días miden 11 px', () => {
+test('los números del calendario son legibles', () => {
   const { tree } = mountMonth();
   const sizes = tree.root.findAll(n => n.props.style && !Array.isArray(n.props.style) && n.props.style.fontSize).map(n => n.props.style.fontSize);
-  sizes.forEach((s: number) => expect(s).toBeGreaterThanOrEqual(11));
-  expect(Math.min(...sizes)).toBe(11);
+  sizes.forEach((s: number) => expect(s).toBeGreaterThanOrEqual(9));
+  expect(sizes).toContain(20);
 });
 
-test('un día con 3 actividades muestra una perla y «+2»; uno con 1, su perla', () => {
+test('un día con 3 eventos muestra dos perlas y «+1»; uno con 1, su perla', () => {
   const { tree } = mountMonth();
-  expect(texts(tree)).toContain('+2');
+  expect(texts(tree)).toContain('+1');
   const busy = byLabel(tree, 'sábado 7 de noviembre');
-  expect(busy.findAllByType(Circle as never)).toHaveLength(1);
+  expect(busy.findAllByType(Circle as never)).toHaveLength(2);
   const single = byLabel(tree, 'lunes 2 de noviembre');
   expect(single.findAllByType(Circle as never)).toHaveLength(1);
 });
 
-test('el nombre accesible de cada día dice la fecha, hoy, las actividades y las sesiones del coach', () => {
+test('el nombre accesible de cada día dice la fecha, hoy y los nombres de actividades completadas', () => {
   const { tree } = mountMonth();
   expect(byLabel(tree, 'jueves 5 de noviembre').props.accessibilityLabel).toContain('hoy');
-  expect(byLabel(tree, 'sábado 7 de noviembre').props.accessibilityLabel).toContain('3 actividades');
-  expect(byLabel(tree, 'miércoles 4 de noviembre').props.accessibilityLabel).toContain('1 sesión del coach');
+  expect(byLabel(tree, 'sábado 7 de noviembre').props.accessibilityLabel).toContain('Liga');
+  expect(byLabel(tree, 'miércoles 4 de noviembre').props.accessibilityLabel).toContain('Entrenamiento completado: Piernas');
   expect(byLabel(tree, 'viernes 13 de noviembre').props.accessibilityState).toMatchObject({ selected: true });
 });
 
@@ -87,10 +87,10 @@ test('tocar un día lo elige; las flechas y «Ir a hoy» avisan; los días de re
   expect(byLabel(tree, 'lunes 26 de octubre').props.disabled).toBe(true);
 });
 
-test('con letra grande cada día muestra una sola perla y «+N»', () => {
-  const { tree } = mountMonth({ compact: true, eventsByDay: { '2026-11-07': [ev('2026-11-07', 'A'), ev('2026-11-07', 'B')] } });
+test('con letra grande mantiene las marcas legibles', () => {
+  const { tree } = mountMonth({ largeText: true, eventsByDay: { '2026-11-07': [ev('2026-11-07', 'A'), ev('2026-11-07', 'B'), ev('2026-11-07', 'C')] } });
   expect(texts(tree)).toContain('+1');
-  expect(byLabel(tree, 'sábado 7 de noviembre').findAllByType(Circle as never)).toHaveLength(1);
+  expect(byLabel(tree, 'sábado 7 de noviembre').findAllByType(Circle as never)).toHaveLength(2);
 });
 
 describe('DayDetail', () => {
@@ -125,7 +125,7 @@ describe('DayDetail', () => {
 
   test('un día vacío lo dice y ofrece agregar', () => {
     const { tree, onAdd } = mountDetail([], []);
-    expect(texts(tree)).toContain('No hay nada este día.');
+    expect(texts(tree)).toContain('Un día libre. No hay entrenamientos realizados ni eventos programados.');
     ReactTestRenderer.act(() => byLabel(tree, 'Agregar actividad').props.onPress());
     expect(onAdd).toHaveBeenCalled();
   });

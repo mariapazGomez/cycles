@@ -4,7 +4,7 @@ import type { AthleteEventOccurrence, EventIntensity } from '@cycles/shared';
 import { Pearl } from '../pearl/Pearl';
 import { PEARL_KINDS } from '../pearl/kinds';
 import { kindFor } from '../events/eventKinds';
-import { colors } from '../../theme/colors';
+import { colors, viewColors } from '../../theme/colors';
 import { viewShadow } from '../../theme/elevation';
 import { longDay, timeLabel } from '../../utils/eventCalendar';
 import { useViewScale } from '../../hooks/useViewScale';
@@ -13,7 +13,8 @@ import { scaledIcon } from '../../utils/viewScale';
 export interface DaySession {
   id: string;
   name: string;
-  done: boolean;
+  done?: boolean;
+  color?: string;
 }
 
 interface Props {
@@ -36,10 +37,14 @@ export function SessionRow({ session, onOpen }: { session: DaySession; onOpen: (
       onPress={() => onOpen(session.id)}
       accessibilityRole="button"
       accessibilityLabel={`Sesión del coach: ${session.name}, ${session.done ? 'hecha' : 'pendiente'}. Abrir`}>
-      <Pearl kind={PEARL_KINDS.coachStrength} size={scaledIcon(26, scale)} />
+      {session.color ? (
+        <View style={[styles.sessionMark, { backgroundColor: session.color }]} />
+      ) : (
+        <Pearl kind={PEARL_KINDS.coachStrength} size={scaledIcon(26, scale)} />
+      )}
       <View style={styles.info}>
         <Text style={styles.name}>{session.name}</Text>
-        <Text style={styles.sub}>{session.done ? 'Hecha' : 'Pendiente'}</Text>
+        <Text style={styles.sub}>{session.done === false ? 'Pendiente' : 'Completada'}</Text>
       </View>
     </TouchableOpacity>
   );
@@ -83,7 +88,7 @@ export function DayDetail({ day, events, sessions, onOpenEvent, onOpenSession, o
         <EventRow key={`${event.seriesId}-${index}`} event={event} onOpen={onOpenEvent} />
       ))}
 
-      {empty && <Text style={styles.empty}>No hay nada este día.</Text>}
+      {empty && <Text style={styles.empty}>Un día libre. No hay entrenamientos realizados ni eventos programados.</Text>}
 
       <TouchableOpacity style={styles.add} onPress={onAdd} accessibilityRole="button" accessibilityLabel="Agregar actividad este día">
         <Text style={styles.addText}>Agregar actividad</Text>
@@ -93,14 +98,15 @@ export function DayDetail({ day, events, sessions, onOpenEvent, onOpenSession, o
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: colors.bg, borderRadius: 22, padding: 12, marginBottom: 8, ...viewShadow },
-  title: { fontSize: 15, fontWeight: '800', color: colors.ink, marginBottom: 6 },
+  card: { backgroundColor: colors.bg, borderRadius: 16, padding: 12, marginBottom: 8, ...viewShadow },
+  title: { fontSize: 18, fontWeight: '700', color: colors.ink, marginBottom: 8 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 44, paddingVertical: 4 },
+  sessionMark: { width: 4, height: 30, borderRadius: 3, marginHorizontal: 10 },
   info: { flex: 1 },
   name: { fontSize: 15, fontWeight: '700', color: colors.ink },
   sub: { fontSize: 13, color: colors.inkSecondary },
   series: { fontSize: 11, fontWeight: '700', color: colors.inkSecondary },
-  empty: { fontSize: 14, color: colors.inkSecondary, paddingVertical: 8 },
-  add: { minHeight: 44, borderRadius: 999, backgroundColor: colors.blue, alignItems: 'center', justifyContent: 'center', marginTop: 8 },
-  addText: { color: colors.onBlue, fontSize: 15, fontWeight: '700' },
+  empty: { fontSize: 14, lineHeight: 20, color: colors.inkSecondary, paddingVertical: 8 },
+  add: { minHeight: 44, borderRadius: 6, backgroundColor: viewColors.track, alignItems: 'center', justifyContent: 'center', marginTop: 8 },
+  addText: { color: colors.blue, fontSize: 14, fontWeight: '600' },
 });
